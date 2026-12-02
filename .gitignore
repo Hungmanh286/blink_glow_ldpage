@@ -1,3 +1,5 @@
 # File nguồn ảnh gốc, không đưa lên repo
 *.zip
 anh*.jpg
+# Video gốc chưa nén (bản đã nén nằm ở assets/video/)
+/*.mp4

@@ -197,7 +197,7 @@
       if (!c) return;
       var img = $('img', fig);
       img.src = IMG + 'polo-' + c.slug + '-640.webp';
-      img.srcset = srcset(c.slug, [320, 640]);
+      img.srcset = srcset(c.slug, [480, 640, 960]);
       img.alt = c.alt || (c.title + ' – áo polo ' + v.short.toLowerCase());
       $('strong', fig).textContent = c.title;
       $('span', fig).textContent = c.desc;
@@ -299,6 +299,19 @@
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
     updateBuybar();
+  }
+
+  /* ---------- Video: nút phát lớn (chỉ hiện khi có JS) ---------- */
+  var vid = $('#proof-video');
+  var vbtn = $('#video-play');
+  if (vid && vbtn) {
+    vbtn.hidden = false;
+    vbtn.addEventListener('click', function () {
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () { vbtn.hidden = false; });
+    });
+    vid.addEventListener('play', function () { vbtn.hidden = true; });
+    vid.addEventListener('ended', function () { vbtn.hidden = false; });
   }
 
   /* ---------- Đếm ngược Flash Sale ---------- */

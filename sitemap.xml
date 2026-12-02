@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://YOUR-DOMAIN.vn/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -53,5 +53,14 @@
     <image:image><image:loc>https://YOUR-DOMAIN.vn/assets/img/polo-trang-caro-logo-theu-640.webp</image:loc></image:image>
     <image:image><image:loc>https://YOUR-DOMAIN.vn/assets/img/polo-trang-caro-nep-ao-640.webp</image:loc></image:image>
     <image:image><image:loc>https://YOUR-DOMAIN.vn/assets/img/polo-trang-caro-co-sau-640.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://YOUR-DOMAIN.vn/assets/video/ao-polo-trang-poster.webp</video:thumbnail_loc>
+      <video:title>Áo polo trắng viền kẻ Blink Glow: người mẫu mặc và vận động</video:title>
+      <video:description>Video 10 giây người mẫu nam mặc áo polo trắng viền kẻ, nhìn rõ cổ áo, logo thêu ngực trái và dáng áo khi đi lại.</video:description>
+      <video:content_loc>https://YOUR-DOMAIN.vn/assets/video/ao-polo-trang.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>
