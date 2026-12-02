@@ -359,26 +359,43 @@
       </div>
     </div>
 
-    <!-- Cận cảnh -->
-    <div id="chi-tiet" class="closeups">
-      <h3 class="sub-title">Cận cảnh mẫu <span data-color-short>Đen</span></h3>
-      <div class="closeups__grid" id="closeups">
-        <figure>
-          <img src="assets/img/polo-den-co-ao-640.webp" srcset="assets/img/polo-den-co-ao-480.webp 480w, assets/img/polo-den-co-ao-640.webp 640w, assets/img/polo-den-co-ao-960.webp 960w" sizes="(min-width: 1200px) 273px, (min-width: 560px) 33vw, calc(100vw - 48px)" width="640" height="640" loading="lazy" decoding="async" alt="Cổ áo viền kẻ – áo polo đen">
-          <figcaption><strong>Cổ áo viền kẻ</strong><span>Cổ bẻ dệt viền kẻ đỏ và trắng.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/polo-den-bo-tay-640.webp" srcset="assets/img/polo-den-bo-tay-480.webp 480w, assets/img/polo-den-bo-tay-640.webp 640w, assets/img/polo-den-bo-tay-960.webp 960w" sizes="(min-width: 1200px) 273px, (min-width: 560px) 33vw, calc(100vw - 48px)" width="640" height="640" loading="lazy" decoding="async" alt="Bo tay đồng bộ – áo polo đen">
-          <figcaption><strong>Bo tay đồng bộ</strong><span>Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/polo-den-logo-theu-640.webp" srcset="assets/img/polo-den-logo-theu-480.webp 480w, assets/img/polo-den-logo-theu-640.webp 640w, assets/img/polo-den-logo-theu-960.webp 960w" sizes="(min-width: 1200px) 273px, (min-width: 560px) 33vw, calc(100vw - 48px)" width="640" height="640" loading="lazy" decoding="async" alt="Logo thêu ngực trái – áo polo đen">
-          <figcaption><strong>Logo thêu ngực trái</strong><span>Vòng nguyệt quế thêu đỏ trên nền đen.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/polo-den-nep-ao-640.webp" srcset="assets/img/polo-den-nep-ao-480.webp 480w, assets/img/polo-den-nep-ao-640.webp 640w, assets/img/polo-den-nep-ao-960.webp 960w" sizes="(min-width: 1200px) 273px, (min-width: 560px) 33vw, calc(100vw - 48px)" width="640" height="640" loading="lazy" decoding="async" alt="Nẹp áo hai cúc – áo polo đen">
-          <figcaption><strong>Nẹp áo hai cúc</strong><span>Nẹp ngắn, hai cúc, không rườm rà.</span></figcaption>
-        </figure>
+<!-- Cận cảnh: xoay áo 3D + kính lúp -->
+    <div id="chi-tiet" class="inspect">
+      <h3 class="sub-title">Cận cảnh và soi chi tiết mẫu <span data-color-short>Đen</span></h3>
+      <div class="inspect__grid">
+        <div class="viewer">
+          <div class="viewer__stage" id="viewer-stage" tabindex="0" role="group" aria-label="Xem áo: kéo ngang để xoay, bật kính lúp để soi chi tiết, phím mũi tên để đổi mặt">
+            <div class="viewer__scene">
+              <div class="viewer__shadow" aria-hidden="true"></div>
+              <div class="viewer__card" id="viewer-card">
+                <img class="viewer__face" id="viewer-front" src="assets/img/polo-den-mat-truoc-1080.webp" width="1080" height="1350" loading="lazy" decoding="async" draggable="false" alt="Áo polo nam đen viền kẻ đỏ trắng, mặt trước">
+                <img class="viewer__face viewer__face--back" id="viewer-back" src="assets/img/polo-den-mat-sau-1080.webp" width="1080" height="1350" loading="lazy" decoding="async" draggable="false" alt="Áo polo nam đen viền kẻ, mặt sau">
+              </div>
+            </div>
+            <div class="loupe" id="loupe" hidden aria-hidden="true"></div>
+            <span class="viewer__hint" id="viewer-hint">Kéo ngang để xoay áo</span>
+          </div>
+          <p class="sr-only" id="viewer-live" aria-live="polite"></p>
+          <div class="viewer__bar">
+            <div class="seg" role="group" aria-label="Cách xem">
+              <button type="button" data-mode="rotate" aria-pressed="true">Xoay áo</button>
+              <button type="button" data-mode="loupe" aria-pressed="false">Kính lúp</button>
+            </div>
+            <div class="seg" role="group" aria-label="Mặt áo">
+              <button type="button" data-face="front" aria-pressed="true">Mặt trước</button>
+              <button type="button" data-face="back" aria-pressed="false">Mặt sau</button>
+            </div>
+          </div>
+        </div>
+        <div class="inspect__list">
+          <p class="inspect__lead">Kéo ngang để xoay áo, hoặc bấm một chi tiết để kính lúp phóng đại đúng chỗ đó.</p>
+          <ul class="details">
+            <li><button type="button" class="detail" data-index="0" aria-pressed="false"><strong>Cổ áo viền kẻ</strong><span>Cổ bẻ dệt viền kẻ đỏ và trắng.</span></button></li>
+            <li><button type="button" class="detail" data-index="1" aria-pressed="false"><strong>Bo tay đồng bộ</strong><span>Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.</span></button></li>
+            <li><button type="button" class="detail" data-index="2" aria-pressed="false"><strong>Logo thêu ngực trái</strong><span>Vòng nguyệt quế thêu đỏ trên nền đen.</span></button></li>
+            <li><button type="button" class="detail" data-index="3" aria-pressed="false"><strong>Nẹp áo hai cúc</strong><span>Nẹp ngắn, hai cúc, không rườm rà.</span></button></li>
+          </ul>
+        </div>
       </div>
     </div>
 

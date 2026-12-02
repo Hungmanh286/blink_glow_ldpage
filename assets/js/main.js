@@ -20,12 +20,6 @@
         { slug: 'den-mat-sau', alt: 'Áo polo nam đen viền kẻ, mặt sau' },
         { slug: 'den-gap-gon', alt: 'Áo polo nam đen viền kẻ gấp gọn' },
         { slug: 'den-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen viền kẻ' }
-      ],
-      closeups: [
-        { slug: 'den-co-ao', title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ và trắng.' },
-        { slug: 'den-bo-tay', title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.' },
-        { slug: 'den-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ trên nền đen.' },
-        { slug: 'den-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.' }
       ]
     },
     navy: {
@@ -36,12 +30,6 @@
         { slug: 'navy-mat-sau', alt: 'Áo polo nam xanh navy viền kẻ, mặt sau' },
         { slug: 'navy-gap-gon', alt: 'Áo polo nam xanh navy viền kẻ gấp gọn' },
         { slug: 'navy-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy viền kẻ' }
-      ],
-      closeups: [
-        { slug: 'navy-co-ao', title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ trắng và xanh xám.' },
-        { slug: 'navy-bo-tay', title: 'Bo tay đồng bộ', desc: 'Viền kẻ trắng và xanh xám lặp lại ở bo tay.' },
-        { slug: 'navy-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu xanh nhạt trên nền navy.' },
-        { slug: 'navy-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.' }
       ]
     },
     trang: {
@@ -52,12 +40,6 @@
         { slug: 'trang-mat-sau', alt: 'Áo polo nam trắng viền kẻ, mặt sau' },
         { slug: 'trang-gap-gon', alt: 'Áo polo nam trắng viền kẻ gấp gọn' },
         { slug: 'trang-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng viền kẻ' }
-      ],
-      closeups: [
-        { slug: 'trang-co-ao', title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ đô và xanh nhạt.' },
-        { slug: 'trang-bo-tay', title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.' },
-        { slug: 'trang-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.' },
-        { slug: 'trang-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.' }
       ]
     },
     'den-caro': {
@@ -68,12 +50,6 @@
         { slug: 'den-caro-mat-sau', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt sau' },
         { slug: 'den-caro-gap-gon', alt: 'Áo polo nam đen cổ caro vàng và trắng gấp gọn' },
         { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro vàng và trắng' }
-      ],
-      closeups: [
-        { slug: 'den-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', alt: 'Cổ áo họa tiết caro trên áo polo đen cổ caro vàng và trắng' },
-        { slug: 'den-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', alt: 'Logo thêu ngực trái trên áo polo đen cổ caro vàng và trắng' },
-        { slug: 'den-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo đen cổ caro vàng và trắng' },
-        { slug: 'den-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo đen cổ caro vàng và trắng' }
       ]
     },
     'navy-caro': {
@@ -84,12 +60,6 @@
         { slug: 'navy-caro-mat-sau', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt sau' },
         { slug: 'navy-caro-gap-gon', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ gấp gọn' },
         { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy cổ caro xanh lá và đỏ' }
-      ],
-      closeups: [
-        { slug: 'navy-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền navy.', alt: 'Cổ áo họa tiết caro trên áo polo xanh navy cổ caro xanh lá và đỏ' },
-        { slug: 'navy-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', alt: 'Logo thêu ngực trái trên áo polo xanh navy cổ caro xanh lá và đỏ' },
-        { slug: 'navy-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo xanh navy cổ caro xanh lá và đỏ' },
-        { slug: 'navy-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo xanh navy cổ caro xanh lá và đỏ' }
       ]
     },
     'trang-caro': {
@@ -100,14 +70,48 @@
         { slug: 'trang-caro-mat-sau', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt sau' },
         { slug: 'trang-caro-gap-gon', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ gấp gọn' },
         { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro xanh lá và đỏ' }
-      ],
-      closeups: [
-        { slug: 'trang-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', alt: 'Cổ áo họa tiết caro trên áo polo trắng cổ caro xanh lá và đỏ' },
-        { slug: 'trang-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', alt: 'Logo thêu ngực trái trên áo polo trắng cổ caro xanh lá và đỏ' },
-        { slug: 'trang-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo trắng cổ caro xanh lá và đỏ' },
-        { slug: 'trang-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo trắng cổ caro xanh lá và đỏ' }
       ]
     }
+  };
+
+  // Chi tiết để soi bằng kính lúp: face = mặt áo; x, y = vị trí (0-1) trên ảnh thư viện 4:5
+  var DETAILS = {
+    'den': [
+      { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ và trắng.', face: 'front', x: 0.595, y: 0.297 },
+      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.843, y: 0.504 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ trên nền đen.', face: 'front', x: 0.625, y: 0.432 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
+    ],
+    'navy': [
+      { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ trắng và xanh xám.', face: 'front', x: 0.587, y: 0.309 },
+      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ trắng và xanh xám lặp lại ở bo tay.', face: 'front', x: 0.81, y: 0.519 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu xanh nhạt trên nền navy.', face: 'front', x: 0.616, y: 0.463 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
+    ],
+    'trang': [
+      { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ đô và xanh nhạt.', face: 'front', x: 0.599, y: 0.284 },
+      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.841, y: 0.505 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.', face: 'front', x: 0.612, y: 0.426 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.494, y: 0.34 }
+    ],
+    'den-caro': [
+      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', face: 'front', x: 0.505, y: 0.285 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', face: 'front', x: 0.63, y: 0.407 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.348 },
+      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.505, y: 0.235 }
+    ],
+    'navy-caro': [
+      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền navy.', face: 'front', x: 0.5, y: 0.278 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', face: 'front', x: 0.611, y: 0.424 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
+      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.235 }
+    ],
+    'trang-caro': [
+      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', face: 'front', x: 0.495, y: 0.285 },
+      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', face: 'front', x: 0.625, y: 0.422 },
+      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
+      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.24 }
+    ]
   };
 
   // Ảnh hero: mọi mẫu đều dùng ảnh người mẫu (ảnh thứ 4 của thư viện)
@@ -160,7 +164,6 @@
   /* ---------- Render ---------- */
   var mainImg = $('#gallery-main');
   var thumbsWrap = $('#gallery-thumbs');
-  var closeupFigs = $$('#closeups figure');
   var heroImg = $('#hero-img');
 
   function renderHero() {
@@ -187,20 +190,6 @@
       btn.setAttribute('aria-label', im.alt);
       btn.setAttribute('aria-pressed', String(i === idx));
       $('img', btn).src = IMG + 'polo-' + im.slug + '-thumb.webp';
-    });
-  }
-
-  function renderCloseups() {
-    var v = VARIANTS[state.color];
-    closeupFigs.forEach(function (fig, i) {
-      var c = v.closeups[i];
-      if (!c) return;
-      var img = $('img', fig);
-      img.src = IMG + 'polo-' + c.slug + '-640.webp';
-      img.srcset = srcset(c.slug, [480, 640, 960]);
-      img.alt = c.alt || (c.title + ' – áo polo ' + v.short.toLowerCase());
-      $('strong', fig).textContent = c.title;
-      $('span', fig).textContent = c.desc;
     });
   }
 
@@ -248,7 +237,7 @@
       render();
       renderHero();
       renderGallery();
-      renderCloseups();
+      renderViewer();
     });
   });
   $$('[data-pick-color]').forEach(function (a) {
@@ -258,7 +247,7 @@
       render();
       renderHero();
       renderGallery();
-      renderCloseups();
+      renderViewer();
     });
   });
   $$('.js-size').forEach(function (b) {
@@ -277,6 +266,231 @@
       state.idx = Number(btn.getAttribute('data-index')) || 0;
       renderGallery();
     });
+  }
+
+  /* ---------- Xem áo: xoay 3D (kéo ngang) + kính lúp ---------- */
+  var stage = $('#viewer-stage');
+  var card = $('#viewer-card');
+  var faceEl = { front: $('#viewer-front'), back: $('#viewer-back') };
+  var loupe = $('#loupe');
+  var hint = $('#viewer-hint');
+  var live = $('#viewer-live');
+  var detailBtns = $$('.detail');
+  var ZOOM = 2.2;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var view = { mode: 'rotate', angle: 0, face: 'front', pin: null, touched: false, drag: null };
+
+  function parity(angle) { return ((Math.round(angle / 180) % 2) + 2) % 2; }
+
+  function setAngle(a, animate) {
+    card.style.transition = animate && !reduceMotion ? 'transform .6s cubic-bezier(.2, .8, .2, 1)' : 'none';
+    card.style.transform = 'rotateY(' + a + 'deg)';
+    view.angle = a;
+    stage.style.setProperty('--cos', Math.abs(Math.cos(a * Math.PI / 180)).toFixed(3));
+  }
+  function syncFaceButtons() {
+    $$('[data-face]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-face') === view.face)); });
+  }
+  function clearActive() {
+    detailBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+  function hideLoupe() { loupe.hidden = true; }
+
+  function zoomUrl(face) {
+    return IMG + 'polo-' + VARIANTS[state.color].images[face === 'front' ? 0 : 1].slug + '-zoom.webp';
+  }
+  function warmZoom(face) {
+    // tải trước ảnh nét để kính lúp không bị nhòe lúc mới bật
+    var im = new Image();
+    im.src = zoomUrl(face);
+  }
+
+  function placeLoupe(px, py, lifted) {
+    var r = stage.getBoundingClientRect();
+    loupe.hidden = false;
+    var d = loupe.offsetWidth;
+    px = Math.max(0, Math.min(r.width, px));
+    py = Math.max(0, Math.min(r.height, py));
+    // Lớp trên: ảnh riêng 1620px đã xử lý để soi nét; lớp dưới: ảnh 1080 hiện ngay trong lúc ảnh lớn còn tải
+    var base = faceEl[view.face];
+    var size = (r.width * ZOOM) + 'px ' + (r.height * ZOOM) + 'px';
+    var pos = (d / 2 - px * ZOOM) + 'px ' + (d / 2 - py * ZOOM) + 'px';
+    loupe.style.backgroundImage = 'url("' + zoomUrl(view.face) + '"), url("' + (base.currentSrc || base.src) + '")';
+    loupe.style.backgroundSize = size + ', ' + size;
+    loupe.style.backgroundPosition = pos + ', ' + pos;
+    // trên màn hình cảm ứng, đặt kính lúp phía trên ngón tay để không bị che
+    loupe.style.transform = 'translate(' + (px - d / 2) + 'px, ' + (py - d / 2 - (lifted ? d * 0.75 : 0)) + 'px)';
+  }
+  function pointerPos(e) {
+    var r = stage.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+  function placePin() {
+    if (view.mode !== 'loupe' || !view.pin) { if (view.mode !== 'loupe' || !view.pin) hideLoupe(); return; }
+    var r = stage.getBoundingClientRect();
+    placeLoupe(view.pin.x * r.width, view.pin.y * r.height, false);
+  }
+
+  function setFace(f, animate) {
+    var k = Math.round(view.angle / 180);
+    if (((k % 2) + 2) % 2 !== (f === 'back' ? 1 : 0)) k += 1;
+    var changed = view.face !== f || Math.abs(view.angle - k * 180) > 0.5;
+    view.face = f;
+    syncFaceButtons();
+    setAngle(k * 180, animate);
+    if (live) live.textContent = f === 'back' ? 'Đang xem mặt sau' : 'Đang xem mặt trước';
+    hideLoupe(); // chỉ hiện kính lúp khi áo đã dừng hẳn
+    if (animate && !reduceMotion && changed) setTimeout(placePin, 640); else placePin();
+  }
+
+  function applyMode(m) {
+    view.mode = m;
+    stage.classList.toggle('mode-loupe', m === 'loupe');
+    $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
+    if (hint) hint.textContent = m === 'loupe' ? 'Di chuột hoặc chạm và kéo để soi' : 'Kéo ngang để xoay áo';
+  }
+  function setMode(m) {
+    applyMode(m);
+    if (m === 'loupe') { warmZoom('front'); warmZoom('back'); setFace(parity(view.angle) ? 'back' : 'front', true); } else hideLoupe();
+  }
+
+  function pickDetail(i) {
+    var d = (DETAILS[state.color] || [])[i];
+    if (!d) return;
+    detailBtns.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+    view.pin = { x: d.x, y: d.y };
+    view.touched = true;
+    if (hint) hint.classList.add('is-gone');
+    applyMode('loupe');
+    warmZoom(d.face);
+    setFace(d.face, true);
+    var r = stage.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      stage.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  function renderViewer() {
+    var v = VARIANTS[state.color];
+    var ds = DETAILS[state.color] || [];
+    faceEl.front.src = IMG + 'polo-' + v.images[0].slug + '-1080.webp';
+    faceEl.front.alt = v.images[0].alt;
+    faceEl.back.src = IMG + 'polo-' + v.images[1].slug + '-1080.webp';
+    faceEl.back.alt = v.images[1].alt;
+    detailBtns.forEach(function (b, i) {
+      var d = ds[i];
+      if (!d) { b.hidden = true; return; }
+      b.hidden = false;
+      $('strong', b).textContent = d.title;
+      $('span', b).textContent = d.desc;
+    });
+    view.pin = null;
+    clearActive();
+    hideLoupe();
+    view.face = 'front';
+    syncFaceButtons();
+    setAngle(0, false);
+  }
+
+  if (stage && card && loupe) {
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      view.touched = true;
+      if (hint) hint.classList.add('is-gone');
+      if (view.mode === 'loupe') {
+        if (e.pointerType !== 'mouse') {
+          stage.setPointerCapture(e.pointerId);
+          view.pin = null;
+          clearActive();
+          var p = pointerPos(e);
+          placeLoupe(p[0], p[1], true);
+        }
+        return;
+      }
+      view.drag = { id: e.pointerId, x: e.clientX, a: view.angle, lx: e.clientX, lt: e.timeStamp, v: 0 };
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-dragging');
+    });
+
+    stage.addEventListener('pointermove', function (e) {
+      if (view.mode === 'loupe') {
+        if (e.pointerType === 'mouse') {
+          var p = pointerPos(e);
+          placeLoupe(p[0], p[1], false);
+        } else if (e.buttons) {
+          var q = pointerPos(e);
+          placeLoupe(q[0], q[1], true);
+        }
+        return;
+      }
+      var d = view.drag;
+      if (!d || d.id !== e.pointerId) return;
+      var dt = Math.max(1, e.timeStamp - d.lt);
+      d.v = (e.clientX - d.lx) / dt;
+      d.lx = e.clientX;
+      d.lt = e.timeStamp;
+      setAngle(d.a + (e.clientX - d.x) * 0.45, false);
+    });
+
+    var endDrag = function (e) {
+      var d = view.drag;
+      if (!d || d.id !== e.pointerId) return;
+      view.drag = null;
+      stage.classList.remove('is-dragging');
+      // thả tay: trượt tiếp theo đà kéo rồi dừng đúng mặt trước hoặc mặt sau
+      // (đà bị giới hạn, và bỏ qua nếu tay đã dừng một lúc trước khi thả, để kéo nhanh không bị xoay quá đà)
+      var momentum = e.timeStamp - d.lt > 80 ? 0 : Math.max(-60, Math.min(60, d.v * 40));
+      var target = Math.round((view.angle + momentum) / 180) * 180;
+      view.face = parity(target) ? 'back' : 'front';
+      view.pin = null;
+      clearActive();
+      syncFaceButtons();
+      setAngle(target, true);
+      if (live) live.textContent = view.face === 'back' ? 'Đang xem mặt sau' : 'Đang xem mặt trước';
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', function (e) {
+      if (view.mode === 'loupe' && e.pointerType === 'mouse') placePin();
+    });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      view.touched = true;
+      view.pin = null;
+      clearActive();
+      setFace(view.face === 'front' ? 'back' : 'front', true);
+    });
+
+    $$('[data-mode]').forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+    });
+    $$('[data-face]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        view.pin = null;
+        clearActive();
+        setFace(b.getAttribute('data-face'), true);
+      });
+    });
+    detailBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { pickDetail(i); });
+    });
+    window.addEventListener('resize', function () { if (view.mode === 'loupe' && view.pin) placePin(); });
+
+    // Gợi ý lần đầu: áo nghiêng nhẹ rồi trở lại, báo cho khách biết có thể kéo để xoay
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var nudged = false;
+      new IntersectionObserver(function (entries, obs) {
+        if (nudged || !entries[0].isIntersecting) return;
+        nudged = true;
+        obs.disconnect();
+        setTimeout(function () {
+          if (view.touched) return;
+          setAngle(26, true);
+          setTimeout(function () { if (!view.touched) setAngle(0, true); }, 750);
+        }, 400);
+      }, { threshold: 0.6 }).observe(stage);
+    }
   }
 
   /* ---------- Thanh mua hàng (mobile): hiện sau khi khách đã xem sản phẩm, ẩn khi tới form ---------- */
