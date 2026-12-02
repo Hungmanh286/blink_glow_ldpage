@@ -24,6 +24,16 @@ logo.jpg               file logo gốc (không dùng trực tiếp trên trang, 
 scripts/set-domain.mjs  đổi domain giữ chỗ trong index.html, robots.txt, sitemap.xml
 ```
 
+## Thứ tự các phần trên trang (cảm xúc trước, giá sau)
+
+1. Hero: dải Flash Sale + tiêu đề + ảnh lớn + chấm chọn màu (không có giá)
+2. Dải tin cậy: 4 lý do mua
+3. Sản phẩm: giá xuất hiện lần đầu ở đây
+4. Cận cảnh + chất liệu, rồi video/ảnh thực tế/feedback
+5. Combo ưu đãi, rồi chính sách, rồi form đặt hàng
+
+Trên điện thoại có thanh "Đặt hàng" dính đáy, chỉ hiện sau khi khách đã cuộn qua khối giá và ẩn khi tới form.
+
 ## Việc BẮT BUỘC làm trước khi chạy quảng cáo / lên host
 
 1. **Đổi domain.** Hiện đang là `https://YOUR-DOMAIN.vn`:

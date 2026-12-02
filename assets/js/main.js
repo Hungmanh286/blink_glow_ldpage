@@ -61,6 +61,13 @@
     }
   };
 
+  // Ảnh hero theo màu (navy chưa có ảnh người mẫu nên dùng ảnh mặt trước)
+  var HERO = {
+    den: { slug: 'den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng, logo thêu ngực trái' },
+    navy: { slug: 'navy-mat-truoc', alt: 'Áo polo nam xanh navy viền kẻ trắng và xanh xám, mặt trước' },
+    trang: { slug: 'trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đỏ đô và xanh nhạt' }
+  };
+
   var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc kèm quà tặng' };
 
   var state = { color: 'den', idx: 0, size: 'M', qty: 1 };
@@ -102,6 +109,15 @@
   var mainImg = $('#gallery-main');
   var thumbsWrap = $('#gallery-thumbs');
   var closeupFigs = $$('#closeups figure');
+  var heroImg = $('#hero-img');
+
+  function renderHero() {
+    if (!heroImg) return;
+    var h = HERO[state.color];
+    heroImg.src = IMG + 'polo-' + h.slug + '-720.webp';
+    heroImg.srcset = srcset(h.slug, [480, 720, 1080]);
+    heroImg.alt = h.alt;
+  }
 
   function renderGallery() {
     if (!mainImg || !thumbsWrap) return;
@@ -177,6 +193,7 @@
       state.color = b.getAttribute('data-color');
       state.idx = 0;
       render();
+      renderHero();
       renderGallery();
       renderCloseups();
     });
@@ -197,6 +214,28 @@
       state.idx = Number(btn.getAttribute('data-index')) || 0;
       renderGallery();
     });
+  }
+
+  /* ---------- Thanh mua hàng (mobile): hiện sau khi khách đã xem sản phẩm, ẩn khi tới form ---------- */
+  var buybar = $('#buybar');
+  var secProduct = $('#san-pham');
+  var secOrder = $('#dat-hang');
+  var priceAnchor = $('#san-pham .price-row') || secProduct;
+  if (buybar && secProduct && secOrder) {
+    var ticking = false;
+    var updateBuybar = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      // Chỉ hiện sau khi khách đã cuộn qua khối giá trong phần sản phẩm, và ẩn khi form đặt hàng xuất hiện
+      var show = priceAnchor.getBoundingClientRect().bottom < vh * 0.4 && secOrder.getBoundingClientRect().top > vh;
+      buybar.classList.toggle('is-on', show);
+    };
+    var requestUpdate = function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateBuybar); }
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    updateBuybar();
   }
 
   /* ---------- Đếm ngược Flash Sale ---------- */

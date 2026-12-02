@@ -137,60 +137,62 @@
 
 <main id="main" data-sale-start="2026-12-02" data-sale-days="30">
 
-<!-- ===== PHẦN 1 – THU HÚT ===== -->
+<!-- ===== PHẦN 1 – THU HÚT (cảm xúc trước, giá sau) ===== -->
 <section class="hero container" aria-labelledby="hero-title">
   <div class="hero__copy">
+    <p class="eyebrow">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M13.5 2 5 13.5h5.2L9 22l9-12.2h-5.4z"/></svg>
+      <b>Flash Sale</b>
+      <span><span data-countdown-lead>Ưu đãi đến hết</span> <strong class="tnum" data-countdown><time datetime="2026-12-31">31/12/2026</time></strong></span>
+    </p>
     <h1 id="hero-title" class="hero__title">Áo polo viền kẻ: gọn, sang, mặc là chỉn chu.</h1>
     <p class="hero__lead">Cổ áo và bo tay dệt viền kẻ, logo thêu ngực trái. Có 3 màu: đen, xanh navy và trắng.</p>
 
-    <div class="hero__offer">
-      <!-- Khối giá flash sale -->
-      <div class="flash">
-        <div class="flash__row">
-          <div class="flash__price">
-            <span class="badge badge--white badge--lg tnum"><span class="sr-only">Giảm </span>-62%</span>
-            <span class="flash__now tnum"><span class="sr-only">Giá flash sale </span>499.000đ</span>
-          </div>
-          <div class="flash__label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M13.5 2 5 13.5h5.2L9 22l9-12.2h-5.4z"/></svg>
-            Flash Sale
-          </div>
-        </div>
-        <div class="flash__row flash__row--sub">
-          <span class="tnum"><span class="sr-only">Giá gốc </span><s>1.299.999đ</s></span>
-          <span class="countdown"><span data-countdown-lead>Ưu đãi đến hết</span> <strong class="tnum" data-countdown><time datetime="2026-12-31">31/12/2026</time></strong></span>
-        </div>
+    <fieldset class="option option--tight hero__colors">
+      <legend class="option__label">Chọn màu: <span data-color-label>Đen, viền đỏ và trắng</span></legend>
+      <div class="dots">
+        <button type="button" class="dot js-color" data-color="den" aria-pressed="true" aria-label="Đen, viền đỏ và trắng"><img src="assets/img/swatch-den.webp" width="240" height="240" decoding="async" alt=""></button>
+        <button type="button" class="dot js-color" data-color="navy" aria-pressed="false" aria-label="Xanh navy, viền trắng và xanh xám"><img src="assets/img/swatch-navy.webp" width="240" height="240" decoding="async" alt=""></button>
+        <button type="button" class="dot js-color" data-color="trang" aria-pressed="false" aria-label="Trắng, viền đỏ đô và xanh nhạt"><img src="assets/img/swatch-trang.webp" width="240" height="240" decoding="async" alt=""></button>
       </div>
+    </fieldset>
 
-      <ul class="chips">
-        <li class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 1 0 8v2h18v-2a2 2 0 0 1 0-8V6H3z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg>Mua 2 giảm [X]%</li>
-        <li class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 1 0 8v2h18v-2a2 2 0 0 1 0-8V6H3z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg>Mua 3 tặng [QUÀ TẶNG]</li>
-        <li class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 1 0 8v2h18v-2a2 2 0 0 1 0-8V6H3z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg>Đổi size trong [X] ngày</li>
-      </ul>
+    <div class="hero__cta">
+      <a class="btn btn--dark btn--xl" href="#san-pham">Chọn màu &amp; size</a>
+      <p class="hero__sold"><strong class="tnum">99</strong> người đã mua</p>
     </div>
-
-    <p class="hero__sold"><strong class="tnum">99</strong> người đã mua</p>
-    <a class="btn btn--dark btn--xl" href="#dat-hang">Đặt hàng ngay</a>
   </div>
 
-  <div class="hero__media">
-    <figure>
-      <img src="assets/img/polo-den-nguoi-mau-720.webp"
-           srcset="assets/img/polo-den-nguoi-mau-480.webp 480w, assets/img/polo-den-nguoi-mau-720.webp 720w"
-           sizes="(min-width: 976px) 270px, 42vw"
-           width="720" height="900" fetchpriority="high" decoding="async"
-           alt="Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng, logo thêu ngực trái">
-      <figcaption>Đen viền đỏ trắng</figcaption>
-    </figure>
-    <figure class="is-offset">
-      <img src="assets/img/polo-navy-mat-truoc-720.webp"
-           srcset="assets/img/polo-navy-mat-truoc-480.webp 480w, assets/img/polo-navy-mat-truoc-720.webp 720w"
-           sizes="(min-width: 976px) 270px, 42vw"
-           width="720" height="900" decoding="async"
-           alt="Áo polo nam xanh navy viền kẻ trắng và xanh xám, mặt trước">
-      <figcaption>Xanh navy viền trắng xanh xám</figcaption>
-    </figure>
-  </div>
+  <figure class="hero__media">
+    <img id="hero-img" src="assets/img/polo-den-nguoi-mau-720.webp"
+         srcset="assets/img/polo-den-nguoi-mau-480.webp 480w, assets/img/polo-den-nguoi-mau-720.webp 720w, assets/img/polo-den-nguoi-mau-1080.webp 1080w"
+         sizes="(min-width: 976px) 520px, calc(100vw - 48px)"
+         width="720" height="900" fetchpriority="high" decoding="async"
+         alt="Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng, logo thêu ngực trái">
+    <figcaption data-color-label>Đen, viền đỏ và trắng</figcaption>
+  </figure>
+</section>
+
+<!-- Dải tin cậy: lý do mua, chưa nhắc giá -->
+<section class="trust" aria-label="Điểm nổi bật của áo">
+  <ul class="container trust__list">
+    <li class="trust__item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9c3-2 6 2 9 0s6 2 9 0M3 15c3-2 6 2 9 0s6 2 9 0"/></svg>
+      <div><strong>Cotton piqué thoáng</strong><span>Vân nổi nhỏ đều, giữ dáng gọn</span></div>
+    </li>
+    <li class="trust__item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div><strong>Viền kẻ dệt hai màu</strong><span>Cổ và bo tay đồng bộ</span></div>
+    </li>
+    <li class="trust__item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+      <div><strong>Đổi size trong [X] ngày</strong><span>Theo chính sách đổi size của shop</span></div>
+    </li>
+    <li class="trust__item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg>
+      <div><strong>Tư vấn size trước khi chốt</strong><span>Nhắn chiều cao, cân nặng</span></div>
+    </li>
+  </ul>
 </section>
 
 <!-- ===== PHẦN 2 – GIỚI THIỆU SẢN PHẨM ===== -->
@@ -331,27 +333,6 @@
       </div>
     </div>
 
-    <div class="block">
-      <h3 class="sub-title">Chính sách rõ ràng</h3>
-      <div class="policies">
-        <article class="policy">
-          <h4>Đổi size</h4>
-          <p>Đổi size trong [X] ngày kể từ khi nhận hàng. Điều kiện: [ĐIỀU KIỆN ĐỔI].</p>
-        </article>
-        <article class="policy">
-          <h4>Đổi trả khi có lỗi</h4>
-          <p>Lỗi từ shop: [CHÍNH SÁCH ĐỔI TRẢ / HOÀN TIỀN].</p>
-        </article>
-        <article class="policy">
-          <h4>Giao hàng và thanh toán</h4>
-          <p>[PHÍ SHIP, THỜI GIAN GIAO, KIỂM TRA HÀNG / COD].</p>
-        </article>
-        <article class="policy">
-          <h4>Tư vấn size</h4>
-          <p>Nhắn chiều cao và cân nặng, shop gợi ý size trước khi bạn chốt đơn.</p>
-        </article>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -409,6 +390,31 @@
     </div>
 
     <p class="offers__note">Giá sale áp dụng trong 30 ngày kể từ ngày mở bán, đến hết <span data-sale-end>31/12/2026</span>.</p>
+  </div>
+</section>
+
+<!-- ===== CHÍNH SÁCH (giảm lo ngại ngay trước khi chốt đơn) ===== -->
+<section id="chinh-sach" class="section section--white section--compact" aria-labelledby="chinh-sach-title">
+  <div class="container block">
+    <h2 id="chinh-sach-title" class="section__title">Chính sách rõ ràng</h2>
+    <div class="policies">
+        <article class="policy">
+          <h4>Đổi size</h4>
+          <p>Đổi size trong [X] ngày kể từ khi nhận hàng. Điều kiện: [ĐIỀU KIỆN ĐỔI].</p>
+        </article>
+        <article class="policy">
+          <h4>Đổi trả khi có lỗi</h4>
+          <p>Lỗi từ shop: [CHÍNH SÁCH ĐỔI TRẢ / HOÀN TIỀN].</p>
+        </article>
+        <article class="policy">
+          <h4>Giao hàng và thanh toán</h4>
+          <p>[PHÍ SHIP, THỜI GIAN GIAO, KIỂM TRA HÀNG / COD].</p>
+        </article>
+        <article class="policy">
+          <h4>Tư vấn size</h4>
+          <p>Nhắn chiều cao và cân nặng, shop gợi ý size trước khi bạn chốt đơn.</p>
+        </article>
+      </div>
   </div>
 </section>
 
@@ -533,6 +539,12 @@
     </address>
   </div>
 </footer>
+
+<!-- Thanh mua hàng dính đáy trên mobile: chỉ hiện sau khi khách đã xem sản phẩm, ẩn khi tới form -->
+<div class="buybar" id="buybar">
+  <p class="buybar__price"><span data-tier-label>Mua lẻ 1 chiếc</span><strong class="tnum" data-tier-price>499.000đ</strong></p>
+  <a class="btn btn--red btn--md" href="#dat-hang">Đặt hàng</a>
+</div>
 
 </body>
 </html>
