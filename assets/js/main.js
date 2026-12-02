@@ -34,7 +34,8 @@
       images: [
         { slug: 'navy-mat-truoc', alt: 'Áo polo nam xanh navy viền kẻ trắng và xanh xám, mặt trước' },
         { slug: 'navy-mat-sau', alt: 'Áo polo nam xanh navy viền kẻ, mặt sau' },
-        { slug: 'navy-gap-gon', alt: 'Áo polo nam xanh navy viền kẻ gấp gọn' }
+        { slug: 'navy-gap-gon', alt: 'Áo polo nam xanh navy viền kẻ gấp gọn' },
+        { slug: 'navy-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy viền kẻ' }
       ],
       closeups: [
         { slug: 'navy-co-ao', title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ trắng và xanh xám.' },
@@ -58,14 +59,65 @@
         { slug: 'trang-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.' },
         { slug: 'trang-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.' }
       ]
+    },
+    'den-caro': {
+      short: 'Đen cổ caro',
+      label: 'Đen, cổ caro vàng và trắng',
+      images: [
+        { slug: 'den-caro-mat-truoc', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt trước' },
+        { slug: 'den-caro-mat-sau', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt sau' },
+        { slug: 'den-caro-gap-gon', alt: 'Áo polo nam đen cổ caro vàng và trắng gấp gọn' },
+        { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro vàng và trắng' }
+      ],
+      closeups: [
+        { slug: 'den-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', alt: 'Cổ áo họa tiết caro trên áo polo đen cổ caro vàng và trắng' },
+        { slug: 'den-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', alt: 'Logo thêu ngực trái trên áo polo đen cổ caro vàng và trắng' },
+        { slug: 'den-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo đen cổ caro vàng và trắng' },
+        { slug: 'den-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo đen cổ caro vàng và trắng' }
+      ]
+    },
+    'navy-caro': {
+      short: 'Xanh navy cổ caro',
+      label: 'Xanh navy, cổ caro xanh lá và đỏ',
+      images: [
+        { slug: 'navy-caro-mat-truoc', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt trước' },
+        { slug: 'navy-caro-mat-sau', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt sau' },
+        { slug: 'navy-caro-gap-gon', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ gấp gọn' },
+        { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy cổ caro xanh lá và đỏ' }
+      ],
+      closeups: [
+        { slug: 'navy-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền navy.', alt: 'Cổ áo họa tiết caro trên áo polo xanh navy cổ caro xanh lá và đỏ' },
+        { slug: 'navy-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', alt: 'Logo thêu ngực trái trên áo polo xanh navy cổ caro xanh lá và đỏ' },
+        { slug: 'navy-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo xanh navy cổ caro xanh lá và đỏ' },
+        { slug: 'navy-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo xanh navy cổ caro xanh lá và đỏ' }
+      ]
+    },
+    'trang-caro': {
+      short: 'Trắng cổ caro',
+      label: 'Trắng, cổ caro xanh lá và đỏ',
+      images: [
+        { slug: 'trang-caro-mat-truoc', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt trước' },
+        { slug: 'trang-caro-mat-sau', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt sau' },
+        { slug: 'trang-caro-gap-gon', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ gấp gọn' },
+        { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro xanh lá và đỏ' }
+      ],
+      closeups: [
+        { slug: 'trang-caro-co-ao', title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', alt: 'Cổ áo họa tiết caro trên áo polo trắng cổ caro xanh lá và đỏ' },
+        { slug: 'trang-caro-logo-theu', title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', alt: 'Logo thêu ngực trái trên áo polo trắng cổ caro xanh lá và đỏ' },
+        { slug: 'trang-caro-nep-ao', title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', alt: 'Nẹp áo hai cúc trên áo polo trắng cổ caro xanh lá và đỏ' },
+        { slug: 'trang-caro-co-sau', title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', alt: 'Cổ sau họa tiết caro của áo polo trắng cổ caro xanh lá và đỏ' }
+      ]
     }
   };
 
-  // Ảnh hero theo màu (navy chưa có ảnh người mẫu nên dùng ảnh mặt trước)
+  // Ảnh hero: mọi mẫu đều dùng ảnh người mẫu (ảnh thứ 4 của thư viện)
   var HERO = {
-    den: { slug: 'den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng, logo thêu ngực trái' },
-    navy: { slug: 'navy-mat-truoc', alt: 'Áo polo nam xanh navy viền kẻ trắng và xanh xám, mặt trước' },
-    trang: { slug: 'trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đỏ đô và xanh nhạt' }
+    'den': { slug: 'den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng' },
+    'navy': { slug: 'navy-nguoi-mau', alt: 'Người mẫu nam mặc áo polo xanh navy viền kẻ trắng và xanh xám' },
+    'trang': { slug: 'trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đỏ đô và xanh nhạt' },
+    'den-caro': { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen cổ caro vàng và trắng' },
+    'navy-caro': { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo xanh navy cổ caro xanh lá và đỏ' },
+    'trang-caro': { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng cổ caro xanh lá và đỏ' }
   };
 
   var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc kèm quà tặng' };
@@ -146,7 +198,7 @@
       var img = $('img', fig);
       img.src = IMG + 'polo-' + c.slug + '-640.webp';
       img.srcset = srcset(c.slug, [320, 640]);
-      img.alt = c.title + ' – áo polo ' + v.short.toLowerCase();
+      img.alt = c.alt || (c.title + ' – áo polo ' + v.short.toLowerCase());
       $('strong', fig).textContent = c.title;
       $('span', fig).textContent = c.desc;
     });
@@ -171,6 +223,7 @@
     var v = VARIANTS[state.color];
 
     $$('.js-color').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === state.color)); });
+    $$('[data-pick-color]').forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-pick-color') === state.color); });
     $$('.js-size').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === state.size)); });
     $$('.js-qty').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-qty')) === state.qty)); });
 
@@ -191,6 +244,16 @@
   $$('.js-color').forEach(function (b) {
     b.addEventListener('click', function () {
       state.color = b.getAttribute('data-color');
+      state.idx = 0;
+      render();
+      renderHero();
+      renderGallery();
+      renderCloseups();
+    });
+  });
+  $$('[data-pick-color]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      state.color = a.getAttribute('data-pick-color');
       state.idx = 0;
       render();
       renderHero();

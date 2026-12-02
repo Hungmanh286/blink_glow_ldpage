@@ -165,8 +165,13 @@ svg { flex: none; }
 .hero__sold { font-size: 15px; color: var(--muted); }
 .hero__sold strong { color: var(--ink); font-weight: 600; }
 .hero__media { margin: 0 auto; width: 100%; max-width: 520px; }
-.hero__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper); }
+.hero__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: var(--paper); }
 .hero__media figcaption { font-size: 13px; padding-top: 10px; color: var(--muted); }
+
+/* Nhóm mẫu theo dòng (hero + ô chọn mẫu) */
+.group-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.dots-groups { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.swatch-groups { display: flex; flex-direction: column; gap: 18px; max-width: 440px; }
 
 /* Dải tin cậy */
 .trust { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -178,6 +183,23 @@ svg { flex: none; }
 .trust__item svg { color: var(--red); margin-top: 2px; }
 .trust__item strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.3; }
 .trust__item span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Dòng sản phẩm (tổng quan 6 mẫu) ---------- */
+.catalog__head { display: flex; flex-direction: column; gap: 12px; }
+.catalog__lead { font-size: 18px; color: var(--muted); max-width: 34em; }
+.line { display: flex; flex-direction: column; gap: 20px; }
+.line__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.line__head h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25; }
+.line__head p { font-size: 15px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); transition: border-color .15s ease, transform .15s ease; }
+.card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.card.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: var(--paper); }
+.card__body { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; }
+.card__body strong { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.card__body span { font-size: 14px; color: var(--muted); }
+.card__body .card__cta { margin-top: 6px; font-weight: 600; color: var(--ink); }
 
 /* ---------- Product (section 2) ---------- */
 .product { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px; align-items: start; }
@@ -382,6 +404,9 @@ svg { flex: none; }
   .success { padding: 8px 0 16px; }
 
   .gallery__thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .dots { gap: 8px; }
+  .dot { width: 48px; height: 48px; }
+  .dots-groups { gap: 12px 16px; }
 
   /* Header gọn: logo + nút đặt hàng cùng một hàng, menu nằm hàng dưới */
   .site-header { padding-top: 12px; padding-bottom: 8px; gap: 6px 12px; }
@@ -406,6 +431,14 @@ svg { flex: none; }
   .trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 24px; padding-bottom: 24px; }
   .trust__item { flex-direction: column; gap: 8px; }
   .section--compact { padding: 48px 0; }
+}
+
+/* Dòng sản phẩm trên điện thoại: mỗi dòng là một hàng ảnh trượt ngang */
+@media (max-width: 760px) {
+  .cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .cards > li { flex: 0 0 68%; scroll-snap-align: start; }
+  .line__head h3 { font-size: 21px; }
+  .catalog__lead { font-size: 16px; }
 }
 
 /* Thanh mua hàng dính đáy: chỉ trên điện thoại, chỉ hiện sau khi khách đã xem sản phẩm */

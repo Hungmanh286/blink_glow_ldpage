@@ -28,9 +28,14 @@ scripts/set-domain.mjs  đổi domain giữ chỗ trong index.html, robots.txt, 
 
 1. Hero: dải Flash Sale + tiêu đề + ảnh lớn + chấm chọn màu (không có giá)
 2. Dải tin cậy: 4 lý do mua
-3. Sản phẩm: giá xuất hiện lần đầu ở đây
-4. Cận cảnh + chất liệu, rồi video/ảnh thực tế/feedback
-5. Combo ưu đãi, rồi chính sách, rồi form đặt hàng
+3. Hai dòng áo (viền kẻ / cổ caro), mỗi dòng 3 màu: tổng quan 6 mẫu bằng ảnh người mẫu
+4. Sản phẩm: giá xuất hiện lần đầu ở đây
+5. Cận cảnh + chất liệu, rồi video/ảnh thực tế/feedback
+6. Combo ưu đãi, rồi chính sách, rồi form đặt hàng
+
+## Quy ước ảnh (để các mẫu luôn đồng nhất)
+
+Mỗi mẫu có đúng 4 ảnh thư viện theo thứ tự: mặt trước, mặt sau, gấp gọn, người mẫu (ảnh người mẫu cũng là ảnh hero khi chọn mẫu đó), và 4 ảnh cận cảnh. Tên file: `polo-<mau>-<bo-phan>-<rong>.webp` (ví dụ `polo-navy-caro-nguoi-mau-720.webp`). Muốn thêm mẫu mới: thêm ảnh theo quy ước này, thêm dòng vào `VARIANTS`/`HERO` trong `assets/js/main.js`, và thêm nút chọn + thẻ ở `index.html`.
 
 Trên điện thoại có thanh "Đặt hàng" dính đáy, chỉ hiện sau khi khách đã cuộn qua khối giá và ẩn khi tới form.
 
