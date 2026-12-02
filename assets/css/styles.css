@@ -331,14 +331,43 @@ svg { flex: none; }
 .site-footer address { font-style: normal; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--on-dark); }
 .site-footer address a:hover { color: var(--white); text-decoration: underline; }
 
+.submit-bar__sum { display: none; }
+
 /* ---------- Small screens ---------- */
 @media (max-width: 600px) {
   .section { padding: 64px 0; }
   .hero { padding-bottom: 64px; gap: 40px; }
   .hero__media { gap: 12px; }
   .hero__media figure.is-offset { margin-top: 32px; }
-  .material, .form-card, .summary { padding: 24px; }
+  .material { padding: 24px; }
   .btn--xl, .btn--lg { padding-left: 28px; padding-right: 28px; }
   .tier { padding: 24px; }
   .tier--featured { padding: 23px; }
+
+  /* Form đặt hàng: tràn sát mép màn hình, ô lớn, dễ bấm bằng một tay */
+  .order-grid { gap: 16px; }
+  .form-card, .summary { margin-inline: calc(var(--gutter) * -1); padding: 24px 20px; }
+  .order-form { gap: 20px; }
+  .field { gap: 6px; }
+  .field input, .field textarea { min-height: 52px; padding: 14px; scroll-margin-bottom: 140px; }
+  .option__label, .field label { font-size: 15px; }
+
+  .pills--sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .pills--qty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pills--sizes .size-btn { min-width: 0; min-height: 48px; padding: 10px 0; }
+  .pills--qty .pill { min-height: 56px; padding: 8px 6px; justify-content: center; text-align: center; font-size: 14px; line-height: 1.25; }
+  .swatches { max-width: none; }
+
+  /* Thanh gửi đơn dính đáy: luôn thấy lựa chọn + tổng tiền khi cuộn form */
+  .submit-bar {
+    position: sticky; bottom: 0; z-index: 5;
+    margin: 4px -20px -24px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 16px rgba(17, 17, 17, .06);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .submit-bar__sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .submit-bar__sum strong { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); white-space: nowrap; }
+  .submit-bar .btn--block { min-height: 52px; padding: 16px 24px; }
+  .success { padding: 8px 0 16px; }
 }

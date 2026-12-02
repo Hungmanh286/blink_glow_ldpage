@@ -239,7 +239,7 @@
 
         <fieldset class="option">
           <legend class="option__label">Kích cỡ hiện có</legend>
-          <div class="pills">
+          <div class="pills pills--sizes">
             <button type="button" class="size-btn js-size" data-size="S" aria-pressed="false">S</button>
             <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M</button>
             <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L</button>
@@ -423,17 +423,17 @@
         <form class="order-form" id="order-form" method="post" novalidate>
           <div class="field">
             <label for="f-name">Họ và tên</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" aria-describedby="err-name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Nguyễn Văn A" aria-describedby="err-name" required>
             <p class="field__error" id="err-name" hidden>Nhập họ tên để shop biết gọi ai.</p>
           </div>
           <div class="field">
             <label for="f-phone">Số điện thoại</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" aria-describedby="err-phone" required>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" spellcheck="false" enterkeyhint="next" placeholder="09xx xxx xxx" aria-describedby="err-phone" required>
             <p class="field__error" id="err-phone" hidden>Số điện thoại cần 10 số, bắt đầu bằng 0.</p>
           </div>
           <div class="field">
             <label for="f-addr">Địa chỉ nhận hàng</label>
-            <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" aria-describedby="err-addr" required></textarea>
+            <textarea id="f-addr" name="address" rows="3" autocomplete="street-address" autocapitalize="sentences" enterkeyhint="next" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" aria-describedby="err-addr" required></textarea>
             <p class="field__error" id="err-addr" hidden>Nhập địa chỉ nhận hàng.</p>
           </div>
 
@@ -448,7 +448,7 @@
 
           <fieldset class="option option--tight">
             <legend class="option__label">Size</legend>
-            <div class="pills">
+            <div class="pills pills--sizes">
               <button type="button" class="size-btn js-size" data-size="S" aria-pressed="false">S</button>
               <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M</button>
               <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L</button>
@@ -459,7 +459,7 @@
 
           <fieldset class="option option--tight">
             <legend class="option__label">Số lượng</legend>
-            <div class="pills">
+            <div class="pills pills--qty">
               <button type="button" class="pill js-qty" data-qty="1" aria-pressed="true">1 chiếc</button>
               <button type="button" class="pill js-qty" data-qty="2" aria-pressed="false">Combo 2 chiếc</button>
               <button type="button" class="pill js-qty" data-qty="3" aria-pressed="false">Combo 3 chiếc</button>
@@ -480,7 +480,10 @@
           <input type="hidden" name="quantity" value="1">
 
           <p class="form-status" id="form-status" role="alert" hidden></p>
-          <button class="btn btn--red btn--block" type="submit">Xác nhận đặt hàng</button>
+          <div class="submit-bar">
+            <p class="submit-bar__sum"><span><span data-color-short>Đen</span>, size <span data-size-out>M</span> · <span data-tier-label>Mua lẻ 1 chiếc</span></span><strong class="tnum" data-tier-price>499.000đ</strong></p>
+            <button class="btn btn--red btn--block" type="submit">Xác nhận đặt hàng</button>
+          </div>
         </form>
 
         <div class="success" id="order-success" role="status" tabindex="-1" hidden>
