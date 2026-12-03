@@ -151,7 +151,8 @@
   <a class="btn btn--dark btn--sm" href="#dat-hang">Đặt hàng</a>
 </header>
 
-<main id="main" data-sale-start="2026-12-02" data-sale-days="30">
+<!-- Khách đã mua (chỉ điền tên KHÁCH THẬT, cách nhau bằng dấu |). data-buyers-others = số người còn lại. Để trống data-buyers thì hiện "99 người đã mua". -->
+<main id="main" data-sale-start="2026-12-02" data-sale-days="30" data-buyers="" data-buyers-others="99">
 
 <!-- ===== PHẦN 1 – THU HÚT (cảm xúc trước, giá sau) ===== -->
 <section class="hero container" aria-labelledby="hero-title">
@@ -188,7 +189,7 @@
 
     <div class="hero__cta">
       <a class="btn btn--dark btn--xl" href="#san-pham">Chọn màu &amp; size</a>
-      <p class="hero__sold"><strong class="tnum">99</strong> người đã mua</p>
+      <p class="hero__sold buyers" data-buyers-line><strong class="tnum">99</strong> người đã mua</p>
     </div>
   </div>
 
@@ -318,7 +319,7 @@
             <span class="tnum"><span class="sr-only">Giá gốc </span><s class="price-row__old">1.299.999đ</s></span>
             <span class="badge tnum"><span class="sr-only">Giảm </span>-62%</span>
           </div>
-          <p class="meta"><strong class="tnum">99</strong> người đã mua</p>
+          <p class="meta buyers" data-buyers-line><strong class="tnum">99</strong> người đã mua</p>
         </div>
 
         <fieldset class="option">
@@ -445,19 +446,32 @@
 
     <div class="block">
       <h3 class="sub-title">Khách hàng nói gì</h3>
-      <!-- TODO: thay bằng feedback thật, chỉ đăng khi khách đã đồng ý -->
+      <!-- TODO: thay bằng đánh giá/feedback THẬT (nguyên văn hoặc ảnh chụp tin nhắn), chỉ đăng khi khách đã đồng ý.
+           Đổi chữ cái trong .review__avatar thành chữ cái đầu tên khách; đổi số sao đúng với đánh giá. -->
       <div class="reviews">
         <article class="review" data-placeholder="review">
-          <p class="review__who">[Tên khách, khu vực]</p>
-          <p class="review__body">[Dán ảnh chụp feedback thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+          <p class="review__body">[Dán nguyên văn nhận xét thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__foot">
+            <span class="review__avatar" aria-hidden="true">?</span>
+            <p class="review__who"><strong>[Tên khách]</strong><span>[Khu vực] · [Màu, size đã mua]</span></p>
+          </div>
         </article>
         <article class="review" data-placeholder="review">
-          <p class="review__who">[Tên khách, khu vực]</p>
-          <p class="review__body">[Dán ảnh chụp feedback thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+          <p class="review__body">[Dán nguyên văn nhận xét thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__foot">
+            <span class="review__avatar" aria-hidden="true">?</span>
+            <p class="review__who"><strong>[Tên khách]</strong><span>[Khu vực] · [Màu, size đã mua]</span></p>
+          </div>
         </article>
         <article class="review" data-placeholder="review">
-          <p class="review__who">[Tên khách, khu vực]</p>
-          <p class="review__body">[Dán ảnh chụp feedback thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+          <p class="review__body">[Dán nguyên văn nhận xét thật của khách. Chỉ đăng khi khách đã đồng ý.]</p>
+          <div class="review__foot">
+            <span class="review__avatar" aria-hidden="true">?</span>
+            <p class="review__who"><strong>[Tên khách]</strong><span>[Khu vực] · [Màu, size đã mua]</span></p>
+          </div>
         </article>
       </div>
     </div>
@@ -682,10 +696,16 @@
   </div>
 </footer>
 
-<!-- Thanh mua hàng dính đáy trên mobile: chỉ hiện sau khi khách đã xem sản phẩm, ẩn khi tới form -->
+<!-- Thanh đặt hàng dính đáy trên mobile: luôn hiện, chỉ ẩn khi form đặt hàng đang trong màn hình -->
 <div class="buybar" id="buybar">
-  <p class="buybar__price"><span data-tier-label>Mua lẻ 1 chiếc</span><strong class="tnum" data-tier-price>499.000đ</strong></p>
-  <a class="btn btn--red btn--md" href="#dat-hang">Đặt hàng</a>
+  <div class="buybar__info">
+    <p class="buybar__label" data-tier-label>Mua lẻ 1 chiếc</p>
+    <p class="buybar__prices tnum"><s data-tier-old>1.299.999đ</s><strong data-tier-price>499.000đ</strong></p>
+  </div>
+  <div class="buybar__act">
+    <p class="buybar__timer"><span data-countdown-lead>Ưu đãi đến hết</span> <b class="tnum" data-countdown><time datetime="2026-12-31">31/12/2026</time></b></p>
+    <a class="btn btn--red btn--md" href="#dat-hang">Đặt hàng</a>
+  </div>
 </div>
 
 </body>

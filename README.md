@@ -37,7 +37,7 @@ scripts/set-domain.mjs  đổi domain giữ chỗ trong index.html, robots.txt, 
 
 Mỗi mẫu có đúng 4 ảnh thư viện theo thứ tự: mặt trước, mặt sau, gấp gọn, người mẫu (ảnh người mẫu cũng là ảnh hero khi chọn mẫu đó), Phần "Cận cảnh" dùng chính ảnh mặt trước + mặt sau để xoay 3D và soi bằng kính lúp; kính lúp dùng ảnh riêng `polo-<mau>-<mat>-zoom.webp` (1620px, đã khử khối nén và làm nét; thay ảnh gốc thì tạo lại các file này); vị trí các chi tiết khai báo trong `DETAILS` (`assets/js/main.js`, toạ độ 0-1 trên ảnh 4:5). Tên file: `polo-<mau>-<bo-phan>-<rong>.webp` (ví dụ `polo-navy-caro-nguoi-mau-720.webp`). Muốn thêm mẫu mới: thêm ảnh theo quy ước này, thêm dòng vào `VARIANTS`/`HERO` trong `assets/js/main.js`, và thêm nút chọn + thẻ ở `index.html`.
 
-Trên điện thoại có thanh "Đặt hàng" dính đáy, chỉ hiện sau khi khách đã cuộn qua khối giá và ẩn khi tới form.
+Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bán, đếm ngược, nút đặt), luôn hiện và chỉ ẩn khi form đặt hàng trong màn hình. Dòng "đã mua" lấy tên khách thật từ `data-buyers` (cách nhau bằng `|`) và `data-buyers-others` trên thẻ `<main>`; để trống thì hiện "99 người đã mua".
 
 ## Việc BẮT BUỘC làm trước khi chạy quảng cáo / lên host
 

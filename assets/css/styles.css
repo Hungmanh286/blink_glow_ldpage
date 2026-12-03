@@ -333,9 +333,23 @@ svg { flex: none; }
 
 .block { display: flex; flex-direction: column; gap: 20px; }
 .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-.review { background: var(--white); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; }
-.review__who { font-weight: 600; }
-.review__body { color: var(--muted); text-wrap: pretty; }
+.review { background: var(--white); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.review__stars { color: #C8890A; font-size: 16px; letter-spacing: 3px; line-height: 1; }
+.review__body { color: var(--ink); text-wrap: pretty; flex: 1; }
+.review__foot { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.review__avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+.review__who { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.review__who strong { font-weight: 600; }
+.review__who span { font-size: 13px; color: var(--muted); }
+
+/* Dòng "đã mua": hiện tên khách thật khi có dữ liệu */
+.buyers__avatars { display: inline-flex; vertical-align: middle; margin-right: 10px; }
+.buyers__avatars i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--paper); margin-left: -8px; display: grid; place-items: center; font: 700 11px/1 var(--font-display); font-style: normal; color: var(--white); background: var(--ink); }
+.buyers__avatars i:first-child { margin-left: 0; }
+.buyers__avatars i:nth-child(2) { background: var(--red); }
+.buyers__avatars i:nth-child(3) { background: #3D4A5C; }
+.buyers__text { vertical-align: middle; }
+.buyers__text strong { color: var(--ink); font-weight: 600; }
 
 .policies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); border-top: 1px solid var(--ink); }
 .policy { padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
@@ -506,19 +520,28 @@ svg { flex: none; }
   .catalog__lead { font-size: 16px; }
 }
 
-/* Thanh mua hàng dính đáy: chỉ trên điện thoại, chỉ hiện sau khi khách đã xem sản phẩm */
+/* Thanh đặt hàng dính đáy: chỉ trên điện thoại, luôn hiện (ẩn khi form đặt hàng trong màn hình) */
 @media (max-width: 760px) {
   .buybar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -8px 16px rgba(17, 17, 17, .08);
     transform: translateY(110%); visibility: hidden; transition: transform .2s ease, visibility .2s;
   }
   .buybar.is-on { transform: none; visibility: visible; }
-  .buybar__price { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-  .buybar__price span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .buybar__price strong { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
-  .buybar .btn { flex: none; min-height: 48px; }
-  .site-footer { padding-bottom: 104px; }
+  .buybar__info { min-width: 0; line-height: 1.2; }
+  .buybar__label { margin: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar__prices { margin: 2px 0 0; display: flex; flex-direction: column; }
+  .buybar__prices s { font-size: 13px; color: var(--muted); }
+  .buybar__prices strong { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--red); letter-spacing: -.01em; }
+  .buybar__act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+  .buybar__timer { margin: 0; font-size: 12px; color: var(--red-dark); font-weight: 600; background: #F9E4E7; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .buybar__timer b { font-weight: 700; }
+  .buybar .btn { min-height: 46px; min-width: 150px; padding-inline: 20px; }
+  .site-footer { padding-bottom: 120px; }
+}
+@media (max-width: 360px) {
+  .buybar__prices strong { font-size: 21px; }
+  .buybar .btn { min-width: 124px; padding-inline: 14px; }
 }

@@ -493,19 +493,16 @@
     }
   }
 
-  /* ---------- Thanh mua hàng (mobile): hiện sau khi khách đã xem sản phẩm, ẩn khi tới form ---------- */
+  /* ---------- Thanh đặt hàng dính đáy (mobile): luôn hiện, chỉ ẩn khi form đặt hàng đang trong màn hình ---------- */
   var buybar = $('#buybar');
-  var secProduct = $('#san-pham');
   var secOrder = $('#dat-hang');
-  var priceAnchor = $('#san-pham .price-row') || secProduct;
-  if (buybar && secProduct && secOrder) {
+  if (buybar && secOrder) {
     var ticking = false;
     var updateBuybar = function () {
       ticking = false;
+      var r = secOrder.getBoundingClientRect();
       var vh = window.innerHeight;
-      // Chỉ hiện sau khi khách đã cuộn qua khối giá trong phần sản phẩm, và ẩn khi form đặt hàng xuất hiện
-      var show = priceAnchor.getBoundingClientRect().bottom < vh * 0.4 && secOrder.getBoundingClientRect().top > vh;
-      buybar.classList.toggle('is-on', show);
+      buybar.classList.toggle('is-on', !(r.top < vh * 0.85 && r.bottom > 0));
     };
     var requestUpdate = function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(updateBuybar); }
@@ -514,6 +511,33 @@
     window.addEventListener('resize', requestUpdate);
     updateBuybar();
   }
+
+  /* ---------- Dòng "đã mua": tên khách thật (data-buyers trên <main>) + số người còn lại ---------- */
+  (function () {
+    var m = $('#main');
+    var names = ((m && m.getAttribute('data-buyers')) || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4);
+    var others = Number((m && m.getAttribute('data-buyers-others')) || 0);
+    if (!names.length) return;
+    $$('[data-buyers-line]').forEach(function (el) {
+      var av = document.createElement('span');
+      av.className = 'buyers__avatars';
+      av.setAttribute('aria-hidden', 'true');
+      names.slice(0, 3).forEach(function (n) {
+        var i = document.createElement('i');
+        i.textContent = n.charAt(0).toUpperCase();
+        av.appendChild(i);
+      });
+      var tx = document.createElement('span');
+      tx.className = 'buyers__text';
+      var strong = document.createElement('strong');
+      strong.textContent = names.join(', ');
+      tx.appendChild(strong);
+      tx.appendChild(document.createTextNode(others > 0 ? ' và ' + others + ' người khác đã mua' : ' đã mua'));
+      el.textContent = '';
+      el.appendChild(av);
+      el.appendChild(tx);
+    });
+  })();
 
   /* ---------- Video: nút phát lớn (chỉ hiện khi có JS) ---------- */
   var vid = $('#proof-video');
