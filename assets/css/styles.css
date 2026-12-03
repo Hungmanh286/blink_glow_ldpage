@@ -228,6 +228,8 @@ svg { flex: none; }
 .info__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.2; }
 .meta { font-size: 14px; color: var(--muted); }
 .meta strong { color: var(--ink); font-weight: 600; }
+.meta--row { display: flex; align-items: flex-start; gap: 14px; }
+.meta--row > span:first-child { white-space: nowrap; }\n.meta--row > span + span { flex: 1 1 0; min-width: 0; padding-left: 14px; border-left: 1px solid var(--line-strong); }
 .price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .price-row__now { font-family: var(--font-display); font-weight: 800; font-size: 30px; color: var(--red); }
 .price-row__old { font-size: 16px; color: var(--muted); }

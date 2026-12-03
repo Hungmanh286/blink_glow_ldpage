@@ -13,6 +13,7 @@
   /* ---------- Dữ liệu biến thể (khớp với HTML mặc định = màu đen) ---------- */
   var VARIANTS = {
     den: {
+      sku: 'P01',
       short: 'Đen',
       label: 'Đen, viền đỏ và trắng',
       images: [
@@ -23,6 +24,7 @@
       ]
     },
     navy: {
+      sku: 'P02',
       short: 'Xanh navy',
       label: 'Xanh navy, viền trắng và xanh xám',
       images: [
@@ -33,6 +35,7 @@
       ]
     },
     trang: {
+      sku: 'P03',
       short: 'Trắng',
       label: 'Trắng, viền đỏ đô và xanh nhạt',
       images: [
@@ -43,6 +46,7 @@
       ]
     },
     'den-caro': {
+      sku: 'P04',
       short: 'Đen cổ caro',
       label: 'Đen, cổ caro vàng và trắng',
       images: [
@@ -53,6 +57,7 @@
       ]
     },
     'navy-caro': {
+      sku: 'P05',
       short: 'Xanh navy cổ caro',
       label: 'Xanh navy, cổ caro xanh lá và đỏ',
       images: [
@@ -63,6 +68,7 @@
       ]
     },
     'trang-caro': {
+      sku: 'P06',
       short: 'Trắng cổ caro',
       label: 'Trắng, cổ caro xanh lá và đỏ',
       images: [
@@ -124,7 +130,7 @@
     'trang-caro': { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng cổ caro xanh lá và đỏ' }
   };
 
-  var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc kèm quà tặng' };
+  var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc, tặng thêm mũ' };
 
   var state = { color: 'den', idx: 0, size: 'M', qty: 1 };
 
@@ -294,6 +300,7 @@
     $$('.js-qty').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-qty')) === state.qty)); });
 
     setText('[data-color-label]', v.label);
+    setText('[data-sku]', v.sku);
     setText('[data-color-short]', v.short);
     setText('[data-size-out]', state.size);
 
@@ -751,6 +758,7 @@
         name: form.elements.name.value.trim(),
         phone: form.elements.phone.value.trim(),
         address: form.elements.address.value.trim(),
+        sku: (VARIANTS[state.color] || {}).sku || '',
         color: form.elements.color.value,
         size: form.elements.size.value,
         quantity: Number(form.elements.quantity.value),
