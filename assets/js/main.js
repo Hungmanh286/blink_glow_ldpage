@@ -191,6 +191,57 @@
       btn.setAttribute('aria-pressed', String(i === idx));
       $('img', btn).src = IMG + 'polo-' + im.slug + '-thumb.webp';
     });
+    renderSwipe();
+  }
+
+  /* Điện thoại: khung vuốt ngang (scroll-snap) thay cho dải ảnh nhỏ */
+  var gallery = $('.gallery');
+  var track = $('#gallery-track');
+  var countEl = $('#gallery-count');
+  var swipeColor = null;
+
+  function updateCount() {
+    if (!track || !countEl) return;
+    var n = track.children.length;
+    var i = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+    countEl.textContent = (i + 1) + '/' + n;
+    return i;
+  }
+
+  function renderSwipe() {
+    if (!track) return;
+    var v = VARIANTS[state.color];
+    if (swipeColor !== state.color) {
+      swipeColor = state.color;
+      track.textContent = '';
+      v.images.forEach(function (im) {
+        var img = document.createElement('img');
+        img.className = 'gallery__slide';
+        img.src = IMG + 'polo-' + im.slug + '-720.webp';
+        img.srcset = srcset(im.slug, [480, 720, 1080]);
+        img.sizes = 'calc(100vw - 48px)';
+        img.width = 720; img.height = 900;
+        img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = im.alt;
+        track.appendChild(img);
+      });
+    }
+    track.scrollLeft = (track.clientWidth || 0) * Math.min(state.idx, v.images.length - 1);
+    updateCount();
+  }
+
+  if (track) {
+    var swipeRaf = 0;
+    track.addEventListener('scroll', function () {
+      if (swipeRaf) return;
+      swipeRaf = requestAnimationFrame(function () {
+        swipeRaf = 0;
+        if (!track.clientWidth) return;
+        var i = updateCount();
+        if (i !== undefined) state.idx = i;
+      });
+    }, { passive: true });
+    if (gallery) gallery.classList.add('has-swipe');
   }
 
   function renderOrder() {
@@ -231,6 +282,7 @@
     });
   });
   syncTabs();
+  renderSwipe();
 
   function render() {
     var v = VARIANTS[state.color];

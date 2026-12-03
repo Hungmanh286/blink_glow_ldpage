@@ -358,6 +358,11 @@
               srcset="assets/img/polo-den-mat-truoc-480.webp 480w, assets/img/polo-den-mat-truoc-720.webp 720w, assets/img/polo-den-mat-truoc-1080.webp 1080w"
               sizes="(min-width: 1200px) 552px, (min-width: 976px) 46vw, calc(100vw - 48px)" width="720" height="900"
               loading="lazy" decoding="async" alt="Áo polo nam đen viền kẻ đỏ trắng, mặt trước">
+            <!-- Điện thoại: vuốt ngang xem ảnh (JS dựng ảnh theo màu); máy tính dùng ảnh lớn + dải ảnh nhỏ -->
+            <div class="gallery__swipe" role="region" aria-roledescription="carousel" aria-label="Ảnh sản phẩm">
+              <div class="gallery__track" id="gallery-track" tabindex="0"></div>
+              <span class="gallery__count tnum" id="gallery-count" aria-live="polite">1/4</span>
+            </div>
             <div class="gallery__thumbs" id="gallery-thumbs">
               <button type="button" class="thumb" data-index="0" aria-pressed="true"
                 aria-label="Áo polo nam đen viền kẻ đỏ trắng, mặt trước"><img
