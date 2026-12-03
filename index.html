@@ -109,7 +109,7 @@
       "name": "Áo polo nam viền kẻ Blink Glow",
       "description": "Áo polo nam cổ và bo tay dệt viền kẻ, logo thêu ngực trái, vải cotton piqué. Có 3 màu viền kẻ: đen viền đỏ trắng, xanh navy viền trắng xanh xám, trắng viền đỏ đô xanh nhạt; và 3 màu cổ caro: đen, xanh navy, trắng.",
       "category": "Áo polo nam",
-      "material": "Cotton piqué",
+      "material": "65% Cotton, 35% Polyester (piqué, 220 GSM)",
       "color": ["Đen", "Xanh navy", "Trắng", "Đen cổ caro", "Xanh navy cổ caro", "Trắng cổ caro"],
       "size": ["S", "M", "L", "XL", "XXL"],
       "brand": { "@type": "Brand", "name": "Blink Glow" },
@@ -390,9 +390,14 @@
 
             <fieldset class="option">
               <legend class="option__label">Màu: <span data-color-label>Đen, viền đỏ và trắng</span></legend>
-              <div class="swatch-groups">
-                <div class="swatch-group" role="group" aria-label="Dòng viền kẻ">
-                  <p class="group-title">Viền kẻ</p>
+              <div class="swatch-groups" data-tabs>
+                <div class="swatch-tabs" role="group" aria-label="Chọn dòng áo" hidden>
+                  <button type="button" class="swatch-tab" data-tab="vien-ke" aria-pressed="true">Viền kẻ <em>3
+                      mẫu</em></button>
+                  <button type="button" class="swatch-tab" data-tab="co-caro" aria-pressed="false">Cổ caro <em>3
+                      mẫu</em></button>
+                </div>
+                <div class="swatch-group" role="group" aria-label="Dòng viền kẻ" data-group="vien-ke">
                   <div class="swatches">
                     <button type="button" class="swatch js-color" data-color="den" aria-pressed="true"
                       aria-label="Đen, viền đỏ và trắng"><img src="assets/img/swatch-den.webp" width="240" height="240"
@@ -405,8 +410,7 @@
                         height="240" loading="lazy" decoding="async" alt=""><span>Trắng</span></button>
                   </div>
                 </div>
-                <div class="swatch-group" role="group" aria-label="Dòng cổ caro">
-                  <p class="group-title">Cổ caro</p>
+                <div class="swatch-group" role="group" aria-label="Dòng cổ caro" data-group="co-caro">
                   <div class="swatches">
                     <button type="button" class="swatch js-color" data-color="den-caro" aria-pressed="false"
                       aria-label="Đen, cổ caro vàng và trắng"><img src="assets/img/swatch-den-caro.webp" width="240"
@@ -458,19 +462,37 @@
                   </div>
                 </div>
                 <div class="loupe" id="loupe" hidden aria-hidden="true"></div>
+                <div class="viewer__rail" role="group" aria-label="Công cụ xem áo">
+                  <button type="button" class="rbtn" data-mode="rotate" aria-pressed="true" aria-label="Xoay áo"
+                    title="Xoay áo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 12a8 8 0 0 1-13.7 5.6" />
+                      <path d="M4 12A8 8 0 0 1 17.7 6.4" />
+                      <path d="M18 2.5v4h-4" />
+                      <path d="M6 21.5v-4h4" />
+                    </svg>
+                  </button>
+                  <button type="button" class="rbtn" data-mode="loupe" aria-pressed="false" aria-label="Kính lúp"
+                    title="Kính lúp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="10.5" cy="10.5" r="6.5" />
+                      <path d="M20.5 20.5 15.3 15.3" />
+                      <path d="M10.5 8v5M8 10.5h5" />
+                    </svg>
+                  </button>
+                  <button type="button" class="rbtn" data-flip aria-pressed="false" aria-label="Xem mặt sau"
+                    title="Lật mặt sau">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 8h14" />
+                      <path d="m14 4 4 4-4 4" />
+                      <path d="M20 16H6" />
+                      <path d="m10 12-4 4 4 4" />
+                    </svg>
+                  </button>
+                </div>
                 <span class="viewer__hint" id="viewer-hint">Kéo ngang để xoay áo</span>
               </div>
               <p class="sr-only" id="viewer-live" aria-live="polite"></p>
-              <div class="viewer__bar">
-                <div class="seg" role="group" aria-label="Cách xem">
-                  <button type="button" data-mode="rotate" aria-pressed="true">Xoay áo</button>
-                  <button type="button" data-mode="loupe" aria-pressed="false">Kính lúp</button>
-                </div>
-                <div class="seg" role="group" aria-label="Mặt áo">
-                  <button type="button" data-face="front" aria-pressed="true">Mặt trước</button>
-                  <button type="button" data-face="back" aria-pressed="false">Mặt sau</button>
-                </div>
-              </div>
             </div>
             <div class="inspect__list">
               <p class="inspect__lead">Kéo ngang để xoay áo, hoặc bấm một chi tiết để kính lúp phóng đại đúng chỗ đó.
@@ -478,13 +500,14 @@
               <ul class="details">
                 <li><button type="button" class="detail" data-index="0" aria-pressed="false"><strong>Cổ áo viền
                       kẻ</strong><span>Cổ bẻ dệt viền kẻ đỏ và trắng.</span></button></li>
-                <li><button type="button" class="detail" data-index="1" aria-pressed="false"><strong>Bo tay đồng
-                      bộ</strong><span>Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.</span></button></li>
-                <li><button type="button" class="detail" data-index="2" aria-pressed="false"><strong>Logo thêu ngực
-                      trái</strong><span>Vòng nguyệt quế thêu đỏ trên nền đen.</span></button></li>
-                <li><button type="button" class="detail" data-index="3" aria-pressed="false"><strong>Nẹp áo hai
-                      cúc</strong><span>Nẹp ngắn, hai cúc, không rườm rà.</span></button></li>
+                <li><button type="button" class="detail" data-index="1" aria-pressed="false"><strong>Bo
+                      tay</strong><span>Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.</span></button></li>
+                <li><button type="button" class="detail" data-index="2" aria-pressed="false"><strong>Logo
+                      thêu</strong><span>Vòng nguyệt quế thêu đỏ trên nền đen.</span></button></li>
+                <li><button type="button" class="detail" data-index="3" aria-pressed="false"><strong>Nẹp
+                      áo</strong><span>Nẹp ngắn, hai cúc, không rườm rà.</span></button></li>
               </ul>
+              <p class="inspect__cap" id="detail-cap" aria-live="polite">Chạm một chi tiết để phóng đại đúng chỗ đó.</p>
             </div>
           </div>
         </div>
@@ -493,21 +516,36 @@
         <div class="material">
           <div class="material__copy">
             <h3 class="sub-title">Chất liệu cotton piqué</h3>
-            <p>Bề mặt vải dệt kiểu piqué, có vân nổi nhỏ đều. Đây là kiểu vải polo kinh điển: thoáng, dễ mặc quanh năm
-              và giữ dáng áo gọn.</p>
-            <p class="small">Thông số bên cạnh điền theo tem mác và bảng thông số của xưởng.</p>
+            <p>Bề mặt vải dệt kiểu piqué với những đường vân nổi nhỏ đều, mang đến vẻ ngoài chỉn chu và cảm giác thoải
+              mái
+              khi mặc. Chất vải có độ đứng form vừa phải, phù hợp cho cả những dịp đi làm, đi chơi hay gặp gỡ bạn bè.
+            </p>
           </div>
           <dl class="spec">
             <dt>Thành phần</dt>
-            <dd>[__% cotton / __% khác]</dd>
+            <dd>65% Cotton / 35% Polyester</dd>
             <dt>Định lượng</dt>
-            <dd>[___ gsm]</dd>
+            <dd>220 GSM</dd>
             <dt>Form áo</dt>
-            <dd>[Regular / Slim]</dd>
+            <dd>Regular Fit: phom dáng vừa vặn, thoải mái, dễ mặc và phù hợp với nhiều vóc dáng</dd>
             <dt>Cổ và bo tay</dt>
-            <dd>Dòng viền kẻ: dệt viền kẻ hai màu. Dòng cổ caro: cổ dệt họa tiết caro, bo tay trơn</dd>
+            <dd>
+              <ul class="spec__list">
+                <li>Dòng viền kẻ: cổ dệt viền kẻ hai màu, tạo điểm nhấn trẻ trung.</li>
+                <li>Dòng cổ caro: cổ dệt họa tiết caro, kết hợp bo tay trơn, mang phong cách tinh tế.</li>
+              </ul>
+            </dd>
             <dt>Bảo quản</dt>
-            <dd>[HƯỚNG DẪN GIẶT]</dd>
+            <dd>
+              <ul class="spec__list">
+                <li>Giặt ở nhiệt độ thường, ưu tiên giặt nhẹ.</li>
+                <li>Lộn trái áo trước khi giặt.</li>
+                <li>Không sử dụng chất tẩy mạnh.</li>
+                <li>Không giặt chung với quần áo dễ phai màu.</li>
+                <li>Phơi nơi thoáng mát, tránh ánh nắng trực tiếp.</li>
+                <li>Ủi ở nhiệt độ thấp hoặc trung bình.</li>
+              </ul>
+            </dd>
           </dl>
         </div>
       </div>
@@ -564,7 +602,7 @@
                 nhất phần cổ và tay áo, nhìn đơn giản nhưng vẫn có nét riêng. Mặc với quần jean rất ổn.</p>
               <div class="review__foot">
                 <span class="review__avatar" aria-hidden="true">?</span>
-                <p class="review__who"><strong>Hoàng Nam</strong><span>Navy, size M</span></p>
+                <p class="review__who"><strong>Hoàng Nam</strong><span>TP. Hồ Chí Minh · Navy, size M</span></p>
               </div>
             </article>
             <article class="review" data-placeholder="review">
@@ -700,9 +738,14 @@
 
               <fieldset class="option option--tight">
                 <legend class="option__label">Màu: <span data-color-label>Đen, viền đỏ và trắng</span></legend>
-                <div class="swatch-groups">
-                  <div class="swatch-group" role="group" aria-label="Dòng viền kẻ">
-                    <p class="group-title">Viền kẻ</p>
+                <div class="swatch-groups" data-tabs>
+                  <div class="swatch-tabs" role="group" aria-label="Chọn dòng áo" hidden>
+                    <button type="button" class="swatch-tab" data-tab="vien-ke" aria-pressed="true">Viền kẻ <em>3
+                        mẫu</em></button>
+                    <button type="button" class="swatch-tab" data-tab="co-caro" aria-pressed="false">Cổ caro <em>3
+                        mẫu</em></button>
+                  </div>
+                  <div class="swatch-group" role="group" aria-label="Dòng viền kẻ" data-group="vien-ke">
                     <div class="swatches">
                       <button type="button" class="swatch js-color" data-color="den" aria-pressed="true"
                         aria-label="Đen, viền đỏ và trắng"><img src="assets/img/swatch-den.webp" width="240"
@@ -716,8 +759,7 @@
                           height="240" loading="lazy" decoding="async" alt=""><span>Trắng</span></button>
                     </div>
                   </div>
-                  <div class="swatch-group" role="group" aria-label="Dòng cổ caro">
-                    <p class="group-title">Cổ caro</p>
+                  <div class="swatch-group" role="group" aria-label="Dòng cổ caro" data-group="co-caro">
                     <div class="swatches">
                       <button type="button" class="swatch js-color" data-color="den-caro" aria-pressed="false"
                         aria-label="Đen, cổ caro vàng và trắng"><img src="assets/img/swatch-den-caro.webp" width="240"

@@ -78,38 +78,38 @@
   var DETAILS = {
     'den': [
       { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ và trắng.', face: 'front', x: 0.595, y: 0.297 },
-      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.843, y: 0.504 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ trên nền đen.', face: 'front', x: 0.625, y: 0.432 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
+      { title: 'Bo tay', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.843, y: 0.504 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đỏ trên nền đen.', face: 'front', x: 0.625, y: 0.432 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
     ],
     'navy': [
       { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ trắng và xanh xám.', face: 'front', x: 0.587, y: 0.309 },
-      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ trắng và xanh xám lặp lại ở bo tay.', face: 'front', x: 0.81, y: 0.519 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu xanh nhạt trên nền navy.', face: 'front', x: 0.616, y: 0.463 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
+      { title: 'Bo tay', desc: 'Viền kẻ trắng và xanh xám lặp lại ở bo tay.', face: 'front', x: 0.81, y: 0.519 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu xanh nhạt trên nền navy.', face: 'front', x: 0.616, y: 0.463 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 }
     ],
     'trang': [
       { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt viền kẻ đỏ đô và xanh nhạt.', face: 'front', x: 0.599, y: 0.284 },
-      { title: 'Bo tay đồng bộ', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.841, y: 0.505 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.', face: 'front', x: 0.612, y: 0.426 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.494, y: 0.34 }
+      { title: 'Bo tay', desc: 'Viền kẻ lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.841, y: 0.505 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.', face: 'front', x: 0.612, y: 0.426 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.494, y: 0.34 }
     ],
     'den-caro': [
       { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', face: 'front', x: 0.505, y: 0.285 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', face: 'front', x: 0.63, y: 0.407 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.348 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', face: 'front', x: 0.63, y: 0.407 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.348 },
       { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.505, y: 0.235 }
     ],
     'navy-caro': [
       { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền navy.', face: 'front', x: 0.5, y: 0.278 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', face: 'front', x: 0.611, y: 0.424 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', face: 'front', x: 0.611, y: 0.424 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
       { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.235 }
     ],
     'trang-caro': [
       { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', face: 'front', x: 0.495, y: 0.285 },
-      { title: 'Logo thêu ngực trái', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', face: 'front', x: 0.625, y: 0.422 },
-      { title: 'Nẹp áo hai cúc', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', face: 'front', x: 0.625, y: 0.422 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
       { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.24 }
     ]
   };
@@ -208,8 +208,33 @@
     if (sImg) sImg.src = IMG + 'polo-' + v.images[0].slug + '-480.webp';
   }
 
+  /* Tab chọn dòng áo: mở nhóm chứa màu đang chọn (khi màu đổi); bấm tab để xem nhóm kia */
+  var tabsLastColor = null;
+  function showTab(box, key) {
+    $$('.swatch-tab', box).forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-tab') === key)); });
+    $$('.swatch-group', box).forEach(function (g) { g.hidden = g.getAttribute('data-group') !== key; });
+  }
+  function syncTabs() {
+    if (tabsLastColor === state.color) return;
+    tabsLastColor = state.color;
+    $$('[data-tabs]').forEach(function (box) {
+      var btn = $('.js-color[data-color="' + state.color + '"]', box);
+      var g = btn && btn.closest('.swatch-group');
+      if (g) showTab(box, g.getAttribute('data-group'));
+    });
+  }
+  $$('[data-tabs]').forEach(function (box) {
+    var bar = $('.swatch-tabs', box);
+    if (bar) bar.hidden = false;
+    $$('.swatch-tab', box).forEach(function (t) {
+      t.addEventListener('click', function () { showTab(box, t.getAttribute('data-tab')); });
+    });
+  });
+  syncTabs();
+
   function render() {
     var v = VARIANTS[state.color];
+    syncTabs();
 
     $$('.js-color').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === state.color)); });
     $$('[data-pick-color]').forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-pick-color') === state.color); });
@@ -276,6 +301,10 @@
   var hint = $('#viewer-hint');
   var live = $('#viewer-live');
   var detailBtns = $$('.detail');
+  var detailCap = $('#detail-cap');
+  var flipBtn = $('[data-flip]');
+  var CAP_DEFAULT = 'Chạm một chi tiết để phóng đại đúng chỗ đó.';
+  function setCap(t) { if (detailCap) detailCap.textContent = t || CAP_DEFAULT; }
   var ZOOM = 2.2;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var view = { mode: 'rotate', angle: 0, face: 'front', pin: null, touched: false, drag: null };
@@ -290,9 +319,11 @@
   }
   function syncFaceButtons() {
     $$('[data-face]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-face') === view.face)); });
+    if (flipBtn) flipBtn.setAttribute('aria-pressed', String(view.face === 'back'));
   }
   function clearActive() {
     detailBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    setCap('');
   }
   function hideLoupe() { loupe.hidden = true; }
 
@@ -358,6 +389,7 @@
     var d = (DETAILS[state.color] || [])[i];
     if (!d) return;
     detailBtns.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+    setCap(d.desc);
     view.pin = { x: d.x, y: d.y };
     view.touched = true;
     if (hint) hint.classList.add('is-gone');
@@ -394,6 +426,7 @@
 
   if (stage && card && loupe) {
     stage.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.viewer__rail')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       view.touched = true;
       if (hint) hint.classList.add('is-gone');
@@ -472,6 +505,15 @@
         setFace(b.getAttribute('data-face'), true);
       });
     });
+    if (flipBtn) {
+      flipBtn.addEventListener('click', function () {
+        view.touched = true;
+        if (hint) hint.classList.add('is-gone');
+        view.pin = null;
+        clearActive();
+        setFace(view.face === 'front' ? 'back' : 'front', true);
+      });
+    }
     detailBtns.forEach(function (b, i) {
       b.addEventListener('click', function () { pickDetail(i); });
     });
