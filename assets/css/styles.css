@@ -693,3 +693,36 @@ svg { flex: none; }
   .summary__sum { font-size: 24px; }
   .site-footer { padding-top: 32px; }
 }
+
+/* ---------- Điện thoại: chọn màu ngay dưới ảnh sản phẩm (ảnh + 6 ô màu cùng một màn hình) ---------- */
+.option__current, .swatch-group__cap { display: none; }
+@media (max-width: 600px) {
+  /* Thứ tự: ảnh → chọn màu → tên + giá + người đã mua → size → nút đặt hàng */
+  .product { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .info { display: contents; }
+  .gallery { order: 1; gap: 0; }
+  .info > .option--color { order: 2; }
+  .info > .info__head { order: 3; padding-top: 14px; border-top: 1px solid var(--line); }
+  .info > .option:not(.option--color) { order: 4; }
+  .info > .btn { order: 5; }
+
+  /* Ảnh vuông như hero để ô màu nằm gọn trong màn hình đầu */
+  .gallery__slide { aspect-ratio: 1 / 1; }
+
+  /* Mã SP một dòng; tên màu chuyển lên hàng ô màu */
+  .info__head .meta--row > span + span { display: none; }
+  .option__current { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; margin: 0; }
+  .option__current strong { font-weight: 700; }
+  .option__current em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  /* Hai dòng áo cạnh nhau trên 1 hàng, 6 ô nhỏ, không cần tab */
+  .option--color { gap: 10px; }
+  .swatch-tabs { display: none; }
+  .swatch-groups { flex-direction: row; align-items: flex-start; gap: 0; max-width: none; }
+  .swatch-group, .swatch-group[hidden] { display: block !important; flex: 1 1 0; min-width: 0; }
+  .swatch-group + .swatch-group { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); }
+  .swatch-group__cap { display: block; margin-bottom: 6px; font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .swatches { gap: 6px; }
+  .swatch span { display: none; }
+  .swatch[aria-pressed="true"]::after { width: 16px; height: 16px; background-size: 10px; }
+}

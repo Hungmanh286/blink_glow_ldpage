@@ -393,8 +393,10 @@
               <p class="meta buyers" data-buyers-line><strong class="tnum">99</strong> người đã mua</p>
             </div>
 
-            <fieldset class="option">
+            <fieldset class="option option--color">
               <legend class="sr-only">Chọn màu</legend>
+              <!-- Chỉ hiện trên điện thoại: tên màu đang chọn nằm ngay trên hàng ô màu -->
+              <p class="option__current"><span>Màu: <strong data-color-label>Đen, viền đỏ và trắng</strong></span><em>6 mẫu</em></p>
               <div class="swatch-groups" data-tabs>
                 <div class="swatch-tabs" role="group" aria-label="Chọn dòng áo" hidden>
                   <button type="button" class="swatch-tab" data-tab="vien-ke" aria-pressed="true">Viền kẻ <em>3
@@ -403,6 +405,7 @@
                       mẫu</em></button>
                 </div>
                 <div class="swatch-group" role="group" aria-label="Dòng viền kẻ" data-group="vien-ke">
+                  <span class="swatch-group__cap" aria-hidden="true">Viền kẻ</span>
                   <div class="swatches">
                     <button type="button" class="swatch js-color" data-color="den" aria-pressed="true"
                       aria-label="Đen, viền đỏ và trắng"><img src="assets/img/swatch-den.webp" width="240" height="240"
@@ -416,6 +419,7 @@
                   </div>
                 </div>
                 <div class="swatch-group" role="group" aria-label="Dòng cổ caro" data-group="co-caro">
+                  <span class="swatch-group__cap" aria-hidden="true">Cổ caro</span>
                   <div class="swatches">
                     <button type="button" class="swatch js-color" data-color="den-caro" aria-pressed="false"
                       aria-label="Đen, cổ caro vàng và trắng"><img src="assets/img/swatch-den-caro.webp" width="240"
