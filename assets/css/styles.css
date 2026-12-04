@@ -395,6 +395,12 @@ svg { flex: none; }
 .policy { padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
 .policy h4 { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
 .policy p { font-size: 15px; color: var(--muted); }
+.policy p + ul { margin-top: 2px; }
+.policy ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.policy li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.policy li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; background: var(--ink); }
+.policy strong { color: var(--ink); font-weight: 600; }
+.policies__note { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Offers (section 4) ---------- */
 .offers__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
@@ -684,7 +690,11 @@ svg { flex: none; }
 
   /* Chính sách */
   .policy { padding: 14px 0; gap: 4px; }
-  .policy p { font-size: 14px; }
+  .policy p { font-size: 13px; line-height: 1.45; }
+  .policy li { font-size: 13px; line-height: 1.45; padding-left: 12px; }
+  .policy ul { gap: 4px; }
+  .policy h4 { font-size: 14px; }
+  .policies__note { font-size: 13px; margin-top: 12px; }
 
   /* Đơn hàng */
   .summary { padding: 20px 16px; gap: 14px; }
