@@ -400,7 +400,6 @@ svg { flex: none; }
 .policy li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.5; color: var(--ink); }
 .policy li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; background: var(--ink); }
 .policy strong { color: var(--ink); font-weight: 600; }
-.policies__note { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--ink); }
 
 /* ---------- Offers (section 4) ---------- */
 .offers__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
@@ -694,7 +693,6 @@ svg { flex: none; }
   .policy li { padding-left: 12px; }
   .policy ul { gap: 4px; }
   .policy h4 { font-size: 14px; }
-  .policies__note { font-size: 14px; margin-top: 12px; }
 
   /* Đơn hàng */
   .summary { padding: 20px 16px; gap: 14px; }
