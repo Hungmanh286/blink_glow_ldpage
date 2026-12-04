@@ -737,8 +737,8 @@
 
         <div class="order-grid">
           <div class="form-card">
-            <!-- Gắn nơi nhận đơn bằng cách thêm action="https://..." vào <form> (xem README). -->
-            <form class="order-form" id="order-form" method="post" novalidate>
+            <!-- Đơn được POST (JSON) tới /api/order (Vercel) và lưu vào Supabase; tải CSV ở /api/export (xem README). -->
+            <form class="order-form" id="order-form" method="post" action="/api/order" novalidate>
               <div class="field">
                 <label for="f-name">Họ và tên</label>
                 <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words"

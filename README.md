@@ -43,11 +43,24 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
 
 1. **Đổi domain.** Hiện đang là `https://YOUR-DOMAIN.vn`:
    `node scripts/set-domain.mjs https://ten-mien-cua-ban.vn`
-2. **Gắn nơi nhận đơn.** Form chưa có `action` nên **đơn không được gửi đi đâu cả**
-   (chỉ hiện thông báo thành công để xem giao diện). Thêm `action="https://..."` vào
-   `<form id="order-form">`; JS sẽ POST JSON gồm `name, phone, address, color, size, quantity, note, page, submittedAt`.
-   Có thể dùng Google Apps Script, n8n/Make webhook, Formspree hoặc API riêng
-   (endpoint cần cho phép CORS).
+2. **Nhận đơn (Vercel + Supabase).** Vercel không ghi được file lên ổ đĩa, nên đơn lưu trong bảng `orders` trên Supabase:
+   - `api/order.js`: form POST JSON tới `/api/order`, server kiểm tra lại rồi ghi vào Supabase (giới hạn 20 đơn/IP/giờ).
+   - `api/export.js`: `GET /api/export?key=<EXPORT_KEY>` trả về file `orders-<ngày>.csv`
+     (cột: `received_at, name, phone, address, sku, color, size, quantity, note, page`; mở bằng Excel đọc đúng tiếng Việt).
+     Hoặc vào Supabase > Table Editor > `orders` > Export > CSV.
+   - `api/_lib/store.js`: gọi Supabase REST + dựng CSV (thư mục `_lib` không phải là API).
+   - `supabase/orders.sql`: lệnh tạo bảng (đã bật RLS, không có policy nên khóa public không đọc/ghi được).
+
+   Cài đặt một lần:
+   1. Supabase > **SQL Editor** > dán nội dung `supabase/orders.sql` > Run.
+   2. Vercel > Settings > **Environment Variables**, thêm:
+      - `SUPABASE_URL` = Project URL (Supabase > Project Settings > API).
+      - `SUPABASE_SECRET_KEY` (hoặc `SUPABASE_SERVICE_ROLE_KEY` nếu dùng khóa kiểu cũ) = khóa **secret** `sb_secret_...` (KHÔNG dùng khóa publishable/anon; không đưa khóa này vào code hay trình duyệt).
+        Cài integration Supabase từ Vercel Marketplace thì hai biến này được thêm tự động.
+      - `EXPORT_KEY` = chuỗi ngẫu nhiên dài (>= 16 ký tự, giữ bí mật).
+   3. **Redeploy**, đặt thử một đơn, rồi mở `https://ten-mien/api/export?key=<EXPORT_KEY>` để tải CSV.
+
+   Chạy thử cục bộ: `vercel env pull .env.local` rồi `vercel dev` (server tĩnh như `npx serve` không chạy được `/api`).
 3. **Điền các chỗ `[...]`.** Tìm trong `index.html` các dấu `[`:
    `[X]`, `[QUÀ TẶNG]`, `[MÃ SP]`, giá combo 2 và combo 3, thông số vải, chính sách, hotline, địa chỉ, fanpage.
    Các khối video / ảnh thực tế / feedback có thuộc tính `data-placeholder` (tìm bằng `data-placeholder`).

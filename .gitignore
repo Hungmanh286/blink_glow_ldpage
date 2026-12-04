@@ -4,3 +4,9 @@ anh*.jpg
 # Video gốc chưa nén (bản đã nén nằm ở assets/video/)
 /*.mp4
 _design
+
+# Biến môi trường (chứa khóa bí mật) và cấu hình Vercel cục bộ
+.env
+.env.*
+!.env.example
+.vercel
