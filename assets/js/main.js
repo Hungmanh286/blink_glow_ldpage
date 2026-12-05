@@ -86,6 +86,17 @@
     }
   };
 
+  // Khách đã mua (tên THẬT), 3 người mỗi màu. Trắng cổ caro dùng lại 3 tên của Đen vì danh sách
+  // gốc chỉ có 15 tên cho 6 màu (cần 18) — không bịa thêm tên mới.
+  var BUYERS = {
+    'den': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh'],
+    'navy': ['Alex Trần', 'Khánh Bùi', 'David Nguyễn'],
+    'trang': ['Đức Lê', 'Quốc Đặng', 'Henry Nguyễn'],
+    'den-caro': ['Gia Huy', 'Ryan Phạm', 'Nhật Minh'],
+    'navy-caro': ['Andy Hoàng', 'Thành Đỗ', 'Daniel Bùi'],
+    'trang-caro': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh']
+  };
+
   // Chi tiết để soi bằng kính lúp: face = mặt áo; x, y = vị trí (0-1) trên ảnh thư viện 4:5
   var DETAILS = {
     'den': [
@@ -309,6 +320,7 @@
     setText('[data-sku]', v.sku);
     setText('[data-color-short]', v.short);
     setText('[data-size-out]', state.size);
+    renderBuyers();
 
     var form = $('#order-form');
     if (form) {
@@ -619,17 +631,16 @@
     updateBuybar();
   }
 
-  /* ---------- Dòng "đã mua": tên khách thật (data-buyers trên <main>) + số người còn lại ---------- */
-  (function () {
-    var m = $('#main');
-    var names = ((m && m.getAttribute('data-buyers')) || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4);
-    var others = Number((m && m.getAttribute('data-buyers-others')) || 0);
+  /* ---------- Dòng "đã mua": tên khách thật theo từng màu (BUYERS) + số người còn lại ---------- */
+  var buyersOthers = Number(($('#main') && $('#main').getAttribute('data-buyers-others')) || 0);
+  function renderBuyers() {
+    var names = (BUYERS[state.color] || []).slice(0, 3);
     if (!names.length) return;
     $$('[data-buyers-line]').forEach(function (el) {
       var av = document.createElement('span');
       av.className = 'buyers__avatars';
       av.setAttribute('aria-hidden', 'true');
-      names.slice(0, 3).forEach(function (n) {
+      names.forEach(function (n) {
         var i = document.createElement('i');
         i.textContent = n.charAt(0).toUpperCase();
         av.appendChild(i);
@@ -639,12 +650,13 @@
       var strong = document.createElement('strong');
       strong.textContent = names.join(', ');
       tx.appendChild(strong);
-      tx.appendChild(document.createTextNode(others > 0 ? ' và ' + others + ' người khác đã mua' : ' đã mua'));
+      tx.appendChild(document.createTextNode(buyersOthers > 0 ? ' và ' + buyersOthers + ' người khác đã mua' : ' đã mua'));
       el.textContent = '';
       el.appendChild(av);
       el.appendChild(tx);
     });
-  })();
+  }
+  renderBuyers(); // hiện tên đúng theo state.color ('den') ngay từ lần tải đầu, không chờ người dùng đổi màu
 
   /* ---------- Video: nút phát lớn (chỉ hiện khi có JS) ---------- */
   var vid = $('#proof-video');

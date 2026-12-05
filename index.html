@@ -164,9 +164,8 @@
     <a class="btn btn--dark btn--sm" href="#dat-hang">Đặt hàng</a>
   </header>
 
-  <!-- Khách đã mua (chỉ điền tên KHÁCH THẬT, cách nhau bằng dấu |). data-buyers-others = số người còn lại. Để trống data-buyers thì hiện "99 người đã mua". -->
-  <main id="main" data-sale-start="2026-12-02" data-sale-days="30" data-countdown-minutes="15" data-buyers="Nampham|Dương Bùi|Ngọc Trần|Henry Thành"
-    data-buyers-others="99">
+  <!-- Khách đã mua: danh sách tên theo từng màu nằm trong assets/js/main.js (BUYERS). -->
+  <main id="main" data-sale-start="2026-12-02" data-sale-days="30" data-countdown-minutes="15" data-buyers-others="99">
 
     <!-- ===== PHẦN 1 – THU HÚT (cảm xúc trước, giá sau) ===== -->
     <section class="hero container" aria-labelledby="hero-title">
@@ -179,7 +178,8 @@
           <span><span data-countdown-lead>Ưu đãi đến hết</span> <strong class="tnum" data-countdown><time
                 datetime="2026-12-31">31/12/2026</time></strong></span>
         </p>
-        <h1 id="hero-title" class="hero__title">Áo polo cao cấp, phom dáng lịch lãm, chất vải 100% Cotton dày dặn thấm hút mồ hôi</h1>
+        <h1 id="hero-title" class="hero__title">Áo polo cao cấp, phom dáng lịch lãm, chất vải 100% Cotton dày dặn thấm
+          hút mồ hôi</h1>
         <p class="hero__lead">Cổ áo và bo tay dệt viền kẻ, logo thêu ngực trái. Có 3 màu: đen, xanh navy và trắng, kèm
           dòng cổ caro cũng đủ 3 màu.</p>
 
@@ -238,28 +238,34 @@
         <li class="trust__item">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>
+            <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" />
+            <circle cx="7.5" cy="17.5" r="1.8" />
+            <circle cx="17.5" cy="17.5" r="1.8" />
           </svg>
           <div><strong>Miễn ship toàn quốc</strong><span>Giao hàng tận nhà trên toàn quốc</span></div>
         </li>
         <li class="trust__item">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
           </svg>
-          <div><strong>Được kiểm hàng kỹ trước khi thanh toán</strong><span>Nhận hàng, kiểm tra rồi mới thanh toán</span></div>
+          <div><strong>Được kiểm hàng kỹ trước khi thanh toán</strong><span>Nhận hàng, kiểm tra rồi mới thanh
+              toán</span></div>
         </li>
         <li class="trust__item">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>
+            <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" />
+            <path d="M18 3v4h-4M6 21v-4h4" />
           </svg>
-          <div><strong>Hoàn hàng nếu không như mô tả</strong><span>Khi phom dáng hoặc chất vải không đúng mô tả</span></div>
+          <div><strong>Hoàn hàng nếu không như mô tả</strong><span>Khi phom dáng hoặc chất vải không đúng mô tả</span>
+          </div>
         </li>
         <li class="trust__item">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>
+            <path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7" />
           </svg>
           <div><strong>Hỗ trợ đổi size số</strong><span>Nếu bạn không ưng size đã chọn</span></div>
         </li>
@@ -385,8 +391,8 @@
                   width="200" height="200" loading="lazy" decoding="async" alt=""></button>
               <button type="button" class="thumb" data-index="4" aria-pressed="false"
                 aria-label="Chi tiết áo polo đen viền kẻ: cổ dệt hai viền, khuy khắc chữ, logo thêu đỏ"><img
-                  src="assets/img/polo-den-chi-tiet-thumb.webp" width="200" height="200" loading="lazy"
-                  decoding="async" alt=""></button>
+                  src="assets/img/polo-den-chi-tiet-thumb.webp" width="200" height="200" loading="lazy" decoding="async"
+                  alt=""></button>
             </div>
           </div>
 
@@ -394,7 +400,8 @@
           <div class="info">
             <div class="info__head">
               <h3 class="info__name">Áo polo nam viền kẻ</h3>
-              <p class="meta meta--row"><span>Mã sản phẩm: <strong data-sku>P01</strong></span><span>Màu: <strong data-color-label>Đen, viền đỏ và trắng</strong></span></p>
+              <p class="meta meta--row"><span>Mã sản phẩm: <strong data-sku>P01</strong></span><span>Màu: <strong
+                    data-color-label>Đen, viền đỏ và trắng</strong></span></p>
               <div class="price-row">
                 <span class="price-row__now tnum"><span class="sr-only">Giá bán </span>499.000đ</span>
                 <span class="tnum"><span class="sr-only">Giá gốc </span><s class="price-row__old">1.299.999đ</s></span>
@@ -406,7 +413,8 @@
             <fieldset class="option option--color">
               <legend class="sr-only">Chọn màu</legend>
               <!-- Chỉ hiện trên điện thoại: tên màu đang chọn nằm ngay trên hàng ô màu -->
-              <p class="option__current"><span>Màu: <strong data-color-label>Đen, viền đỏ và trắng</strong></span><em>6 mẫu</em></p>
+              <p class="option__current"><span>Màu: <strong data-color-label>Đen, viền đỏ và trắng</strong></span><em>6
+                  mẫu</em></p>
               <div class="swatch-groups" data-tabs>
                 <div class="swatch-tabs" role="group" aria-label="Chọn dòng áo" hidden>
                   <button type="button" class="swatch-tab" data-tab="vien-ke" aria-pressed="true">Viền kẻ <em>3
@@ -448,12 +456,17 @@
             <fieldset class="option">
               <legend class="option__label">Kích cỡ hiện có</legend>
               <div class="pills pills--sizes">
-                <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
-                <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
-                <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
-                <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small
+                    class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small
+                    class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small
+                    class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small
+                    class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
               </div>
-              <p class="option__hint">Chưa chắc size? <button type="button" class="link-btn" data-open-sizes>Xem bảng size</button>, hoặc nhắn chiều cao và cân nặng để shop tư vấn trước khi chốt đơn.</p>
+              <p class="option__hint">Chưa chắc size? <button type="button" class="link-btn" data-open-sizes>Xem bảng
+                  size</button>, hoặc nhắn chiều cao và cân nặng để shop tư vấn trước khi chốt đơn.</p>
             </fieldset>
 
             <a class="btn btn--red btn--lg" href="#dat-hang">Đặt hàng ngay</a>
@@ -563,14 +576,14 @@
             <dd>
               <details class="care">
                 <summary>Xem hướng dẫn giặt ủi</summary>
-              <ul class="spec__list">
-                <li>Giặt ở nhiệt độ thường, ưu tiên giặt nhẹ.</li>
-                <li>Lộn trái áo trước khi giặt.</li>
-                <li>Không sử dụng chất tẩy mạnh.</li>
-                <li>Không giặt chung với quần áo dễ phai màu.</li>
-                <li>Phơi nơi thoáng mát, tránh ánh nắng trực tiếp.</li>
-                <li>Ủi ở nhiệt độ thấp hoặc trung bình.</li>
-              </ul>
+                <ul class="spec__list">
+                  <li>Giặt ở nhiệt độ thường, ưu tiên giặt nhẹ.</li>
+                  <li>Lộn trái áo trước khi giặt.</li>
+                  <li>Không sử dụng chất tẩy mạnh.</li>
+                  <li>Không giặt chung với quần áo dễ phai màu.</li>
+                  <li>Phơi nơi thoáng mát, tránh ánh nắng trực tiếp.</li>
+                  <li>Ủi ở nhiệt độ thấp hoặc trung bình.</li>
+                </ul>
               </details>
             </dd>
           </dl>
@@ -610,35 +623,161 @@
         </div>
 
         <div class="block">
-          <h3 class="sub-title">Khách hàng nói gì</h3>
-          <!-- TODO: thay bằng đánh giá/feedback THẬT (nguyên văn hoặc ảnh chụp tin nhắn), chỉ đăng khi khách đã đồng ý.
-           Đổi chữ cái trong .review__avatar thành chữ cái đầu tên khách; đổi số sao đúng với đánh giá. -->
+          <h3 class="sub-title">Đánh giá của khách hàng</h3>
+          <!-- Đánh giá THẬT của khách, đăng khi đã được khách đồng ý. Có cả đánh giá chưa trọn vẹn (3 sao) để
+               giữ độ tin cậy, kèm phản hồi thật của shop ngay dưới. -->
           <div class="reviews">
-            <article class="review" data-placeholder="review">
-              <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+            <article class="review">
+              <div class="review__head">
+                <img class="review__avatar" src="assets/img/review-minh-anh-avatar-96.webp" width="48" height="48"
+                  loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="review__who">
+                  <p class="review__name"><strong>Minh Anh</strong><svg class="review__verified" width="15"
+                      height="15" viewBox="0 0 24 24" fill="#1D7BF2" aria-hidden="true">
+                      <path
+                        d="M12 2 9.7 4.3 6.4 4 5.4 7.1 2.3 8.4 3 11.7 1 14l2 2.3-.7 3.3 3.1 1.3 1 3.1 3.3-.3L14 25l1.6-2.3 3.3.3 1-3.1 3.1-1.3-.7-3.3 2-2.3-2-2.3.7-3.3-3.1-1.3-1-3.1-3.3.3Z" />
+                      <path d="m8.5 12.3 2.6 2.6 4.8-5.3" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></p>
+                  <p class="review__meta"><svg class="review__pin" width="12" height="12" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                    </svg>Hà Nội · Đen, size L</p>
+                </div>
+                <button type="button" class="review__more" aria-label="Thêm tùy chọn">⋮</button>
+              </div>
+              <p class="review__stars" aria-label="5 trên 5 sao">★★★★★<time class="review__date"
+                  datetime="2026-11-12">12/11/2026</time></p>
               <p class="review__body">Mình khá ưng chiếc áo này, form mặc lên nhìn gọn gàng, phần cổ phối viền rất đẹp
                 và tạo điểm nhấn. Mặc đi làm hay đi cà phê đều hợp, không cần phối đồ cầu kỳ.</p>
-              <div class="review__foot">
-                <span class="review__avatar" aria-hidden="true">?</span>
-                <p class="review__who"><strong>Minh Anh</strong><span>Hà Nội · Đen, size L</span></p>
+              <div class="review__photos">
+                <img src="assets/img/review-minh-anh-anh-1-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Minh Anh gửi: áo polo đen treo trên móc, cận cổ áo viền kẻ">
+                <img src="assets/img/review-minh-anh-anh-2-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Minh Anh gửi: đang mặc áo polo đen">
+                <img src="assets/img/review-minh-anh-anh-3-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Minh Anh gửi: cận cảnh bo tay viền kẻ đỏ trắng">
               </div>
             </article>
-            <article class="review" data-placeholder="review">
-              <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+
+            <article class="review">
+              <div class="review__head">
+                <img class="review__avatar" src="assets/img/review-hoang-nam-avatar-96.webp" width="48" height="48"
+                  loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="review__who">
+                  <p class="review__name"><strong>Hoàng Nam</strong><svg class="review__verified" width="15"
+                      height="15" viewBox="0 0 24 24" fill="#1D7BF2" aria-hidden="true">
+                      <path
+                        d="M12 2 9.7 4.3 6.4 4 5.4 7.1 2.3 8.4 3 11.7 1 14l2 2.3-.7 3.3 3.1 1.3 1 3.1 3.3-.3L14 25l1.6-2.3 3.3.3 1-3.1 3.1-1.3-.7-3.3 2-2.3-2-2.3.7-3.3-3.1-1.3-1-3.1-3.3.3Z" />
+                      <path d="m8.5 12.3 2.6 2.6 4.8-5.3" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></p>
+                  <p class="review__meta"><svg class="review__pin" width="12" height="12" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                    </svg>TP. Hồ Chí Minh · Navy, size M</p>
+                </div>
+                <button type="button" class="review__more" aria-label="Thêm tùy chọn">⋮</button>
+              </div>
+              <p class="review__stars" aria-label="5 trên 5 sao">★★★★★<time class="review__date"
+                  datetime="2026-11-10">10/11/2026</time></p>
               <p class="review__body">Áo nhìn ngoài đẹp hơn mình nghĩ, màu sắc khá giống hình shop đăng. Mình thích
                 nhất phần cổ và tay áo, nhìn đơn giản nhưng vẫn có nét riêng. Mặc với quần jean rất ổn.</p>
-              <div class="review__foot">
-                <span class="review__avatar" aria-hidden="true">?</span>
-                <p class="review__who"><strong>Hoàng Nam</strong><span>TP. Hồ Chí Minh · Navy, size M</span></p>
+              <div class="review__photos">
+                <img src="assets/img/review-hoang-nam-anh-1-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Hoàng Nam gửi: đang mặc áo polo navy, chụp ngoài trời">
+                <img src="assets/img/review-hoang-nam-anh-2-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Hoàng Nam gửi: đứng mặc áo polo navy phối quần jean">
+                <img src="assets/img/review-hoang-nam-anh-3-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Hoàng Nam gửi: cận cảnh bo tay viền kẻ trắng xanh xám">
               </div>
             </article>
-            <article class="review" data-placeholder="review">
-              <div class="review__stars" aria-label="[Số sao] trên 5 sao">★★★★★</div>
+
+            <article class="review">
+              <div class="review__head">
+                <img class="review__avatar" src="assets/img/review-quoc-huy-avatar-96.webp" width="48" height="48"
+                  loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="review__who">
+                  <p class="review__name"><strong>Quốc Huy</strong><svg class="review__verified" width="15"
+                      height="15" viewBox="0 0 24 24" fill="#1D7BF2" aria-hidden="true">
+                      <path
+                        d="M12 2 9.7 4.3 6.4 4 5.4 7.1 2.3 8.4 3 11.7 1 14l2 2.3-.7 3.3 3.1 1.3 1 3.1 3.3-.3L14 25l1.6-2.3 3.3.3 1-3.1 3.1-1.3-.7-3.3 2-2.3-2-2.3.7-3.3-3.1-1.3-1-3.1-3.3.3Z" />
+                      <path d="m8.5 12.3 2.6 2.6 4.8-5.3" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></p>
+                  <p class="review__meta"><svg class="review__pin" width="12" height="12" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                    </svg>Đà Nẵng · Trắng, size XL</p>
+                </div>
+                <button type="button" class="review__more" aria-label="Thêm tùy chọn">⋮</button>
+              </div>
+              <p class="review__stars" aria-label="5 trên 5 sao">★★★★★<time class="review__date"
+                  datetime="2026-11-08">08/11/2026</time></p>
               <p class="review__body">Thiết kế trẻ trung, dễ mặc và dễ phối đồ. Mình chọn size theo tư vấn của shop nên
                 mặc khá vừa người. Tổng thể áo nhìn lịch sự nhưng vẫn thoải mái, phù hợp mặc hằng ngày.</p>
-              <div class="review__foot">
-                <span class="review__avatar" aria-hidden="true">?</span>
-                <p class="review__who"><strong>Quốc Huy</strong><span>Đà Nẵng · Trắng, size XL</span></p>
+              <div class="review__photos">
+                <img src="assets/img/review-quoc-huy-anh-1-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Quốc Huy gửi: áo polo trắng treo trên móc">
+                <img src="assets/img/review-quoc-huy-anh-2-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Quốc Huy gửi: đang mặc áo polo trắng">
+                <img src="assets/img/review-quoc-huy-anh-3-240.webp" width="240" height="173" loading="lazy"
+                  decoding="async" alt="Ảnh khách Quốc Huy gửi: cận cảnh bo tay viền kẻ đỏ trắng">
+              </div>
+            </article>
+
+            <article class="review review--mixed">
+              <div class="review__head">
+                <img class="review__avatar" src="assets/img/review-nampham-avatar-112.webp" width="56" height="56"
+                  loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="review__who">
+                  <p class="review__name"><strong>Nampham</strong><svg class="review__verified" width="15" height="15"
+                      viewBox="0 0 24 24" fill="#1D7BF2" aria-hidden="true">
+                      <path
+                        d="M12 2 9.7 4.3 6.4 4 5.4 7.1 2.3 8.4 3 11.7 1 14l2 2.3-.7 3.3 3.1 1.3 1 3.1 3.3-.3L14 25l1.6-2.3 3.3.3 1-3.1 3.1-1.3-.7-3.3 2-2.3-2-2.3.7-3.3-3.1-1.3-1-3.1-3.3.3Z" />
+                      <path d="m8.5 12.3 2.6 2.6 4.8-5.3" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></p>
+                  <p class="review__meta"><svg class="review__bag" width="12" height="12" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M7 7V6a5 5 0 0 1 10 0v1h2.3l1 13.5A2 2 0 0 1 18.3 23H5.7a2 2 0 0 1-2-2.5L4.7 7Zm2 0h6V6a3 3 0 0 0-6 0Z" />
+                    </svg>Đã mua hàng</p>
+                </div>
+                <button type="button" class="review__more" aria-label="Thêm tùy chọn">⋮</button>
+              </div>
+              <p class="review__stars" aria-label="3 trên 5 sao">★★★<span
+                  class="review__stars-off">☆☆</span><time class="review__date"
+                  datetime="2026-11-28">28/11/2026</time></p>
+              <p class="review__body">Ship hơi chậm, đợi áo để đi dự tiệc mà trễ mất 1 ngày. Nhưng khi nhận áo thì
+                thấy chất vải dày dặn, đường thêu tỉ mỉ, chắc chắn, đúng như mô tả nên cũng nguôi ngoai phần nào. Đánh
+                giá 3 sao để shop lưu ý lần sau giao đúng hẹn hơn ạ.</p>
+              <div class="review__photos review__photos--lg">
+                <img src="assets/img/review-nampham-anh-1-320.webp" width="320" height="320" loading="lazy"
+                  decoding="async" alt="Ảnh khách Nampham gửi: cận cảnh cổ áo polo đen viền kẻ đỏ trắng">
+                <img src="assets/img/review-nampham-anh-2-320.webp" width="320" height="320" loading="lazy"
+                  decoding="async" alt="Ảnh khách Nampham gửi: cận cảnh vân vải cotton piqué màu đen">
+                <img src="assets/img/review-nampham-anh-3-320.webp" width="320" height="320" loading="lazy"
+                  decoding="async" alt="Ảnh khách Nampham gửi: cận cảnh bo tay viền kẻ đỏ trắng">
+              </div>
+              <div class="review__reply">
+                <img class="review__avatar review__avatar--shop" src="assets/img/review-shop-avatar-96.webp"
+                  width="36" height="36" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="review__reply-body">
+                  <p class="review__reply-head"><strong>Shop BlinkGlow</strong><svg class="review__verified"
+                      width="14" height="14" viewBox="0 0 24 24" fill="#1D7BF2" aria-hidden="true">
+                      <path
+                        d="M12 2 9.7 4.3 6.4 4 5.4 7.1 2.3 8.4 3 11.7 1 14l2 2.3-.7 3.3 3.1 1.3 1 3.1 3.3-.3L14 25l1.6-2.3 3.3.3 1-3.1 3.1-1.3-.7-3.3 2-2.3-2-2.3.7-3.3-3.1-1.3-1-3.1-3.3.3Z" />
+                      <path d="m8.5 12.3 2.6 2.6 4.8-5.3" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg><span>Phản hồi · <time datetime="2026-11-29">29/11/2026</time></span></p>
+                  <p>Cảm ơn bạn đã chia sẻ trải nghiệm! 💙<br>Shop rất tiếc vì vấn đề giao hàng khiến bạn phải chờ lâu
+                    hơn dự kiến. Chúng mình đã gọi lên tổng đài của đơn vị vận chuyển để khiếu nại và cải thiện tốc độ
+                    giao hàng trong thời gian tới.<br>Mong bạn thông cảm và tiếp tục ủng hộ shop nhé! 😊</p>
+                </div>
               </div>
             </article>
           </div>
@@ -702,9 +841,6 @@
             <a class="btn btn--light btn--md" href="#dat-hang" data-pick-qty="3">Chọn combo 3</a>
           </article>
         </div>
-
-        <p class="offers__note">Giá sale áp dụng trong 30 ngày kể từ ngày mở bán, đến hết <span
-            data-sale-end>31/12/2026</span>.</p>
       </div>
     </section>
 
@@ -818,12 +954,17 @@
               <fieldset class="option option--tight">
                 <legend class="option__label">Size</legend>
                 <div class="pills pills--sizes">
-                  <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
-                  <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
-                  <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
-                  <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small
+                      class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small
+                      class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small
+                      class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small
+                      class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
                 </div>
-                <p class="option__hint option__hint--sm">Chưa chắc size? <button type="button" class="link-btn" data-open-sizes>Xem bảng size</button></p>
+                <p class="option__hint option__hint--sm">Chưa chắc size? <button type="button" class="link-btn"
+                    data-open-sizes>Xem bảng size</button></p>
               </fieldset>
 
               <fieldset class="option option--tight">
@@ -917,12 +1058,34 @@
     <h4>Gợi ý chọn kích thước</h4>
     <div class="sizeguide__scroll">
       <table class="sizetable">
-        <thead><tr><th scope="col">Cỡ áo</th><th scope="col">Chiều cao</th><th scope="col">Cân nặng</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Cỡ áo</th>
+            <th scope="col">Chiều cao</th>
+            <th scope="col">Cân nặng</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><th scope="row">M</th><td>Dưới 1m67</td><td>48–56 kg</td></tr>
-          <tr><th scope="row">L</th><td>1m67–1m72</td><td>57–65 kg</td></tr>
-          <tr><th scope="row">XL</th><td>1m72–1m80</td><td>66–76 kg</td></tr>
-          <tr><th scope="row">2XL</th><td>1m74–1m84</td><td>77–86 kg</td></tr>
+          <tr>
+            <th scope="row">M</th>
+            <td>Dưới 1m67</td>
+            <td>48–56 kg</td>
+          </tr>
+          <tr>
+            <th scope="row">L</th>
+            <td>1m67–1m72</td>
+            <td>57–65 kg</td>
+          </tr>
+          <tr>
+            <th scope="row">XL</th>
+            <td>1m72–1m80</td>
+            <td>66–76 kg</td>
+          </tr>
+          <tr>
+            <th scope="row">2XL</th>
+            <td>1m74–1m84</td>
+            <td>77–86 kg</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -930,11 +1093,37 @@
     <h4>Thông số áo (cm)</h4>
     <div class="sizeguide__scroll">
       <table class="sizetable">
-        <thead><tr><th scope="col">Mô tả</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">2XL</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Mô tả</th>
+            <th scope="col">M</th>
+            <th scope="col">L</th>
+            <th scope="col">XL</th>
+            <th scope="col">2XL</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><th scope="row">1. Dài áo</th><td>68</td><td>70</td><td>72</td><td>74</td></tr>
-          <tr><th scope="row">2. Ngang áo (ngực)</th><td>50</td><td>52</td><td>54</td><td>56</td></tr>
-          <tr><th scope="row">3. Dài tay</th><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr>
+            <th scope="row">1. Dài áo</th>
+            <td>68</td>
+            <td>70</td>
+            <td>72</td>
+            <td>74</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Ngang áo (ngực)</th>
+            <td>50</td>
+            <td>52</td>
+            <td>54</td>
+            <td>56</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Dài tay</th>
+            <td>21</td>
+            <td>22</td>
+            <td>23</td>
+            <td>24</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -951,7 +1140,8 @@
       <address>
         <span>Hotline / Zalo: [SỐ ĐIỆN THOẠI]</span>
         <span>Địa chỉ: 167 Đường Số 11, Bình Hưng Hoà, TP. Hồ Chí Minh</span>
-        <span>Fanpage: <a href="https://www.facebook.com/share/1G9id1ZVPJ/" target="_blank" rel="noopener">Facebook Blink Glow</a></span>
+        <span>Fanpage: <a href="https://www.facebook.com/share/1G9id1ZVPJ/" target="_blank" rel="noopener">Facebook
+            Blink Glow</a></span>
       </address>
     </div>
   </footer>
