@@ -680,9 +680,9 @@
 
   function p2(n) { return String(n).padStart(2, '0'); }
 
-  // Trong thời gian sale: đếm giờ:phút:giây lặp lại theo từng ngày (giờ Việt Nam, UTC+7),
-  // hết ngày (00:00:00) thì tự lặp lại từ 23:59:59 của ngày kế tiếp.
-  var TZ_OFFSET_MS = 7 * 3600000;
+  // Trong thời gian sale: đếm giờ:phút:giây lặp lại theo chu kỳ cố định 2 giờ 15 phút (135 phút),
+  // hết vòng thì tự lặp lại từ đầu. Mốc chia theo epoch nên mọi người xem trang đều thấy cùng một nhịp.
+  var cdWindow = 135 * 60;
 
   function tickCountdown() {
     if (isNaN(startMs)) return false;
@@ -701,8 +701,8 @@
       lead = 'Mở bán sau';
       value = (d > 0 ? d + ' ngày ' : '') + p2(h) + ':' + p2(m) + ':' + p2(diff % 60);
     } else {
-      var secOfDay = Math.floor((now + TZ_OFFSET_MS) / 1000) % 86400;
-      var left = Math.min(86400 - secOfDay, diff);
+      var secInWindow = Math.floor(now / 1000) % cdWindow;
+      var left = Math.min(cdWindow - secInWindow, diff);
       lead = 'Kết thúc sau';
       value = p2(Math.floor(left / 3600)) + ':' + p2(Math.floor((left % 3600) / 60)) + ':' + p2(left % 60);
     }
