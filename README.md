@@ -66,7 +66,7 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
 
    Chạy thử cục bộ: `vercel env pull .env.local` rồi `vercel dev` (server tĩnh như `npx serve` không chạy được `/api`).
 3. **Điền các chỗ `[...]`.** Tìm trong `index.html` các dấu `[`:
-   `[X]`, `[QUÀ TẶNG]`, `[MÃ SP]`, giá combo 2 và combo 3, thông số vải, chính sách, hotline, địa chỉ, fanpage.
+   `[X]`, `[QUÀ TẶNG]`, `[MÃ SP]`, giá combo 2 và combo 3, thông số vải, chính sách.
    Các khối video / ảnh thực tế / feedback có thuộc tính `data-placeholder` (tìm bằng `data-placeholder`).
 4. **Thay ảnh sản phẩm.** Ảnh hiện tại có watermark "PINK – The Authentic Luxury" và ảnh navy lộ nhãn
    "FRED PERRY". Nên thay bằng ảnh của chính Blink Glow trước khi đăng.

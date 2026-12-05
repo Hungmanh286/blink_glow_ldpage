@@ -416,7 +416,7 @@
       qty = Math.min(qty, MAX_TOTAL - totalQty());
       if (qty < 1) {
         if (statusEl) {
-          statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline nhé.';
+          statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline 0868 922 435 nhé.';
           statusEl.hidden = false;
         }
         return;
@@ -842,7 +842,7 @@
     if (badPhone) { f.phone.focus(); return false; }
     if (badAddr) { f.address.focus(); return false; }
     if (totalQty() > MAX_TOTAL) {
-      statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Bạn bớt mẫu thêm hoặc nhắn shop qua Zalo/hotline nhé.';
+      statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Bạn bớt mẫu thêm hoặc nhắn shop qua Zalo/hotline 0868 922 435 nhé.';
       statusEl.hidden = false;
       return false;
     }
@@ -951,7 +951,7 @@
         showSuccess();
       }).catch(function () {
         if (statusEl) {
-          statusEl.textContent = 'Chưa gửi được đơn. Bạn thử lại hoặc nhắn shop qua Zalo/hotline giúp mình nhé.';
+          statusEl.textContent = 'Chưa gửi được đơn. Bạn thử lại hoặc nhắn shop qua Zalo/hotline 0868 922 435 giúp mình nhé.';
           statusEl.hidden = false;
         }
       }).then(function () { btn.disabled = false; });
