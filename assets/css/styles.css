@@ -130,6 +130,20 @@ svg { flex: none; }
 .brand { gap: 12px; }
 .brand__logo { width: 44px; height: 44px; border-radius: 6px; background: var(--white); flex: none; }
 .site-header .brand__logo { border: 1px solid var(--line); }
+/* Logo chữ pixel: lưới 69×13 ô, mỗi ô 3px (điện thoại 2px) để cạnh pixel luôn sắc */
+.brand__word { display: block; width: auto; height: 39px; flex: none; }
+.brand__w1 { fill: var(--ink); }
+.brand__w2, .brand__spark { fill: var(--red); }
+.site-footer .brand__w1 { fill: var(--white); }
+.site-footer .brand__w2, .site-footer .brand__spark { fill: var(--pink); }
+.brand__spark { animation: brand-twinkle 4s steps(1, end) infinite; }
+@keyframes brand-twinkle {
+  0%, 100% { opacity: 1; }
+  88% { opacity: 0; }
+  91% { opacity: 1; }
+  94% { opacity: 0; }
+  97% { opacity: 1; }
+}
 .nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; font-weight: 500; }
 .nav a { padding: 10px 0; }
 .nav a:hover { color: var(--red); }
@@ -676,6 +690,7 @@ svg { flex: none; }
   .site-header { padding: 10px var(--gutter) 2px; gap: 4px 12px; }
   .brand { font-size: 20px; }
   .brand__logo { width: 36px; height: 36px; }
+  .brand__word { height: 26px; }
   .nav { flex-wrap: nowrap; overflow-x: auto; gap: 4px 22px; width: 100%; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 8px 0; white-space: nowrap; }
