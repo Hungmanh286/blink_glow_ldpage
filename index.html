@@ -1085,6 +1085,21 @@
 
   </main>
 
+  <!-- Xem lớn ảnh khách gửi trong phần đánh giá -->
+  <dialog id="photo-viewer" class="photoview" aria-label="Ảnh khách hàng gửi">
+    <figure class="photoview__fig">
+      <img id="photoview-img" src="data:," alt="">
+      <figcaption class="photoview__cap"><span id="photoview-alt"></span><span class="tnum"
+          id="photoview-count"></span></figcaption>
+    </figure>
+    <button type="button" class="photoview__btn photoview__nav photoview__nav--prev" data-photo-step="-1"
+      aria-label="Ảnh trước">‹</button>
+    <button type="button" class="photoview__btn photoview__nav photoview__nav--next" data-photo-step="1"
+      aria-label="Ảnh sau">›</button>
+    <button type="button" class="photoview__btn photoview__close" data-close-photo aria-label="Đóng"
+      autofocus>×</button>
+  </dialog>
+
   <!-- Bảng kích thước (mở bằng nút "Xem bảng size") -->
   <dialog id="size-guide" class="sizeguide" aria-labelledby="sg-title">
     <div class="sizeguide__head">

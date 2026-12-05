@@ -400,6 +400,30 @@ svg { flex: none; }
 .review__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .review__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); }
 .review__photos--lg img { aspect-ratio: 1 / 1; }
+.review__photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.review__photo:hover img { opacity: .88; }
+.review__photo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Hộp xem lớn ảnh đánh giá */
+.photoview {
+  width: min(480px, calc(100vw - 24px)); max-width: none; max-height: 94vh; padding: 0; border: 0;
+  background: #111; color: #fff; overflow: visible;
+}
+.photoview::backdrop { background: rgba(0, 0, 0, .85); }
+.photoview__fig { margin: 0; }
+.photoview__fig img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: #111; }
+.photoview__cap { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 14px; color: #ddd; }
+.photoview__btn {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff;
+  font-size: 28px; line-height: 1; cursor: pointer;
+}
+.photoview__btn:hover { background: rgba(0, 0, 0, .8); }
+.photoview__btn[hidden] { display: none; }
+.photoview__close { top: 8px; right: 8px; font-size: 26px; }
+.photoview__nav { top: 40%; transform: translateY(-50%); }
+.photoview__nav--prev { left: 8px; }
+.photoview__nav--next { right: 8px; }
 
 /* Phản hồi của shop, lồng trong card đánh giá */
 .review__reply { display: flex; gap: 10px; margin-top: 4px; padding: 14px; background: var(--paper); }

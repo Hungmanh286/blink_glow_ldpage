@@ -987,6 +987,57 @@
     $$('[data-open-sizes]').forEach(function (b) { b.hidden = true; });
   }
 
+  /* ---------- Xem lớn ảnh khách gửi trong đánh giá ---------- */
+  var viewer = $('#photo-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    var vImg = $('#photoview-img');
+    var vList = [];
+    var vIdx = 0;
+    var showPhoto = function (i) {
+      vIdx = (i + vList.length) % vList.length;
+      var im = vList[vIdx];
+      vImg.src = im.currentSrc || im.src;
+      vImg.alt = im.alt;
+      setText('#photoview-alt', im.alt);
+      setText('#photoview-count', vList.length > 1 ? (vIdx + 1) + '/' + vList.length : '');
+      $$('[data-photo-step]', viewer).forEach(function (b) { b.hidden = vList.length < 2; });
+    };
+    $$('.review__photos').forEach(function (box) {
+      var imgs = $$('img', box);
+      imgs.forEach(function (im, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'review__photo';
+        b.setAttribute('aria-label', 'Xem lớn: ' + im.alt);
+        im.parentNode.insertBefore(b, im);
+        b.appendChild(im);
+        b.addEventListener('click', function () {
+          vList = imgs;
+          showPhoto(i);
+          viewer.showModal();
+        });
+      });
+    });
+    $$('[data-photo-step]', viewer).forEach(function (b) {
+      b.addEventListener('click', function () { showPhoto(vIdx + Number(b.getAttribute('data-photo-step'))); });
+    });
+    $('[data-close-photo]', viewer).addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showPhoto(vIdx - 1);
+      if (e.key === 'ArrowRight') showPhoto(vIdx + 1);
+    });
+    // Vuốt ngang trên điện thoại để chuyển ảnh
+    var touchX = null;
+    viewer.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40 && vList.length > 1) showPhoto(vIdx + (dx < 0 ? 1 : -1));
+    });
+  }
+
   /* ---------- Khôi phục bản nháp đơn (chạy cuối, khi mọi phần đã sẵn sàng) ---------- */
   if (form && loadDraft()) {
     render();
