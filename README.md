@@ -45,14 +45,18 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
    `node scripts/set-domain.mjs https://ten-mien-cua-ban.vn`
 2. **Nhận đơn (Vercel + Supabase).** Vercel không ghi được file lên ổ đĩa, nên đơn lưu trong bảng `orders` trên Supabase:
    - `api/order.js`: form POST JSON tới `/api/order`, server kiểm tra lại rồi ghi vào Supabase (giới hạn 20 đơn/IP/giờ).
+     Một đơn có thể gồm nhiều mẫu (màu/size/số lượng khác nhau, tối đa 20 chiếc), lưu ở cột `items` (jsonb);
+     tổng số chiếc ở `quantity`, tổng tiền server tự tính theo bảng giá combo ở `total_price`.
    - `api/export.js`: `GET /api/export?key=<EXPORT_KEY>` trả về file `orders-<ngày>.csv`
-     (cột: `received_at, name, phone, address, sku, color, size, quantity, note, page`; mở bằng Excel đọc đúng tiếng Việt).
+     (cột: `received_at, name, phone, address, items_text, quantity, total_price, note, page`; mở bằng Excel đọc đúng tiếng Việt).
      Hoặc vào Supabase > Table Editor > `orders` > Export > CSV.
    - `api/_lib/store.js`: gọi Supabase REST + dựng CSV (thư mục `_lib` không phải là API).
    - `supabase/orders.sql`: lệnh tạo bảng (đã bật RLS, không có policy nên khóa public không đọc/ghi được).
 
    Cài đặt một lần:
    1. Supabase > **SQL Editor** > dán nội dung `supabase/orders.sql` > Run.
+      Bảng đã tạo từ bản cũ thì chạy lại file này một lần để thêm cột `items`, `total_price`
+      (chưa chạy thì đơn vẫn lưu được, chi tiết mẫu tạm ghi vào cột `note`).
    2. Vercel > Settings > **Environment Variables**, thêm:
       - `SUPABASE_URL` = Project URL (Supabase > Project Settings > API).
       - `SUPABASE_SECRET_KEY` (hoặc `SUPABASE_SERVICE_ROLE_KEY` nếu dùng khóa kiểu cũ) = khóa **secret** `sb_secret_...` (KHÔNG dùng khóa publishable/anon; không đưa khóa này vào code hay trình duyệt).

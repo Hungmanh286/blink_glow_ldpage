@@ -976,20 +976,50 @@
               </fieldset>
 
               <fieldset class="option option--tight">
-                <legend class="option__label">Số lượng</legend>
+                <legend class="option__label">Số lượng (mẫu đang chọn ở trên)</legend>
                 <div class="pills pills--qty">
                   <button type="button" class="pill js-qty" data-qty="1" aria-pressed="true">1 chiếc</button>
-                  <button type="button" class="pill js-qty" data-qty="2" aria-pressed="false">Combo 2 chiếc</button>
-                  <button type="button" class="pill js-qty" data-qty="3" aria-pressed="false">Combo 3 chiếc</button>
+                  <button type="button" class="pill js-qty" data-qty="2" aria-pressed="false">2 chiếc</button>
+                  <button type="button" class="pill js-qty" data-qty="3" aria-pressed="false">3 chiếc</button>
                 </div>
-                <p class="option__hint option__hint--sm">Muốn mix màu hoặc size trong một combo? Ghi vào ô ghi chú bên
-                  dưới.</p>
+              </fieldset>
+
+              <fieldset class="option option--tight">
+                <legend class="option__label">Mua thêm mẫu khác (không bắt buộc)</legend>
+                <div class="order-items" id="order-items" data-empty-text="Chưa thêm mẫu nào khác."></div>
+                <button type="button" class="link-btn add-item-toggle" id="add-item-toggle"
+                  aria-controls="add-item-panel">+ Thêm mẫu khác (màu/size khác)</button>
+
+                <div class="add-item" id="add-item-panel" hidden>
+                  <div class="add-item__row">
+                    <label class="sr-only" for="ai-color">Màu</label>
+                    <select id="ai-color" class="add-item__select">
+                      <option value="den">Đen, viền đỏ và trắng</option>
+                      <option value="navy">Xanh navy, viền trắng và xanh xám</option>
+                      <option value="trang">Trắng, viền đỏ đô và xanh nhạt</option>
+                      <option value="den-caro">Đen, cổ caro vàng và trắng</option>
+                      <option value="navy-caro">Xanh navy, cổ caro xanh lá và đỏ</option>
+                      <option value="trang-caro">Trắng, cổ caro xanh lá và đỏ</option>
+                    </select>
+                    <label class="sr-only" for="ai-size">Size</label>
+                    <select id="ai-size" class="add-item__select add-item__select--size">
+                      <option value="M">M</option>
+                      <option value="L">L</option>
+                      <option value="XL">XL</option>
+                      <option value="2XL">2XL</option>
+                    </select>
+                    <label class="sr-only" for="ai-qty">Số lượng</label>
+                    <input id="ai-qty" class="add-item__qty" type="number" inputmode="numeric" min="1" max="20"
+                      value="1">
+                  </div>
+                  <button type="button" class="btn btn--light btn--sm" id="add-item-confirm">Thêm vào đơn</button>
+                </div>
               </fieldset>
 
               <div class="field">
                 <label for="f-note">Ghi chú (không bắt buộc)</label>
                 <textarea id="f-note" name="note" rows="2"
-                  placeholder="Chiều cao, cân nặng, màu và size cho từng chiếc trong combo"></textarea>
+                  placeholder="Chiều cao, cân nặng hoặc yêu cầu khác cho đơn hàng"></textarea>
               </div>
 
               <!-- Chống spam: người thật không thấy ô này -->
@@ -999,10 +1029,12 @@
               <input type="hidden" name="color" value="Đen, viền đỏ và trắng">
               <input type="hidden" name="size" value="M">
               <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="items" value="[]">
 
               <p class="form-status" id="form-status" role="alert" hidden></p>
               <div class="submit-bar">
-                <p class="submit-bar__sum"><span><span data-color-short>Đen</span>, size <span data-size-out>M</span> ·
+                <p class="submit-bar__sum"><span><span data-color-short>Đen</span>, size <span data-size-out>M</span><span
+                      data-extra-out></span> ·
                     <span data-tier-label>Mua lẻ 1 chiếc</span></span><strong class="tnum"
                     data-tier-price>499.000đ</strong></p>
                 <button class="btn btn--red btn--block" type="submit">Xác nhận đặt hàng</button>
@@ -1030,7 +1062,9 @@
                 decoding="async" alt="">
               <div>
                 <strong>Áo polo nam viền kẻ</strong>
-                <span><span data-color-short>Đen</span>, size <span data-size-out>M</span></span>
+                <ul class="summary__lines" data-summary-lines>
+                  <li><span data-color-short>Đen</span>, size <span data-size-out>M</span> × 1</li>
+                </ul>
                 <span data-tier-label>Mua lẻ 1 chiếc</span>
               </div>
             </div>

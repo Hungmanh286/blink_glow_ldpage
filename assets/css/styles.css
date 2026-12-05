@@ -480,6 +480,7 @@ svg { flex: none; }
 .summary__item div { display: flex; flex-direction: column; gap: 4px; }
 .summary__item strong { font-weight: 600; }
 .summary__item span { font-size: 14px; color: var(--on-dark); }
+.summary__lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--on-dark); }
 .summary__total { border-top: 1px solid var(--muted); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
 .summary__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
 .summary__row--sub { align-items: center; font-size: 14px; color: var(--on-dark); }
@@ -767,6 +768,31 @@ svg { flex: none; }
 
 /* Nút dạng liên kết + hộp thoại bảng size */
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Mua thêm mẫu khác trong form đặt hàng */
+.order-items { display: flex; flex-direction: column; gap: 8px; }
+.order-items:empty::before { content: attr(data-empty-text); color: var(--muted); font-size: 14px; }
+.order-items__row {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: var(--soft); border: 1px solid var(--line);
+}
+.order-items__text { flex: 1; min-width: 0; font-size: 14px; }
+.order-items__remove {
+  flex: none; background: none; border: 0; color: var(--muted); font-size: 18px; line-height: 1;
+  padding: 2px 6px; cursor: pointer;
+}
+.order-items__remove:hover { color: var(--red); }
+.add-item-toggle { align-self: flex-start; text-align: left; }
+.add-item { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px; background: var(--soft); border: 1px dashed var(--line-strong); }
+.add-item__row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+.add-item__select, .add-item__qty {
+  width: 100%; padding: 10px; border: 1px solid var(--line-strong); background: var(--white);
+  font: inherit; color: var(--ink);
+}
+@media (max-width: 480px) {
+  .add-item__row { grid-template-columns: 1fr 1fr; }
+  .add-item__row select:first-of-type { grid-column: 1 / -1; }
+}
 .sizeguide {
   width: min(560px, calc(100vw - 24px)); max-height: 90vh; overflow: auto; padding: 20px;
   border: 0; background: var(--white); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .35);

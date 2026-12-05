@@ -8,8 +8,8 @@
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
 
-const COLUMNS = ['received_at', 'name', 'phone', 'address', 'sku', 'color', 'size', 'quantity', 'note', 'page'];
-const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,note,page';
+const COLUMNS = ['received_at', 'name', 'phone', 'address', 'items_text', 'quantity', 'total_price', 'note', 'page'];
+const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,items,total_price,note,page';
 const PAGE = 1000; // PostgREST mặc định trả tối đa 1000 dòng / lần
 
 function request(path, init) {
@@ -28,13 +28,35 @@ async function failIfBad(res) {
   throw new Error('Supabase HTTP ' + res.status + ' ' + text.slice(0, 200));
 }
 
-/** Thêm 1 đơn. */
-async function insertOrder(order) {
-  const res = await request('orders', {
+/** "Đen, viền đỏ và trắng / L x2; Trắng, ... / M x1" */
+function itemsText(items) {
+  return (items || []).map(function (it) { return it.color + ' / ' + it.size + ' x' + it.quantity; }).join('; ');
+}
+
+function postOrder(order) {
+  return request('orders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify(order),
   });
+}
+
+/** Thêm 1 đơn. */
+async function insertOrder(order) {
+  let res = await postOrder(order);
+  // PGRST204: bảng chưa có cột items/total_price (chưa chạy supabase/orders.sql bản mới).
+  // Vẫn lưu đơn, chi tiết mẫu ghi vào note để không mất đơn nào.
+  if (res.status === 400) {
+    const text = await res.clone().text().catch(function () { return ''; });
+    if (text.indexOf('PGRST204') !== -1) {
+      console.warn('[order] thiếu cột items/total_price, hãy chạy lại supabase/orders.sql');
+      const legacy = Object.assign({}, order);
+      delete legacy.items;
+      delete legacy.total_price;
+      legacy.note = ('[' + itemsText(order.items) + ' | ' + order.total_price + 'đ] ' + (order.note || '')).trim();
+      res = await postOrder(legacy);
+    }
+  }
   await failIfBad(res);
 }
 
@@ -58,6 +80,11 @@ async function listOrders() {
     const batch = await res.json();
     batch.forEach(function (r) {
       r.received_at = new Date(r.created_at).toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+      // Đơn cũ (trước khi có items) chỉ có 1 dòng sku/color/size/quantity
+      const items = Array.isArray(r.items) && r.items.length
+        ? r.items
+        : [{ color: r.color || r.sku || '', size: r.size || '', quantity: r.quantity }];
+      r.items_text = itemsText(items);
       rows.push(r);
     });
     if (batch.length < PAGE) break;

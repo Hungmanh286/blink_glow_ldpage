@@ -149,7 +149,7 @@
 
   var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc, tặng thêm mũ' };
 
-  var state = { color: 'den', idx: 0, size: 'M', qty: 1 };
+  var state = { color: 'den', idx: 0, size: 'M', qty: 1, extraItems: [] };
 
   /* ---------- Tiện ích ---------- */
   function fmt(n) {
@@ -267,16 +267,75 @@
     if (gallery) gallery.classList.add('has-swipe');
   }
 
+  /* ---------- Nhiều mẫu trong một đơn ---------- */
+  function totalQty() {
+    return state.qty + state.extraItems.reduce(function (s, it) { return s + it.qty; }, 0);
+  }
+  // Tổng tiền theo gói: ghép combo 3 trước, phần dư dùng combo 2 / lẻ (rẻ nhất cho khách)
+  function priceFor(n, key) {
+    var sum = 0;
+    [3, 2, 1].forEach(function (k) {
+      var t = tiers[k];
+      if (!t) return;
+      while (n >= k) { sum += t[key]; n -= k; }
+    });
+    return sum;
+  }
+  function orderItems() {
+    var v = VARIANTS[state.color];
+    var list = [{ sku: v.sku, color: v.label, size: state.size, quantity: state.qty }];
+    state.extraItems.forEach(function (it) {
+      var ev = VARIANTS[it.color];
+      list.push({ sku: ev.sku, color: ev.label, size: it.size, quantity: it.qty });
+    });
+    return list;
+  }
+  function renderItems() {
+    var box = $('#order-items');
+    if (!box) return;
+    box.textContent = '';
+    state.extraItems.forEach(function (it, i) {
+      var row = document.createElement('div');
+      row.className = 'order-items__row';
+      var tx = document.createElement('span');
+      tx.className = 'order-items__text';
+      tx.textContent = VARIANTS[it.color].label + ' · size ' + it.size + ' · ' + it.qty + ' chiếc';
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'order-items__remove';
+      rm.setAttribute('aria-label', 'Bỏ mẫu ' + VARIANTS[it.color].short + ' size ' + it.size);
+      rm.textContent = '×';
+      rm.addEventListener('click', function () { state.extraItems.splice(i, 1); render(); });
+      row.appendChild(tx);
+      row.appendChild(rm);
+      box.appendChild(row);
+    });
+    var n = state.extraItems.length;
+    setText('[data-extra-out]', n ? ' + ' + n + ' mẫu khác' : '');
+
+    var lines = [{ color: state.color, size: state.size, qty: state.qty }].concat(state.extraItems);
+    $$('[data-summary-lines]').forEach(function (ul) {
+      ul.textContent = '';
+      lines.forEach(function (it) {
+        var li = document.createElement('li');
+        li.textContent = VARIANTS[it.color].short + ', size ' + it.size + ' × ' + it.qty;
+        ul.appendChild(li);
+      });
+    });
+  }
+
   function renderOrder() {
     var v = VARIANTS[state.color];
-    var t = tiers[state.qty] || { price: 0, old: 0 };
-    var priceText = t.price > 0 ? fmt(t.price) : (state.qty === 1 ? '[GIÁ]' : '[GIÁ COMBO ' + state.qty + ']');
-    var oldText = t.old > 0 ? fmt(t.old) : '[GIÁ GỐC]';
+    var n = totalQty();
+    var price = priceFor(n, 'price');
+    var old = priceFor(n, 'old');
+    var priceText = price > 0 ? fmt(price) : '[GIÁ]';
+    var oldText = old > 0 ? fmt(old) : '[GIÁ GỐC]';
 
-    setText('[data-tier-label]', TIER_LABELS[state.qty]);
+    setText('[data-tier-label]', TIER_LABELS[n] || (n + ' chiếc, tặng thêm mũ'));
     setText('[data-tier-price]', priceText);
     setText('[data-tier-old]', oldText);
-    setText('[data-summary-badge]', pct(t.price, t.old));
+    setText('[data-summary-badge]', pct(price, old));
 
     var sImg = $('#summary-img');
     if (sImg) sImg.src = IMG + 'polo-' + v.images[0].slug + '-480.webp';
@@ -322,16 +381,54 @@
     setText('[data-size-out]', state.size);
     renderBuyers();
 
+    renderItems();
     var form = $('#order-form');
     if (form) {
       form.elements.color.value = v.label;
       form.elements.size.value = state.size;
-      form.elements.quantity.value = String(state.qty);
+      form.elements.quantity.value = String(totalQty());
+      form.elements.items.value = JSON.stringify(orderItems());
     }
     renderOrder();
   }
 
   /* ---------- Sự kiện ---------- */
+  var addToggle = $('#add-item-toggle');
+  var addPanel = $('#add-item-panel');
+  var MAX_TOTAL = 20;
+  function setAddPanel(open) {
+    addPanel.hidden = !open;
+    addToggle.setAttribute('aria-expanded', String(open));
+  }
+  if (addToggle && addPanel) {
+    setAddPanel(false);
+    addToggle.addEventListener('click', function () {
+      setAddPanel(addPanel.hidden);
+      if (!addPanel.hidden) $('#ai-color').focus();
+    });
+    $('#add-item-confirm').addEventListener('click', function () {
+      var color = $('#ai-color').value;
+      var size = $('#ai-size').value;
+      var qtyEl = $('#ai-qty');
+      var qty = Math.max(1, Math.min(MAX_TOTAL, parseInt(qtyEl.value, 10) || 1));
+      if (!VARIANTS[color]) return;
+      qty = Math.min(qty, MAX_TOTAL - totalQty());
+      if (qty < 1) {
+        if (statusEl) {
+          statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline nhé.';
+          statusEl.hidden = false;
+        }
+        return;
+      }
+      var same = state.extraItems.filter(function (it) { return it.color === color && it.size === size; })[0];
+      if (same) same.qty = Math.min(MAX_TOTAL, same.qty + qty);
+      else state.extraItems.push({ color: color, size: size, qty: qty });
+      qtyEl.value = '1';
+      setAddPanel(false);
+      addToggle.focus();
+      render();
+    });
+  }
   $$('.js-color').forEach(function (b) {
     b.addEventListener('click', function () {
       state.color = b.getAttribute('data-color');
@@ -743,6 +840,11 @@
     if (badName) { f.name.focus(); return false; }
     if (badPhone) { f.phone.focus(); return false; }
     if (badAddr) { f.address.focus(); return false; }
+    if (totalQty() > MAX_TOTAL) {
+      statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Bạn bớt mẫu thêm hoặc nhắn shop qua Zalo/hotline nhé.';
+      statusEl.hidden = false;
+      return false;
+    }
     return true;
   }
 
@@ -787,7 +889,8 @@
         sku: (VARIANTS[state.color] || {}).sku || '',
         color: form.elements.color.value,
         size: form.elements.size.value,
-        quantity: Number(form.elements.quantity.value),
+        quantity: totalQty(),
+        items: orderItems(),
         note: form.elements.note.value.trim(),
         page: location.href,
         submittedAt: new Date().toISOString()
@@ -814,6 +917,8 @@
       resetBtn.addEventListener('click', function () {
         form.reset();
         state.qty = 1;
+        state.extraItems = [];
+        if (addPanel) setAddPanel(false);
         render();
         $$('[aria-invalid]', form).forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
         success.hidden = true;
