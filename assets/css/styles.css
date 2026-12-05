@@ -381,7 +381,7 @@ svg { flex: none; }
 .review--mixed { grid-column: span 2; }
 
 .review__head { display: flex; align-items: flex-start; gap: 12px; }
-.review__avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--paper); }
+.review__avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--paper); outline: 1px solid rgba(0, 0, 0, 0.06); outline-offset: -1px; }
 .review__avatar--shop { width: 36px; height: 36px; }
 .review__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
 .review__name { display: flex; align-items: center; gap: 5px; font-weight: 600; }
