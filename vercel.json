@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/admin/users/products", "destination": "/api/admin" }
+  ]
+}

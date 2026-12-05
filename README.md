@@ -50,6 +50,10 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
    - `api/export.js`: `GET /api/export?key=<EXPORT_KEY>` trả về file `orders-<ngày>.csv`
      (cột: `received_at, name, phone, address, items_text, quantity, total_price, note, page`; mở bằng Excel đọc đúng tiếng Việt).
      Hoặc vào Supabase > Table Editor > `orders` > Export > CSV.
+   - `api/admin.js` (đường dẫn `/admin/users/products`, khai báo trong `vercel.json`): trang quản trị xem danh sách
+     khách đã đặt (tên, SĐT bấm gọi / Zalo, địa chỉ, mẫu, tổng tiền, ghi chú), tìm kiếm, tải CSV.
+     Phải đăng nhập bằng `ADMIN_USER` / `ADMIN_PASSWORD`; phiên là cookie HttpOnly ký HMAC, hết hạn sau 8 giờ.
+     Dữ liệu được server ghép thẳng vào trang sau khi đăng nhập, không có API JSON riêng nào để dò hay gọi lại.
    - `api/_lib/store.js`: gọi Supabase REST + dựng CSV (thư mục `_lib` không phải là API).
    - `supabase/orders.sql`: lệnh tạo bảng (đã bật RLS, không có policy nên khóa public không đọc/ghi được).
 
@@ -62,6 +66,9 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
       - `SUPABASE_SECRET_KEY` (hoặc `SUPABASE_SERVICE_ROLE_KEY` nếu dùng khóa kiểu cũ) = khóa **secret** `sb_secret_...` (KHÔNG dùng khóa publishable/anon; không đưa khóa này vào code hay trình duyệt).
         Cài integration Supabase từ Vercel Marketplace thì hai biến này được thêm tự động.
       - `EXPORT_KEY` = chuỗi ngẫu nhiên dài (>= 16 ký tự, giữ bí mật).
+      - `ADMIN_USER`, `ADMIN_PASSWORD` (>= 8 ký tự) = tài khoản vào `/admin/users/products`.
+        Không ghi mật khẩu vào code/README. Đổi mật khẩu rồi Redeploy là mọi phiên đăng nhập cũ bị đăng xuất.
+        (Tuỳ chọn) `ADMIN_SESSION_SECRET` = chuỗi ngẫu nhiên để ký cookie; bỏ trống thì dùng khóa Supabase.
    3. **Redeploy**, đặt thử một đơn, rồi mở `https://ten-mien/api/export?key=<EXPORT_KEY>` để tải CSV.
 
    Chạy thử cục bộ: `vercel env pull .env.local` rồi `vercel dev` (server tĩnh như `npx serve` không chạy được `/api`).
