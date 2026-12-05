@@ -1,0 +1,84 @@
+'use strict';
+/**
+ * Kho lưu đơn: bảng `orders` trên Supabase, gọi qua REST (PostgREST) bằng fetch, không cần cài thư viện.
+ * Chỉ chạy trên server (Vercel function) với khóa bí mật; tuyệt đối không đưa khóa này ra trình duyệt.
+ * Thư mục bắt đầu bằng "_" không bị Vercel coi là một API.
+ */
+
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
+
+const COLUMNS = ['received_at', 'name', 'phone', 'address', 'sku', 'color', 'size', 'quantity', 'note', 'page'];
+const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,note,page';
+const PAGE = 1000; // PostgREST mặc định trả tối đa 1000 dòng / lần
+
+function request(path, init) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    throw new Error('Chưa kết nối Supabase (thiếu SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)');
+  }
+  const headers = Object.assign({ apikey: SUPABASE_KEY }, (init && init.headers) || {});
+  // Khóa kiểu cũ (service_role) là JWT nên cần thêm Authorization; khóa sb_secret_... chỉ cần apikey.
+  if (SUPABASE_KEY.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + SUPABASE_KEY;
+  return fetch(SUPABASE_URL + '/rest/v1/' + path, Object.assign({}, init, { headers: headers }));
+}
+
+async function failIfBad(res) {
+  if (res.ok) return;
+  const text = await res.text().catch(function () { return ''; });
+  throw new Error('Supabase HTTP ' + res.status + ' ' + text.slice(0, 200));
+}
+
+/** Thêm 1 đơn. */
+async function insertOrder(order) {
+  const res = await request('orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(order),
+  });
+  await failIfBad(res);
+}
+
+/** Số đơn của 1 IP từ thời điểm `sinceIso` (để giới hạn spam). */
+async function countOrdersByIp(ip, sinceIso) {
+  const qs = 'select=id&limit=1&ip=eq.' + encodeURIComponent(ip) + '&created_at=gte.' + encodeURIComponent(sinceIso);
+  const res = await request('orders?' + qs, { headers: { Prefer: 'count=exact' } });
+  await failIfBad(res);
+  const total = (res.headers.get('content-range') || '').split('/')[1]; // "0-0/5" hoặc "*/0"
+  return Number(total) || 0;
+}
+
+/** Toàn bộ đơn, cũ → mới, đã đổi tên cột + giờ Việt Nam để xuất CSV. */
+async function listOrders() {
+  const rows = [];
+  for (let from = 0; ; from += PAGE) {
+    const res = await request('orders?select=' + DB_COLUMNS + '&order=id.asc', {
+      headers: { Range: from + '-' + (from + PAGE - 1), 'Range-Unit': 'items' },
+    });
+    await failIfBad(res);
+    const batch = await res.json();
+    batch.forEach(function (r) {
+      r.received_at = new Date(r.created_at).toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+      rows.push(r);
+    });
+    if (batch.length < PAGE) break;
+  }
+  return rows;
+}
+
+/** 1 ô CSV: luôn đặt trong ngoặc kép; chặn CSV injection (ô bắt đầu bằng = + - @ bị Excel hiểu là công thức). */
+function csvCell(value) {
+  let s = value === null || value === undefined ? '' : String(value);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+/** Có BOM để Excel đọc đúng tiếng Việt. */
+function toCsv(rows) {
+  const lines = [COLUMNS.map(csvCell).join(',')];
+  rows.forEach(function (row) {
+    lines.push(COLUMNS.map(function (c) { return csvCell(row[c]); }).join(','));
+  });
+  return '﻿' + lines.join('\r\n') + '\r\n';
+}
+
+module.exports = { insertOrder, countOrdersByIp, listOrders, toCsv };

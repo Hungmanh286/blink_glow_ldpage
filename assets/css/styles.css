@@ -398,7 +398,12 @@ svg { flex: none; }
 .policies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); border-top: 1px solid var(--ink); }
 .policy { padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
 .policy h4 { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
-.policy p { font-size: 15px; color: var(--muted); }
+.policy p { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.policy p + ul { margin-top: 2px; }
+.policy ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.policy li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.policy li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; background: var(--ink); }
+.policy strong { color: var(--ink); font-weight: 600; }
 
 /* ---------- Offers (section 4) ---------- */
 .offers__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
@@ -688,7 +693,10 @@ svg { flex: none; }
 
   /* Chính sách */
   .policy { padding: 14px 0; gap: 4px; }
-  .policy p { font-size: 14px; }
+  .policy p, .policy li { font-size: 14px; line-height: 1.45; }
+  .policy li { padding-left: 12px; }
+  .policy ul { gap: 4px; }
+  .policy h4 { font-size: 14px; }
 
   /* Đơn hàng */
   .summary { padding: 20px 16px; gap: 14px; }
@@ -696,4 +704,37 @@ svg { flex: none; }
   .summary__total { border-top: 0; padding-top: 0; }
   .summary__sum { font-size: 24px; }
   .site-footer { padding-top: 32px; }
+}
+
+/* ---------- Điện thoại: chọn màu ngay dưới ảnh sản phẩm (ảnh + 6 ô màu cùng một màn hình) ---------- */
+.option__current, .swatch-group__cap { display: none; }
+@media (max-width: 600px) {
+  /* Thứ tự: ảnh → chọn màu → tên + giá + người đã mua → size → nút đặt hàng */
+  .product { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .info { display: contents; }
+  .gallery { order: 1; gap: 0; }
+  .info > .option--color { order: 2; }
+  .info > .info__head { order: 3; padding-top: 14px; border-top: 1px solid var(--line); }
+  .info > .option:not(.option--color) { order: 4; }
+  .info > .btn { order: 5; }
+
+  /* Ảnh vuông như hero để ô màu nằm gọn trong màn hình đầu */
+  .gallery__slide { aspect-ratio: 1 / 1; }
+
+  /* Mã SP một dòng; tên màu chuyển lên hàng ô màu */
+  .info__head .meta--row > span + span { display: none; }
+  .option__current { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; margin: 0; }
+  .option__current strong { font-weight: 700; }
+  .option__current em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  /* Hai dòng áo cạnh nhau trên 1 hàng, 6 ô nhỏ, không cần tab */
+  .option--color { gap: 10px; }
+  .swatch-tabs { display: none; }
+  .swatch-groups { flex-direction: row; align-items: flex-start; gap: 0; max-width: none; }
+  .swatch-group, .swatch-group[hidden] { display: block !important; flex: 1 1 0; min-width: 0; }
+  .swatch-group + .swatch-group { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); }
+  .swatch-group__cap { display: block; margin-bottom: 6px; font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .swatches { gap: 6px; }
+  .swatch span { display: none; }
+  .swatch[aria-pressed="true"]::after { width: 16px; height: 16px; background-size: 10px; }
 }
