@@ -20,7 +20,8 @@
         { slug: 'den-mat-truoc', alt: 'Áo polo nam đen viền kẻ đỏ trắng, mặt trước' },
         { slug: 'den-mat-sau', alt: 'Áo polo nam đen viền kẻ, mặt sau' },
         { slug: 'den-gap-gon', alt: 'Áo polo nam đen viền kẻ gấp gọn' },
-        { slug: 'den-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen viền kẻ' }
+        { slug: 'den-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen viền kẻ' },
+        { slug: 'den-chi-tiet', alt: 'Chi tiết áo polo đen viền kẻ: cổ dệt hai viền, khuy khắc chữ, logo vòng nguyệt quế thêu đỏ' }
       ]
     },
     navy: {
@@ -31,7 +32,8 @@
         { slug: 'navy-mat-truoc', alt: 'Áo polo nam xanh navy viền kẻ trắng và xanh xám, mặt trước' },
         { slug: 'navy-mat-sau', alt: 'Áo polo nam xanh navy viền kẻ, mặt sau' },
         { slug: 'navy-gap-gon', alt: 'Áo polo nam xanh navy viền kẻ gấp gọn' },
-        { slug: 'navy-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy viền kẻ' }
+        { slug: 'navy-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy viền kẻ' },
+        { slug: 'navy-nguoi-mau-2', alt: 'Người mẫu mặc áo polo nam xanh navy viền kẻ, dáng tựa tường' }
       ]
     },
     trang: {
@@ -42,7 +44,8 @@
         { slug: 'trang-mat-truoc', alt: 'Áo polo nam trắng viền kẻ đỏ đô và xanh nhạt, mặt trước' },
         { slug: 'trang-mat-sau', alt: 'Áo polo nam trắng viền kẻ, mặt sau' },
         { slug: 'trang-gap-gon', alt: 'Áo polo nam trắng viền kẻ gấp gọn' },
-        { slug: 'trang-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng viền kẻ' }
+        { slug: 'trang-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng viền kẻ' },
+        { slug: 'trang-can-canh', alt: 'Cận cảnh cổ và bo tay viền kẻ đỏ đô, xanh nhạt trên áo polo trắng' }
       ]
     },
     'den-caro': {
@@ -53,7 +56,8 @@
         { slug: 'den-caro-mat-truoc', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt trước' },
         { slug: 'den-caro-mat-sau', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt sau' },
         { slug: 'den-caro-gap-gon', alt: 'Áo polo nam đen cổ caro vàng và trắng gấp gọn' },
-        { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro vàng và trắng' }
+        { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro vàng và trắng' },
+        { slug: 'den-caro-nguoi-mau-2', alt: 'Người mẫu mặc áo polo nam đen cổ caro, góc nghiêng' }
       ]
     },
     'navy-caro': {
@@ -64,7 +68,8 @@
         { slug: 'navy-caro-mat-truoc', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt trước' },
         { slug: 'navy-caro-mat-sau', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt sau' },
         { slug: 'navy-caro-gap-gon', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ gấp gọn' },
-        { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy cổ caro xanh lá và đỏ' }
+        { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy cổ caro xanh lá và đỏ' },
+        { slug: 'navy-caro-can-canh', alt: 'Cận cảnh cổ caro xanh lá và đỏ trên áo polo xanh navy' }
       ]
     },
     'trang-caro': {
@@ -75,7 +80,8 @@
         { slug: 'trang-caro-mat-truoc', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt trước' },
         { slug: 'trang-caro-mat-sau', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt sau' },
         { slug: 'trang-caro-gap-gon', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ gấp gọn' },
-        { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro xanh lá và đỏ' }
+        { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro xanh lá và đỏ' },
+        { slug: 'trang-caro-nguoi-mau-2', alt: 'Người mẫu đeo kính mặc áo polo nam trắng cổ caro xanh lá và đỏ' }
       ]
     }
   };
@@ -795,5 +801,19 @@
         form.elements.name.focus();
       });
     }
+  }
+  /* ---------- Bảng size (hộp thoại) ---------- */
+  var sizeGuide = $('#size-guide');
+  if (sizeGuide && typeof sizeGuide.showModal === 'function') {
+    $$('[data-open-sizes]').forEach(function (b) {
+      b.addEventListener('click', function () { sizeGuide.showModal(); });
+    });
+    $$('[data-close-sizes]').forEach(function (b) {
+      b.addEventListener('click', function () { sizeGuide.close(); });
+    });
+    // Bấm ra ngoài hộp thoại (vào lớp nền) thì đóng
+    sizeGuide.addEventListener('click', function (e) { if (e.target === sizeGuide) sizeGuide.close(); });
+  } else {
+    $$('[data-open-sizes]').forEach(function (b) { b.hidden = true; });
   }
 })();

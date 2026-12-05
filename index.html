@@ -65,6 +65,13 @@
       "@id": "https://YOUR-DOMAIN.vn/#organization",
       "name": "Blink Glow",
       "url": "https://YOUR-DOMAIN.vn/",
+      "sameAs": ["https://www.facebook.com/share/1G9id1ZVPJ/"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "167 Đường Số 11, Bình Hưng Hoà",
+        "addressLocality": "TP. Hồ Chí Minh",
+        "addressCountry": "VN"
+      },
       "logo": {
         "@type": "ImageObject",
         "url": "https://YOUR-DOMAIN.vn/icon-512.png",
@@ -111,7 +118,7 @@
       "category": "Áo polo nam",
       "material": "100% Cotton (vải cá sấu piqué, 270 GSM)",
       "color": ["Đen", "Xanh navy", "Trắng", "Đen cổ caro", "Xanh navy cổ caro", "Trắng cổ caro"],
-      "size": ["M", "L", "XL", "XXL"],
+      "size": ["M", "L", "XL", "2XL"],
       "brand": { "@type": "Brand", "name": "Blink Glow" },
       "image": [
         "https://YOUR-DOMAIN.vn/assets/img/polo-den-nguoi-mau-1080.webp",
@@ -360,7 +367,7 @@
             <!-- Điện thoại: vuốt ngang xem ảnh (JS dựng ảnh theo màu); máy tính dùng ảnh lớn + dải ảnh nhỏ -->
             <div class="gallery__swipe" role="region" aria-roledescription="carousel" aria-label="Ảnh sản phẩm">
               <div class="gallery__track" id="gallery-track" tabindex="0"></div>
-              <span class="gallery__count tnum" id="gallery-count" aria-live="polite">1/4</span>
+              <span class="gallery__count tnum" id="gallery-count" aria-live="polite">1/5</span>
             </div>
             <div class="gallery__thumbs" id="gallery-thumbs">
               <button type="button" class="thumb" data-index="0" aria-pressed="true"
@@ -376,6 +383,10 @@
               <button type="button" class="thumb" data-index="3" aria-pressed="false"
                 aria-label="Người mẫu mặc áo polo nam đen viền kẻ"><img src="assets/img/polo-den-nguoi-mau-thumb.webp"
                   width="200" height="200" loading="lazy" decoding="async" alt=""></button>
+              <button type="button" class="thumb" data-index="4" aria-pressed="false"
+                aria-label="Chi tiết áo polo đen viền kẻ: cổ dệt hai viền, khuy khắc chữ, logo thêu đỏ"><img
+                  src="assets/img/polo-den-chi-tiet-thumb.webp" width="200" height="200" loading="lazy"
+                  decoding="async" alt=""></button>
             </div>
           </div>
 
@@ -437,13 +448,12 @@
             <fieldset class="option">
               <legend class="option__label">Kích cỡ hiện có</legend>
               <div class="pills pills--sizes">
-                <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">[số đo M]</small></button>
-                <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">[số đo L]</small></button>
-                <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">[số đo XL]</small></button>
-                <button type="button" class="size-btn js-size" data-size="XXL" aria-pressed="false">XXL<small class="size-btn__dim">[số đo XXL]</small></button>
+                <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
+                <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
               </div>
-              <p class="option__hint">Chưa chắc size? Nhắn chiều cao và cân nặng, shop tư vấn size trước khi chốt đơn.
-              </p>
+              <p class="option__hint">Chưa chắc size? <button type="button" class="link-btn" data-open-sizes>Xem bảng size</button>, hoặc nhắn chiều cao và cân nặng để shop tư vấn trước khi chốt đơn.</p>
             </fieldset>
 
             <a class="btn btn--red btn--lg" href="#dat-hang">Đặt hàng ngay</a>
@@ -808,11 +818,12 @@
               <fieldset class="option option--tight">
                 <legend class="option__label">Size</legend>
                 <div class="pills pills--sizes">
-                  <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">[số đo M]</small></button>
-                  <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">[số đo L]</small></button>
-                  <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">[số đo XL]</small></button>
-                  <button type="button" class="size-btn js-size" data-size="XXL" aria-pressed="false">XXL<small class="size-btn__dim">[số đo XXL]</small></button>
+                  <button type="button" class="size-btn js-size" data-size="M" aria-pressed="true">M<small class="size-btn__dim">Dưới 1m67<br>48–56kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="L" aria-pressed="false">L<small class="size-btn__dim">1m67–1m72<br>57–65kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="XL" aria-pressed="false">XL<small class="size-btn__dim">1m72–1m80<br>66–76kg</small></button>
+                  <button type="button" class="size-btn js-size" data-size="2XL" aria-pressed="false">2XL<small class="size-btn__dim">1m74–1m84<br>77–86kg</small></button>
                 </div>
+                <p class="option__hint option__hint--sm">Chưa chắc size? <button type="button" class="link-btn" data-open-sizes>Xem bảng size</button></p>
               </fieldset>
 
               <fieldset class="option option--tight">
@@ -892,6 +903,47 @@
 
   </main>
 
+  <!-- Bảng kích thước (mở bằng nút "Xem bảng size") -->
+  <dialog id="size-guide" class="sizeguide" aria-labelledby="sg-title">
+    <div class="sizeguide__head">
+      <h3 id="sg-title">Bảng kích thước áo polo</h3>
+      <button type="button" class="sizeguide__x" data-close-sizes aria-label="Đóng bảng size">&times;</button>
+    </div>
+    <p class="sizeguide__lead">Phom vừa vặn, tôn dáng, che khuyết điểm tốt.</p>
+    <img class="sizeguide__img" src="assets/img/bang-size-so-do-720.webp"
+      srcset="assets/img/bang-size-so-do-720.webp 720w, assets/img/bang-size-so-do-1080.webp 1080w"
+      sizes="(max-width: 600px) 100vw, 520px" width="720" height="445" loading="lazy" decoding="async"
+      alt="Sơ đồ đo áo polo: 1 là dài áo, 2 là ngang áo (ngực), 3 là dài tay">
+
+    <h4>Gợi ý chọn kích thước</h4>
+    <div class="sizeguide__scroll">
+      <table class="sizetable">
+        <thead><tr><th scope="col">Cỡ áo</th><th scope="col">Chiều cao</th><th scope="col">Cân nặng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">M</th><td>Dưới 1m67</td><td>48–56 kg</td></tr>
+          <tr><th scope="row">L</th><td>1m67–1m72</td><td>57–65 kg</td></tr>
+          <tr><th scope="row">XL</th><td>1m72–1m80</td><td>66–76 kg</td></tr>
+          <tr><th scope="row">2XL</th><td>1m74–1m84</td><td>77–86 kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Thông số áo (cm)</h4>
+    <div class="sizeguide__scroll">
+      <table class="sizetable">
+        <thead><tr><th scope="col">Mô tả</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">2XL</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Dài áo</th><td>68</td><td>70</td><td>72</td><td>74</td></tr>
+          <tr><th scope="row">2. Ngang áo (ngực)</th><td>50</td><td>52</td><td>54</td><td>56</td></tr>
+          <tr><th scope="row">3. Dài tay</th><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sizeguide__note">Lưu ý: thông số áo có độ chênh lệch ±1 cm. Đơn vị: cm.</p>
+    <p class="sizeguide__cta">Phân vân về kích thước? Nhắn tin để được tư vấn.</p>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container">
       <p class="brand"><img class="brand__logo" src="assets/img/logo-88.webp"
@@ -899,8 +951,8 @@
           decoding="async"><span>BLINK GLOW</span></p>
       <address>
         <span>Hotline / Zalo: [SỐ ĐIỆN THOẠI]</span>
-        <span>Địa chỉ: [ĐỊA CHỈ SHOP]</span>
-        <span>Fanpage: [LINK FANPAGE]</span>
+        <span>Địa chỉ: 167 Đường Số 11, Bình Hưng Hoà, TP. Hồ Chí Minh</span>
+        <span>Fanpage: <a href="https://www.facebook.com/share/1G9id1ZVPJ/" target="_blank" rel="noopener">Facebook Blink Glow</a></span>
       </address>
     </div>
   </footer>
