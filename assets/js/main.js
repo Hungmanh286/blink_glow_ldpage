@@ -680,16 +680,9 @@
 
   function p2(n) { return String(n).padStart(2, '0'); }
 
-  // Trong thời gian sale: đếm phút:giây theo vòng N phút (data-countdown-minutes trên <main>, mặc định 15),
-  // hết vòng thì quay lại từ đầu. Mốc bắt đầu lưu trong trình duyệt để tải lại trang không bị nhảy về đầu.
-  var cdWindow = (Number(main && main.getAttribute('data-countdown-minutes')) || 15) * 60;
-  var cdKey = 'bg_countdown_start';
-  var cdStart = 0;
-  try { cdStart = Number(localStorage.getItem(cdKey)) || 0; } catch (e) { /* trình duyệt chặn lưu trữ */ }
-  if (!cdStart || cdStart > Date.now()) {
-    cdStart = Date.now();
-    try { localStorage.setItem(cdKey, String(cdStart)); } catch (e) { /* bỏ qua */ }
-  }
+  // Trong thời gian sale: đếm giờ:phút:giây lặp lại theo từng ngày (giờ Việt Nam, UTC+7),
+  // hết ngày (00:00:00) thì tự lặp lại từ 23:59:59 của ngày kế tiếp.
+  var TZ_OFFSET_MS = 7 * 3600000;
 
   function tickCountdown() {
     if (isNaN(startMs)) return false;
@@ -708,10 +701,10 @@
       lead = 'Mở bán sau';
       value = (d > 0 ? d + ' ngày ' : '') + p2(h) + ':' + p2(m) + ':' + p2(diff % 60);
     } else {
-      var left = cdWindow - (Math.floor((now - cdStart) / 1000) % cdWindow);
-      left = Math.min(left, diff);
+      var secOfDay = Math.floor((now + TZ_OFFSET_MS) / 1000) % 86400;
+      var left = Math.min(86400 - secOfDay, diff);
       lead = 'Kết thúc sau';
-      value = p2(Math.floor(left / 60)) + ':' + p2(left % 60);
+      value = p2(Math.floor(left / 3600)) + ':' + p2(Math.floor((left % 3600) / 60)) + ':' + p2(left % 60);
     }
     leadEls.forEach(function (el) { el.textContent = lead; });
     cdEls.forEach(function (el) { el.textContent = value; el.setAttribute('role', 'timer'); });
