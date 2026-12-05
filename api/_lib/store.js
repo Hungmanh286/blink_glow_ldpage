@@ -10,6 +10,8 @@ const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABA
 
 const COLUMNS = ['received_at', 'name', 'phone', 'address', 'items_text', 'quantity', 'total_price', 'note', 'page'];
 const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,items,total_price,note,page';
+// Bảng tạo từ bản cũ (chưa chạy lại supabase/orders.sql) không có cột items, total_price
+const LEGACY_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,note,page';
 const PAGE = 1000; // PostgREST mặc định trả tối đa 1000 dòng / lần
 
 function request(path, init) {
@@ -70,12 +72,25 @@ async function countOrdersByIp(ip, sinceIso) {
 }
 
 /** Toàn bộ đơn, cũ → mới, đã đổi tên cột + giờ Việt Nam để xuất CSV. */
+function fetchPage(columns, from) {
+  return request('orders?select=' + columns + '&order=id.asc', {
+    headers: { Range: from + '-' + (from + PAGE - 1), 'Range-Unit': 'items' },
+  });
+}
+
 async function listOrders() {
   const rows = [];
+  let columns = DB_COLUMNS;
   for (let from = 0; ; from += PAGE) {
-    const res = await request('orders?select=' + DB_COLUMNS + '&order=id.asc', {
-      headers: { Range: from + '-' + (from + PAGE - 1), 'Range-Unit': 'items' },
-    });
+    let res = await fetchPage(columns, from);
+    if (res.status === 400 && columns === DB_COLUMNS) {
+      const text = await res.clone().text().catch(function () { return ''; });
+      if (text.indexOf('42703') !== -1) { // cột không tồn tại → đọc theo cấu trúc cũ
+        console.warn('[orders] thiếu cột items/total_price, hãy chạy lại supabase/orders.sql');
+        columns = LEGACY_COLUMNS;
+        res = await fetchPage(columns, from);
+      }
+    }
     await failIfBad(res);
     const batch = await res.json();
     batch.forEach(function (r) {

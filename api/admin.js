@@ -232,8 +232,15 @@ module.exports = async function handler(req, res) {
     rows = await listOrders();
   } catch (err) {
     console.error('[admin] đọc đơn thất bại:', err && err.message);
+    // Chỉ người đã đăng nhập mới thấy lý do lỗi (để biết sửa chỗ nào); không lộ khóa vì message không chứa khóa.
+    const msg = String((err && err.message) || err || '').slice(0, 300);
     return send(res, 500, page('Lỗi', '<div class="login"><div class="card"><h1>Không đọc được dữ liệu</h1>' +
-      '<p>Kiểm tra kết nối Supabase rồi tải lại trang.</p></div></div>', nonce), nonce);
+      '<p class="err">' + esc(msg) + '</p>' +
+      '<p>Thường do: (1) thiếu <b>SUPABASE_URL</b> / <b>SUPABASE_SECRET_KEY</b> trong Vercel cho đúng môi trường ' +
+      '(Production/Preview) rồi chưa Redeploy; (2) khóa sai hoặc là khóa publishable thay vì secret (lỗi 401/403); ' +
+      '(3) chưa tạo bảng <b>orders</b> (chạy supabase/orders.sql).</p>' +
+      '<form method="post" action="' + PATH + '"><input type="hidden" name="action" value="logout">' +
+      '<button class="btn btn--ghost" type="submit">Đăng xuất</button></form></div></div>', nonce), nonce);
   }
 
   const url = new URL(req.url || PATH, 'http://x');
