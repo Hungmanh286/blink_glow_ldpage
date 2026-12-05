@@ -668,6 +668,17 @@
 
   function p2(n) { return String(n).padStart(2, '0'); }
 
+  // Trong thời gian sale: đếm phút:giây theo vòng N phút (data-countdown-minutes trên <main>, mặc định 15),
+  // hết vòng thì quay lại từ đầu. Mốc bắt đầu lưu trong trình duyệt để tải lại trang không bị nhảy về đầu.
+  var cdWindow = (Number(main && main.getAttribute('data-countdown-minutes')) || 15) * 60;
+  var cdKey = 'bg_countdown_start';
+  var cdStart = 0;
+  try { cdStart = Number(localStorage.getItem(cdKey)) || 0; } catch (e) { /* trình duyệt chặn lưu trữ */ }
+  if (!cdStart || cdStart > Date.now()) {
+    cdStart = Date.now();
+    try { localStorage.setItem(cdKey, String(cdStart)); } catch (e) { /* bỏ qua */ }
+  }
+
   function tickCountdown() {
     if (isNaN(startMs)) return false;
     var endMs = startMs + days * 86400000;
@@ -678,13 +689,17 @@
     if (diff <= 0) {
       lead = 'Ưu đãi đã kết thúc';
       value = '';
-    } else {
+    } else if (now < startMs) {
       var d = Math.floor(diff / 86400);
       var h = Math.floor((diff % 86400) / 3600);
       var m = Math.floor((diff % 3600) / 60);
-      var s = diff % 60;
-      lead = now < startMs ? 'Mở bán sau' : 'Kết thúc sau';
-      value = (d > 0 ? d + ' ngày ' : '') + p2(h) + ':' + p2(m) + ':' + p2(s);
+      lead = 'Mở bán sau';
+      value = (d > 0 ? d + ' ngày ' : '') + p2(h) + ':' + p2(m) + ':' + p2(diff % 60);
+    } else {
+      var left = cdWindow - (Math.floor((now - cdStart) / 1000) % cdWindow);
+      left = Math.min(left, diff);
+      lead = 'Kết thúc sau';
+      value = p2(Math.floor(left / 60)) + ':' + p2(left % 60);
     }
     leadEls.forEach(function (el) { el.textContent = lead; });
     cdEls.forEach(function (el) { el.textContent = value; el.setAttribute('role', 'timer'); });
