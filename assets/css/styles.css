@@ -415,6 +415,8 @@ svg { flex: none; }
 .review__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .review__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); }
 .review__photos--lg img { aspect-ratio: 1 / 1; }
+/* Ảnh dọc cận cổ áo: lấy phần trên (nhãn + cổ) khi ô ảnh cắt theo 4:3 / 1:1 */
+.review__photos img.review__img--top { object-position: 50% 22%; }
 .review__photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .review__photo:hover img { opacity: .88; }
 .review__photo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
