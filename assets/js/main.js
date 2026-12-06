@@ -297,6 +297,13 @@
     state.extraItems.forEach(function (it, i) {
       var row = document.createElement('div');
       row.className = 'order-items__row';
+      var im = document.createElement('img');
+      im.className = 'order-items__img';
+      im.src = IMG + 'polo-' + it.color + '-mat-truoc-480.webp';
+      im.width = 480;
+      im.height = 600;
+      im.alt = '';
+      im.decoding = 'async';
       var tx = document.createElement('span');
       tx.className = 'order-items__text';
       tx.textContent = VARIANTS[it.color].label + ' · size ' + it.size + ' · ' + it.qty + ' chiếc';
@@ -306,6 +313,7 @@
       rm.setAttribute('aria-label', 'Bỏ mẫu ' + VARIANTS[it.color].short + ' size ' + it.size);
       rm.textContent = '×';
       rm.addEventListener('click', function () { state.extraItems.splice(i, 1); render(); });
+      row.appendChild(im);
       row.appendChild(tx);
       row.appendChild(rm);
       box.appendChild(row);
@@ -405,7 +413,7 @@
     setAddPanel(false);
     addToggle.addEventListener('click', function () {
       setAddPanel(addPanel.hidden);
-      if (!addPanel.hidden) $('#ai-color').focus();
+      if (!addPanel.hidden) $('#ai-pick').focus();
     });
     $('#add-item-confirm').addEventListener('click', function () {
       var color = $('#ai-color').value;
@@ -430,6 +438,39 @@
       render();
     });
   }
+  /* Chọn mẫu bằng ảnh khi mua thêm mẫu khác: hộp thoại giống bảng size */
+  var picker = $('#model-picker');
+  var pickBtn = $('#ai-pick');
+  function setPick(key) {
+    var v = VARIANTS[key];
+    if (!v) return;
+    $('#ai-color').value = key;
+    $('#ai-pick-img').src = IMG + 'polo-' + key + '-mat-truoc-480.webp';
+    $('#ai-pick-name').textContent = v.label;
+    $$('[data-pick]', picker).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-pick') === key));
+    });
+  }
+  function closePicker() {
+    if (typeof picker.close === 'function') picker.close();
+    else picker.removeAttribute('open');
+  }
+  if (picker && pickBtn) {
+    pickBtn.addEventListener('click', function () {
+      if (typeof picker.showModal === 'function') picker.showModal();
+      else picker.setAttribute('open', '');
+    });
+    $$('[data-pick]', picker).forEach(function (b) {
+      b.addEventListener('click', function () {
+        setPick(b.getAttribute('data-pick'));
+        closePicker();
+        pickBtn.focus();
+      });
+    });
+    $$('[data-close-models]', picker).forEach(function (b) { b.addEventListener('click', closePicker); });
+    picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); });
+  }
+
   $$('.js-color').forEach(function (b) {
     b.addEventListener('click', function () {
       state.color = b.getAttribute('data-color');
