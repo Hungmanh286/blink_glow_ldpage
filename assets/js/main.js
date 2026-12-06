@@ -149,7 +149,8 @@
 
   var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc, tặng thêm mũ' };
 
-  var state = { color: 'den', idx: 0, size: 'M', qty: 1, extraItems: [] };
+  // color/size/qty = mẫu đang chọn; cart = các dòng khách đã bấm "Thêm vào đơn hàng"
+  var state = { color: 'den', idx: 0, size: 'M', qty: 1, cart: [] };
 
   /* ---------- Tiện ích ---------- */
   function fmt(n) {
@@ -267,10 +268,14 @@
     if (gallery) gallery.classList.add('has-swipe');
   }
 
-  /* ---------- Nhiều mẫu trong một đơn ---------- */
-  function totalQty() {
-    return state.qty + state.extraItems.reduce(function (s, it) { return s + it.qty; }, 0);
+  /* ---------- Đơn hàng nhiều mẫu (giỏ) ---------- */
+  var MAX_TOTAL = 20;
+  // Những gì sẽ được đặt: các dòng trong giỏ; giỏ trống thì là mẫu đang chọn (đặt nhanh 1 mẫu)
+  function lines() {
+    return state.cart.length ? state.cart : [{ color: state.color, size: state.size, qty: state.qty }];
   }
+  function sumQty(list) { return list.reduce(function (s, it) { return s + it.qty; }, 0); }
+  function totalQty() { return sumQty(lines()); }
   // Tổng tiền theo gói: ghép combo 3 trước, phần dư dùng combo 2 / lẻ (rẻ nhất cho khách)
   function priceFor(n, key) {
     var sum = 0;
@@ -282,54 +287,99 @@
     return sum;
   }
   function orderItems() {
-    var v = VARIANTS[state.color];
-    var list = [{ sku: v.sku, color: v.label, size: state.size, quantity: state.qty }];
-    state.extraItems.forEach(function (it) {
-      var ev = VARIANTS[it.color];
-      list.push({ sku: ev.sku, color: ev.label, size: it.size, quantity: it.qty });
+    return lines().map(function (it) {
+      var v = VARIANTS[it.color];
+      return { sku: v.sku, color: v.label, size: it.size, quantity: it.qty };
     });
-    return list;
   }
-  function renderItems() {
-    var box = $('#order-items');
-    if (!box) return;
-    box.textContent = '';
-    state.extraItems.forEach(function (it, i) {
-      var row = document.createElement('div');
-      row.className = 'order-items__row';
-      var im = document.createElement('img');
-      im.className = 'order-items__img';
-      im.src = IMG + 'polo-' + it.color + '-mat-truoc-480.webp';
-      im.width = 480;
-      im.height = 600;
-      im.alt = '';
-      im.decoding = 'async';
-      var tx = document.createElement('span');
-      tx.className = 'order-items__text';
-      tx.textContent = VARIANTS[it.color].label + ' · size ' + it.size + ' · ' + it.qty + ' chiếc';
-      var rm = document.createElement('button');
+  // "Đen, viền đỏ và trắng" → tên "Đen", mô tả "Viền đỏ và trắng"
+  function nameParts(key) {
+    var parts = VARIANTS[key].label.split(', ');
+    var desc = parts.slice(1).join(', ');
+    return { name: parts[0], desc: desc.charAt(0).toUpperCase() + desc.slice(1) };
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  var cartFlash = -1; // dòng vừa thêm/cập nhật: tô sáng một nhịp
+  function renderCart() {
+    var list = $('#cart-list');
+    if (!list) return;
+    var cartQty = sumQty(state.cart);
+    list.textContent = '';
+    state.cart.forEach(function (it, i) {
+      var n = nameParts(it.color);
+      var li = el('li', 'cart__row' + (i === cartFlash ? ' is-new' : ''));
+      var img = el('img', 'cart__img');
+      img.src = IMG + 'polo-' + it.color + '-mat-truoc-480.webp';
+      img.width = 480; img.height = 600; img.alt = ''; img.decoding = 'async';
+      var info = el('div', 'cart__info');
+      info.appendChild(el('strong', '', n.name));
+      info.appendChild(el('span', '', n.desc));
+      var size = el('span', 'cart__size', 'Size ' + it.size);
+      var step = el('div', 'cart__step');
+      step.setAttribute('role', 'group');
+      step.setAttribute('aria-label', 'Số lượng ' + n.name + ' size ' + it.size);
+      var minus = el('button', '', '−');
+      minus.type = 'button';
+      minus.setAttribute('aria-label', 'Bớt 1 chiếc');
+      minus.disabled = it.qty <= 1;
+      minus.addEventListener('click', function () { if (it.qty > 1) { it.qty--; render(); focusCart(i, 0); } });
+      var out = el('output', 'tnum', String(it.qty));
+      out.setAttribute('aria-live', 'polite');
+      var plus = el('button', '', '+');
+      plus.type = 'button';
+      plus.setAttribute('aria-label', 'Thêm 1 chiếc');
+      plus.disabled = cartQty >= MAX_TOTAL;
+      plus.addEventListener('click', function () {
+        if (sumQty(state.cart) < MAX_TOTAL) { it.qty++; render(); focusCart(i, 1); }
+      });
+      step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
+      var rm = el('button', 'cart__rm', '×');
       rm.type = 'button';
-      rm.className = 'order-items__remove';
-      rm.setAttribute('aria-label', 'Bỏ mẫu ' + VARIANTS[it.color].short + ' size ' + it.size);
-      rm.textContent = '×';
-      rm.addEventListener('click', function () { state.extraItems.splice(i, 1); render(); });
-      row.appendChild(im);
-      row.appendChild(tx);
-      row.appendChild(rm);
-      box.appendChild(row);
+      rm.setAttribute('aria-label', 'Bỏ ' + VARIANTS[it.color].label + ', size ' + it.size + ' khỏi đơn');
+      rm.addEventListener('click', function () {
+        state.cart.splice(i, 1);
+        render();
+        announce('Đã bỏ ' + n.name + ' size ' + it.size + ' khỏi đơn.');
+        var add = $('#cart-add');
+        if (add) add.focus();
+      });
+      li.appendChild(img); li.appendChild(info); li.appendChild(rm); li.appendChild(size); li.appendChild(step);
+      list.appendChild(li);
     });
-    var n = state.extraItems.length;
-    setText('[data-extra-out]', n ? ' + ' + n + ' mẫu khác' : '');
+    cartFlash = -1;
+    var empty = !state.cart.length;
+    $('#cart-empty').hidden = !empty;
+    $('#cart-total').hidden = empty;
+    setText('[data-cart-count]', empty ? '' : ' (' + cartQty + ' chiếc)');
+    setText('[data-cart-qty]', cartQty + ' chiếc');
+    setText('[data-sel-out]', VARIANTS[state.color].label + ' · Size ' + state.size + ' · ' + state.qty + ' chiếc');
 
-    var lines = [{ color: state.color, size: state.size, qty: state.qty }].concat(state.extraItems);
+    var ls = lines();
+    setText('[data-order-brief]', ls.length === 1
+      ? VARIANTS[ls[0].color].short + ', size ' + ls[0].size + ' × ' + ls[0].qty
+      : ls.length + ' mẫu, ' + sumQty(ls) + ' chiếc');
     $$('[data-summary-lines]').forEach(function (ul) {
       ul.textContent = '';
-      lines.forEach(function (it) {
-        var li = document.createElement('li');
-        li.textContent = VARIANTS[it.color].short + ', size ' + it.size + ' × ' + it.qty;
-        ul.appendChild(li);
+      ls.forEach(function (it) {
+        ul.appendChild(el('li', '', VARIANTS[it.color].short + ', size ' + it.size + ' × ' + it.qty));
       });
     });
+  }
+  // Giữ focus ở nút −/+ sau khi vẽ lại giỏ
+  function focusCart(i, which) {
+    var row = $$('#cart-list .cart__row')[i];
+    var b = row && $$('.cart__step button', row)[which];
+    if (b && !b.disabled) b.focus();
+    else if (row) $('.cart__rm', row).focus();
+  }
+  function announce(msg) {
+    var live = $('#cart-live');
+    if (live) live.textContent = msg;
   }
 
   function renderOrder() {
@@ -346,7 +396,7 @@
     setText('[data-summary-badge]', pct(price, old));
 
     var sImg = $('#summary-img');
-    if (sImg) sImg.src = IMG + 'polo-' + v.images[0].slug + '-480.webp';
+    if (sImg) sImg.src = IMG + 'polo-' + VARIANTS[lines()[0].color].images[0].slug + '-480.webp';
   }
 
   /* Tab chọn dòng áo: mở nhóm chứa màu đang chọn (khi màu đổi); bấm tab để xem nhóm kia */
@@ -389,11 +439,12 @@
     setText('[data-size-out]', state.size);
     renderBuyers();
 
-    renderItems();
+    renderCart();
     var form = $('#order-form');
     if (form) {
-      form.elements.color.value = v.label;
-      form.elements.size.value = state.size;
+      var first = lines()[0];
+      form.elements.color.value = VARIANTS[first.color].label;
+      form.elements.size.value = first.size;
       form.elements.quantity.value = String(totalQty());
       form.elements.items.value = JSON.stringify(orderItems());
     }
@@ -402,75 +453,49 @@
   }
 
   /* ---------- Sự kiện ---------- */
-  var addToggle = $('#add-item-toggle');
-  var addPanel = $('#add-item-panel');
-  var MAX_TOTAL = 20;
-  function setAddPanel(open) {
-    addPanel.hidden = !open;
-    addToggle.setAttribute('aria-expanded', String(open));
+  // Thêm mẫu đang chọn vào đơn; trùng mẫu + size thì cộng dồn số lượng
+  function addSelection() {
+    var room = MAX_TOTAL - sumQty(state.cart);
+    var qty = Math.min(state.qty, room);
+    if (qty < 1) return false;
+    var idx = -1;
+    state.cart.forEach(function (it, i) { if (it.color === state.color && it.size === state.size) idx = i; });
+    if (idx === -1) {
+      state.cart.push({ color: state.color, size: state.size, qty: qty });
+      idx = state.cart.length - 1;
+    } else {
+      state.cart[idx].qty += qty;
+    }
+    cartFlash = idx;
+    return true;
   }
-  if (addToggle && addPanel) {
-    setAddPanel(false);
-    addToggle.addEventListener('click', function () {
-      setAddPanel(addPanel.hidden);
-      if (!addPanel.hidden) $('#ai-pick').focus();
-    });
-    $('#add-item-confirm').addEventListener('click', function () {
-      var color = $('#ai-color').value;
-      var size = $('#ai-size').value;
-      var qtyEl = $('#ai-qty');
-      var qty = Math.max(1, Math.min(MAX_TOTAL, parseInt(qtyEl.value, 10) || 1));
-      if (!VARIANTS[color]) return;
-      qty = Math.min(qty, MAX_TOTAL - totalQty());
-      if (qty < 1) {
-        if (statusEl) {
-          statusEl.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline 0868 922 435 nhé.';
-          statusEl.hidden = false;
+  var cartAdd = $('#cart-add');
+  if (cartAdd) {
+    var addTimer = 0;
+    cartAdd.addEventListener('click', function () {
+      var statusBox = $('#form-status');
+      if (!addSelection()) {
+        if (statusBox) {
+          statusBox.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline 0868 922 435 nhé.';
+          statusBox.hidden = false;
         }
         return;
       }
-      var same = state.extraItems.filter(function (it) { return it.color === color && it.size === size; })[0];
-      if (same) same.qty = Math.min(MAX_TOTAL, same.qty + qty);
-      else state.extraItems.push({ color: color, size: size, qty: qty });
-      qtyEl.value = '1';
-      setAddPanel(false);
-      addToggle.focus();
+      if (statusBox) statusBox.hidden = true;
+      var added = VARIANTS[state.color].label + ', size ' + state.size + ' × ' + state.qty;
+      state.qty = 1;
       render();
+      announce('Đã thêm ' + added + ' vào đơn. Đơn có ' + sumQty(state.cart) + ' chiếc.');
+      var main = $('.cart-add__main', cartAdd);
+      main.textContent = '✓ Đã thêm vào đơn';
+      cartAdd.classList.add('is-done');
+      clearTimeout(addTimer);
+      addTimer = setTimeout(function () {
+        main.textContent = '+ Thêm vào đơn hàng';
+        cartAdd.classList.remove('is-done');
+      }, 1400);
     });
   }
-  /* Chọn mẫu bằng ảnh khi mua thêm mẫu khác: hộp thoại giống bảng size */
-  var picker = $('#model-picker');
-  var pickBtn = $('#ai-pick');
-  function setPick(key) {
-    var v = VARIANTS[key];
-    if (!v) return;
-    $('#ai-color').value = key;
-    $('#ai-pick-img').src = IMG + 'polo-' + key + '-mat-truoc-480.webp';
-    $('#ai-pick-name').textContent = v.label;
-    $$('[data-pick]', picker).forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-pick') === key));
-    });
-  }
-  function closePicker() {
-    if (typeof picker.close === 'function') picker.close();
-    else picker.removeAttribute('open');
-  }
-  if (picker && pickBtn) {
-    pickBtn.addEventListener('click', function () {
-      if (typeof picker.showModal === 'function') picker.showModal();
-      else picker.setAttribute('open', '');
-    });
-    $$('[data-pick]', picker).forEach(function (b) {
-      b.addEventListener('click', function () {
-        setPick(b.getAttribute('data-pick'));
-        closePicker();
-        pickBtn.focus();
-      });
-    });
-    $$('[data-close-models]', picker).forEach(function (b) { b.addEventListener('click', closePicker); });
-    picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); });
-  }
-
   $$('.js-color').forEach(function (b) {
     b.addEventListener('click', function () {
       state.color = b.getAttribute('data-color');
@@ -902,8 +927,8 @@
   }
   function saveDraft() {
     if (!draftReady || !form) return;
-    var d = { at: Date.now(), color: state.color, size: state.size, qty: state.qty, extra: state.extraItems };
-    var touched = state.extraItems.length > 0 || state.color !== 'den' || state.size !== 'M' || state.qty !== 1;
+    var d = { at: Date.now(), color: state.color, size: state.size, qty: state.qty, cart: state.cart };
+    var touched = state.cart.length > 0 || state.color !== 'den' || state.size !== 'M' || state.qty !== 1;
     Object.keys(DRAFT_FIELDS).forEach(function (k) {
       d[k] = form.elements[k].value;
       if (d[k].trim()) touched = true;
@@ -918,8 +943,8 @@
     if (VARIANTS[d.color]) state.color = d.color;
     if (SIZES.indexOf(d.size) !== -1) state.size = d.size;
     if (d.qty >= 1 && d.qty <= 3) state.qty = d.qty;
-    var room = MAX_TOTAL - state.qty;
-    state.extraItems = (Array.isArray(d.extra) ? d.extra : []).filter(function (it) {
+    var room = MAX_TOTAL;
+    state.cart = (Array.isArray(d.cart) ? d.cart : []).filter(function (it) {
       var ok = it && VARIANTS[it.color] && SIZES.indexOf(it.size) !== -1 && it.qty >= 1 && it.qty <= room;
       if (ok) room -= it.qty;
       return ok;
@@ -955,6 +980,7 @@
       e.preventDefault();
       if (statusEl) statusEl.hidden = true;
       if (!validate()) return;
+      if (!state.cart.length && addSelection()) render();
 
       // Ô bẫy spam bị điền → bỏ qua âm thầm
       if (form.elements.website.value) { showSuccess(); return; }
@@ -1003,13 +1029,12 @@
       resetBtn.addEventListener('click', function () {
         form.reset();
         state.qty = 1;
-        state.extraItems = [];
-        if (addPanel) setAddPanel(false);
+        state.cart = [];
         render();
         $$('[aria-invalid]', form).forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
         success.hidden = true;
         form.hidden = false;
-        form.elements.name.focus();
+        if (cartAdd) cartAdd.focus();
       });
     }
   }

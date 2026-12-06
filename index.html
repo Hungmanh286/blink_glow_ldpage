@@ -904,26 +904,8 @@
           <div class="form-card">
             <!-- Đơn được POST (JSON) tới /api/order (Vercel) và lưu vào Supabase; tải CSV ở /api/export (xem README). -->
             <form class="order-form" id="order-form" method="post" action="/api/order" novalidate>
-              <div class="field">
-                <label for="f-name">Họ và tên</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words"
-                  enterkeyhint="next" placeholder="Nguyễn Văn A" aria-describedby="err-name" required>
-                <p class="field__error" id="err-name" hidden>Nhập họ tên để shop biết gọi ai.</p>
-              </div>
-              <div class="field">
-                <label for="f-phone">Số điện thoại</label>
-                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15"
-                  spellcheck="false" enterkeyhint="next" placeholder="09xx xxx xxx" aria-describedby="err-phone"
-                  required>
-                <p class="field__error" id="err-phone" hidden>Số điện thoại cần 10 số, bắt đầu bằng 0.</p>
-              </div>
-              <div class="field">
-                <label for="f-addr">Địa chỉ nhận hàng</label>
-                <textarea id="f-addr" name="address" rows="3" autocomplete="street-address" autocapitalize="sentences"
-                  enterkeyhint="next" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"
-                  aria-describedby="err-addr" required></textarea>
-                <p class="field__error" id="err-addr" hidden>Nhập địa chỉ nhận hàng.</p>
-              </div>
+              <p class="order-step"><span class="order-step__num" aria-hidden="true">1</span>Chọn mẫu, size và số
+                lượng</p>
 
               <fieldset class="option option--tight">
                 <legend class="option__label">Màu: <span data-color-label>Đen, viền đỏ và trắng</span></legend>
@@ -982,7 +964,7 @@
               </fieldset>
 
               <fieldset class="option option--tight">
-                <legend class="option__label">Số lượng (mẫu đang chọn ở trên)</legend>
+                <legend class="option__label">Số lượng</legend>
                 <div class="pills pills--qty">
                   <button type="button" class="pill js-qty" data-qty="1" aria-pressed="true">1 chiếc</button>
                   <button type="button" class="pill js-qty" data-qty="2" aria-pressed="false">2 chiếc</button>
@@ -990,34 +972,45 @@
                 </div>
               </fieldset>
 
-              <fieldset class="option option--tight">
-                <legend class="option__label">Mua thêm mẫu khác (không bắt buộc)</legend>
-                <div class="order-items" id="order-items" data-empty-text="Chưa thêm mẫu nào khác."></div>
-                <button type="button" class="link-btn add-item-toggle" id="add-item-toggle"
-                  aria-controls="add-item-panel">+ Thêm mẫu khác (màu/size khác)</button>
+              <button type="button" class="btn btn--dark btn--block cart-add" id="cart-add"><span
+                  class="cart-add__main">+ Thêm vào đơn hàng</span><span class="cart-add__sel"
+                  data-sel-out>Đen, viền đỏ và trắng · Size M · 1 chiếc</span></button>
 
-                <div class="add-item" id="add-item-panel" hidden>
-                  <div class="add-item__row">
-                    <input type="hidden" id="ai-color" value="den">
-                    <button type="button" class="add-item__pick" id="ai-pick" aria-haspopup="dialog"
-                      aria-controls="model-picker"><img id="ai-pick-img" src="assets/img/polo-den-mat-truoc-480.webp"
-                        width="480" height="600" loading="lazy" decoding="async" alt=""><span
-                        class="add-item__pick-text"><small>Mẫu</small><strong id="ai-pick-name">Đen, viền đỏ và
-                          trắng</strong></span><span class="add-item__pick-cta">Xem ảnh, đổi mẫu ›</span></button>
-                    <label class="sr-only" for="ai-size">Size</label>
-                    <select id="ai-size" class="add-item__select add-item__select--size">
-                      <option value="M">M</option>
-                      <option value="L">L</option>
-                      <option value="XL">XL</option>
-                      <option value="2XL">2XL</option>
-                    </select>
-                    <label class="sr-only" for="ai-qty">Số lượng</label>
-                    <input id="ai-qty" class="add-item__qty" type="number" inputmode="numeric" min="1" max="20"
-                      value="1">
-                  </div>
-                  <button type="button" class="btn btn--light btn--sm" id="add-item-confirm">Thêm vào đơn</button>
+              <div class="cart">
+                <p class="order-step order-step--sep" id="cart-title" tabindex="-1"><span class="order-step__num"
+                    aria-hidden="true">2</span>Đơn hàng của bạn<span class="cart__count" data-cart-count></span></p>
+                <ul class="cart__list" id="cart-list" aria-labelledby="cart-title"></ul>
+                <p class="cart__empty" id="cart-empty">Chưa có áo nào. Chọn mẫu, size ở trên rồi bấm
+                  <b>Thêm vào đơn hàng</b>. Muốn mua nhiều mẫu thì thêm từng mẫu một.</p>
+                <div class="cart__total" id="cart-total" hidden><span><span data-cart-qty></span> · <span
+                      data-tier-label>Mua lẻ 1 chiếc</span></span><strong class="tnum" data-tier-price>499.000đ</strong>
                 </div>
-              </fieldset>
+                <p class="sr-only" id="cart-live" aria-live="polite"></p>
+              </div>
+
+              <p class="order-step order-step--sep"><span class="order-step__num" aria-hidden="true">3</span>Thông tin
+                nhận hàng</p>
+              <div class="field">
+                <label for="f-name">Họ và tên</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words"
+                  enterkeyhint="next" placeholder="Nguyễn Văn A" aria-describedby="err-name" required>
+                <p class="field__error" id="err-name" hidden>Nhập họ tên để shop biết gọi ai.</p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Số điện thoại</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15"
+                  spellcheck="false" enterkeyhint="next" placeholder="09xx xxx xxx" aria-describedby="err-phone"
+                  required>
+                <p class="field__error" id="err-phone" hidden>Số điện thoại cần 10 số, bắt đầu bằng 0.</p>
+              </div>
+              <div class="field">
+                <label for="f-addr">Địa chỉ nhận hàng</label>
+                <textarea id="f-addr" name="address" rows="3" autocomplete="street-address" autocapitalize="sentences"
+                  enterkeyhint="next" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"
+                  aria-describedby="err-addr" required></textarea>
+                <p class="field__error" id="err-addr" hidden>Nhập địa chỉ nhận hàng.</p>
+              </div>
+
 
               <div class="field">
                 <label for="f-note">Ghi chú (không bắt buộc)</label>
@@ -1036,8 +1029,7 @@
 
               <p class="form-status" id="form-status" role="alert" hidden></p>
               <div class="submit-bar">
-                <p class="submit-bar__sum"><span><span data-color-short>Đen</span>, size <span
-                      data-size-out>M</span><span data-extra-out></span> ·
+                <p class="submit-bar__sum"><span><span data-order-brief>Đen, size M × 1</span> ·
                     <span data-tier-label>Mua lẻ 1 chiếc</span></span><strong class="tnum"
                     data-tier-price>499.000đ</strong></p>
                 <button class="btn btn--red btn--block" type="submit">Xác nhận đặt hàng</button>
@@ -1101,39 +1093,6 @@
       aria-label="Ảnh sau">›</button>
     <button type="button" class="photoview__btn photoview__close" data-close-photo aria-label="Đóng"
       autofocus>×</button>
-  </dialog>
-
-  <!-- Chọn mẫu bằng ảnh khi "Mua thêm mẫu khác" (mở bằng nút ảnh mẫu trong form) -->
-  <dialog id="model-picker" class="sizeguide modelpick" aria-labelledby="mp-title">
-    <div class="sizeguide__head">
-      <h3 id="mp-title">Chọn mẫu muốn mua thêm</h3>
-      <button type="button" class="sizeguide__x" data-close-models aria-label="Đóng chọn mẫu">&times;</button>
-    </div>
-    <p class="sizeguide__lead">Bấm vào ảnh để chọn mẫu.</p>
-    <h4>Dòng viền kẻ</h4>
-    <div class="modelpick__grid">
-      <button type="button" class="modelpick__opt" data-pick="den" aria-pressed="true"><img
-          src="assets/img/polo-den-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Đen</strong><span>Viền đỏ và trắng</span></button>
-      <button type="button" class="modelpick__opt" data-pick="navy" aria-pressed="false"><img
-          src="assets/img/polo-navy-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Xanh navy</strong><span>Viền trắng và xanh xám</span></button>
-      <button type="button" class="modelpick__opt" data-pick="trang" aria-pressed="false"><img
-          src="assets/img/polo-trang-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Trắng</strong><span>Viền đỏ đô và xanh nhạt</span></button>
-    </div>
-    <h4>Dòng cổ caro</h4>
-    <div class="modelpick__grid">
-      <button type="button" class="modelpick__opt" data-pick="den-caro" aria-pressed="false"><img
-          src="assets/img/polo-den-caro-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Đen</strong><span>Cổ caro vàng và trắng</span></button>
-      <button type="button" class="modelpick__opt" data-pick="navy-caro" aria-pressed="false"><img
-          src="assets/img/polo-navy-caro-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Xanh navy</strong><span>Cổ caro xanh lá và đỏ</span></button>
-      <button type="button" class="modelpick__opt" data-pick="trang-caro" aria-pressed="false"><img
-          src="assets/img/polo-trang-caro-mat-truoc-480.webp" width="480" height="600" loading="lazy" decoding="async"
-          alt=""><strong>Trắng</strong><span>Cổ caro xanh lá và đỏ</span></button>
-    </div>
   </dialog>
 
   <!-- Bảng kích thước (mở bằng nút "Xem bảng size") -->
