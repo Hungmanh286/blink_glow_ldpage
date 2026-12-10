@@ -20,6 +20,7 @@ const PRODUCTS = {
   P04: 'Đen, cổ caro vàng và trắng',
   P05: 'Xanh navy, cổ caro xanh lá và đỏ',
   P06: 'Trắng, cổ caro xanh lá và đỏ',
+  P07: 'Đen, viền trắng',
 };
 const SIZES = ['M', 'L', 'XL', '2XL'];
 // Giá theo gói, khớp data-price trên các thẻ .tier trong index.html

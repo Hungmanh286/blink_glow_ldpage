@@ -48,6 +48,17 @@
         { slug: 'trang-can-canh', alt: 'Cận cảnh cổ và bo tay viền kẻ đỏ đô, xanh nhạt trên áo polo trắng' }
       ]
     },
+    // Mẫu thêm sau: chưa có ảnh người mẫu nên thư viện chỉ có 3 ảnh
+    'den-vien-trang': {
+      sku: 'P07',
+      short: 'Đen viền trắng',
+      label: 'Đen, viền trắng',
+      images: [
+        { slug: 'den-vien-trang-mat-truoc', alt: 'Áo polo nam đen viền kẻ trắng, mặt trước' },
+        { slug: 'den-vien-trang-mat-sau', alt: 'Áo polo nam đen viền kẻ trắng, mặt sau' },
+        { slug: 'den-vien-trang-gap-gon', alt: 'Áo polo nam đen viền kẻ trắng gấp gọn' }
+      ]
+    },
     'den-caro': {
       sku: 'P04',
       short: 'Đen cổ caro',
@@ -95,6 +106,7 @@
     'den-caro': ['Gia Huy', 'Ryan Phạm', 'Nhật Minh'],
     'navy-caro': ['Andy Hoàng', 'Thành Đỗ', 'Daniel Bùi'],
     'trang-caro': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh']
+    // 'den-vien-trang': chưa có tên khách thật → dòng "đã mua" ẩn khi chọn mẫu này
   };
 
   // Chi tiết để soi bằng kính lúp: face = mặt áo; x, y = vị trí (0-1) trên ảnh thư viện 4:5
@@ -117,6 +129,12 @@
       { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đỏ đô trên nền trắng.', face: 'front', x: 0.612, y: 0.426 },
       { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.494, y: 0.34 }
     ],
+    'den-vien-trang': [
+      { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt hai viền kẻ trắng.', face: 'front', x: 0.595, y: 0.29 },
+      { title: 'Bo tay', desc: 'Hai viền trắng lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.835, y: 0.508 },
+      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu trắng trên nền đen.', face: 'front', x: 0.635, y: 0.43 },
+      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.345 }
+    ],
     'den-caro': [
       { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', face: 'front', x: 0.505, y: 0.285 },
       { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', face: 'front', x: 0.63, y: 0.407 },
@@ -137,11 +155,12 @@
     ]
   };
 
-  // Ảnh hero: mọi mẫu đều dùng ảnh người mẫu (ảnh thứ 4 của thư viện)
+  // Ảnh hero: dùng ảnh người mẫu (ảnh thứ 4 của thư viện); mẫu chưa có ảnh người mẫu dùng ảnh mặt trước
   var HERO = {
     'den': { slug: 'den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen viền kẻ đỏ trắng' },
     'navy': { slug: 'navy-nguoi-mau', alt: 'Người mẫu nam mặc áo polo xanh navy viền kẻ trắng và xanh xám' },
     'trang': { slug: 'trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đỏ đô và xanh nhạt' },
+    'den-vien-trang': { slug: 'den-vien-trang-mat-truoc', alt: 'Áo polo nam đen viền kẻ trắng, mặt trước' },
     'den-caro': { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen cổ caro vàng và trắng' },
     'navy-caro': { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo xanh navy cổ caro xanh lá và đỏ' },
     'trang-caro': { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng cổ caro xanh lá và đỏ' }
@@ -799,6 +818,8 @@
   var buyersOthers = Number(($('#main') && $('#main').getAttribute('data-buyers-others')) || 0);
   function renderBuyers() {
     var names = (BUYERS[state.color] || []).slice(0, 3);
+    // Mẫu chưa có tên khách thật: ẩn dòng này, không để tên khách của màu khác
+    $$('[data-buyers-line]').forEach(function (el) { el.hidden = !names.length; });
     if (!names.length) return;
     $$('[data-buyers-line]').forEach(function (el) {
       var av = document.createElement('span');
