@@ -119,6 +119,7 @@ svg { flex: none; }
 
 /* ---------- Promo bar + header ---------- */
 .promo-bar { background: var(--ink); color: var(--white); text-align: center; padding: 10px 16px; font-size: 13px; }
+.promo-bar span { white-space: nowrap; }
 .site-header {
   max-width: var(--container); margin: 0 auto; padding: 20px var(--gutter);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
