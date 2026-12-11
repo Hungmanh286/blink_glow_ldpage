@@ -28,7 +28,7 @@ scripts/set-domain.mjs  đổi domain giữ chỗ trong index.html, robots.txt, 
 
 1. Hero: dải Flash Sale + tiêu đề + ảnh lớn + chấm chọn màu (không có giá)
 2. Dải tin cậy: 4 lý do mua
-3. Hai dòng áo (viền kẻ / cổ caro), mỗi dòng 3 màu: tổng quan 6 mẫu bằng ảnh người mẫu
+3. 2 dòng áo (viền kẻ 4 màu / cổ caro 3 màu): tổng quan 7 mẫu bằng ảnh người mẫu
 4. Sản phẩm: giá xuất hiện lần đầu ở đây
 5. Cận cảnh + chất liệu, rồi video/ảnh thực tế/feedback
 6. Combo ưu đãi, rồi chính sách, rồi form đặt hàng
