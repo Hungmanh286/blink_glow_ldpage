@@ -105,8 +105,8 @@
     'trang': ['Đức Lê', 'Quốc Đặng', 'Henry Nguyễn'],
     'den-caro': ['Gia Huy', 'Ryan Phạm', 'Nhật Minh'],
     'navy-caro': ['Andy Hoàng', 'Thành Đỗ', 'Daniel Bùi'],
-    'trang-caro': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh']
-    // 'den-vien-trang': chưa có tên khách thật → dòng "đã mua" ẩn khi chọn mẫu này
+    'trang-caro': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh'],
+    'den-vien-trang': ['Tiến Đặng', 'Văn Anh', 'Trần Phú', 'Văn Phạm']
   };
 
   // Chi tiết để soi bằng kính lúp: face = mặt áo; x, y = vị trí (0-1) trên ảnh thư viện 4:5
@@ -817,7 +817,7 @@
   /* ---------- Dòng "đã mua": tên khách thật theo từng màu (BUYERS) + số người còn lại ---------- */
   var buyersOthers = Number(($('#main') && $('#main').getAttribute('data-buyers-others')) || 0);
   function renderBuyers() {
-    var names = (BUYERS[state.color] || []).slice(0, 3);
+    var names = (BUYERS[state.color] || []).slice(0, 4);
     // Mẫu chưa có tên khách thật: ẩn dòng này, không để tên khách của màu khác
     $$('[data-buyers-line]').forEach(function (el) { el.hidden = !names.length; });
     if (!names.length) return;
