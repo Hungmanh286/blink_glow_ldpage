@@ -129,8 +129,7 @@ svg { flex: none; }
   letter-spacing: 0.22em; line-height: 1; display: inline-flex; align-items: center;
 }
 .brand { gap: 12px; }
-.brand__logo { width: 44px; height: 44px; border-radius: 6px; background: var(--white); flex: none; }
-.site-header .brand__logo { border: 1px solid var(--line); }
+.brand__logo { width: auto; height: 64px; flex: none; }
 /* Logo chữ pixel: lưới 67×13 ô (chữ cao 7 ô ở dưới, sao nhô lên 6 ô), mỗi ô 3px (điện thoại 2px)
    để cạnh pixel luôn sắc. Dịch lên 3 ô để thân chữ nằm giữa so với logo thêu. */
 .brand__word { display: block; width: auto; height: 39px; flex: none; transform: translateY(-9px); }
@@ -591,7 +590,7 @@ svg { flex: none; }
   /* Header gọn: logo + nút đặt hàng cùng một hàng, menu nằm hàng dưới */
   .site-header { padding-top: 12px; padding-bottom: 8px; gap: 6px 12px; }
   .brand { order: 1; font-size: 16px; letter-spacing: 0.16em; gap: 10px; }
-  .brand__logo { width: 38px; height: 38px; }
+  .brand__logo { height: 48px; }
   .site-header > .btn { order: 2; margin-left: auto; padding: 11px 14px; font-size: 12px; letter-spacing: 0.1em; }
   .eyebrow { font-size: 13px; padding: 7px 12px; gap: 2px 8px; }
   .nav { order: 3; flex-basis: 100%; gap: 0 22px; }
@@ -695,7 +694,7 @@ svg { flex: none; }
   .promo-bar { padding: 8px 12px; font-size: 12px; }
   .site-header { padding: 10px var(--gutter) 2px; gap: 4px 12px; }
   .brand { font-size: 20px; }
-  .brand__logo { width: 36px; height: 36px; }
+  .brand__logo { height: 44px; }
   .brand__word { height: 26px; transform: translateY(-6px); }
   .nav { flex-wrap: nowrap; overflow-x: auto; gap: 4px 22px; width: 100%; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
