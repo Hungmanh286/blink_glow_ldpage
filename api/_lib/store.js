@@ -71,6 +71,26 @@ async function countOrdersByIp(ip, sinceIso) {
   return Number(total) || 0;
 }
 
+/** Giờ Việt Nam dạng "2026-12-14 19:20:05" (giống cột received_at của CSV). */
+function vnTime(date) {
+  return new Date(date).toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+}
+
+/** 1 đơn vừa nhận → object đủ các cột của CSV (dùng cho Google Sheet / Telegram). */
+function orderRow(order, date) {
+  return {
+    received_at: vnTime(date || new Date()),
+    name: order.name,
+    phone: order.phone,
+    address: order.address,
+    items_text: itemsText(order.items),
+    quantity: order.quantity,
+    total_price: order.total_price,
+    note: order.note || '',
+    page: order.page || '',
+  };
+}
+
 /** Toàn bộ đơn, cũ → mới, đã đổi tên cột + giờ Việt Nam để xuất CSV. */
 function fetchPage(columns, from) {
   return request('orders?select=' + columns + '&order=id.asc', {
@@ -94,7 +114,7 @@ async function listOrders() {
     await failIfBad(res);
     const batch = await res.json();
     batch.forEach(function (r) {
-      r.received_at = new Date(r.created_at).toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+      r.received_at = vnTime(r.created_at);
       // Đơn cũ (trước khi có items) chỉ có 1 dòng sku/color/size/quantity
       const items = Array.isArray(r.items) && r.items.length
         ? r.items
@@ -123,4 +143,4 @@ function toCsv(rows) {
   return '﻿' + lines.join('\r\n') + '\r\n';
 }
 
-module.exports = { insertOrder, countOrdersByIp, listOrders, toCsv };
+module.exports = { insertOrder, countOrdersByIp, listOrders, toCsv, orderRow, COLUMNS };

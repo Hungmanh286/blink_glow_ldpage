@@ -78,6 +78,29 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
 4. **Thay ảnh sản phẩm.** Ảnh hiện tại có watermark "PINK – The Authentic Luxury" và ảnh navy lộ nhãn
    "FRED PERRY". Nên thay bằng ảnh của chính Blink Glow trước khi đăng.
 
+## Báo đơn mới qua Telegram + Google Sheet
+
+Mỗi đơn khách gửi được lưu vào Supabase, rồi `api/_lib/notify.js` gửi thêm hai nơi (mỗi nơi tự chịu lỗi, tối đa 5 giây):
+- **Telegram**: bot `@vietloom_support_bot` nhắn tên, SĐT, địa chỉ, từng mẫu/size/số lượng, tổng tiền, ghi chú, link trang.
+- **Google Sheet**: thêm 1 dòng, cùng các cột với file CSV ở trang quản trị
+  (`received_at, name, phone, address, items_text, quantity, total_price, note, page`).
+
+Nếu Supabase lỗi mà Telegram hoặc Sheet vẫn nhận được thì khách vẫn thấy "đặt hàng thành công" (tin Telegram có ghi chú
+"chưa lưu được vào Supabase"), để không mất đơn. Thiếu biến môi trường của kênh nào thì bỏ qua kênh đó.
+
+**Telegram** (biến `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`):
+1. Lấy token của bot ở @BotFather (`/mybots` > chọn bot > API Token). Token là bí mật: chỉ dán vào Vercel.
+2. Người/nhóm nhận thông báo: nhắn `/start` cho bot (nhóm: thêm bot vào nhóm rồi gửi 1 tin bất kỳ).
+3. Mở `https://api.telegram.org/bot<TOKEN>/getUpdates`, tìm `"chat":{"id": ...}` → đó là `TELEGRAM_CHAT_ID`
+   (nhóm có số âm, ví dụ `-100...`). Nhiều nơi nhận: ngăn cách bằng dấu phẩy.
+
+**Google Sheet** (biến `GOOGLE_SHEET_WEBHOOK_URL`, `GOOGLE_SHEET_SECRET`): làm theo hướng dẫn ở đầu file
+`integrations/google-sheet-apps-script.gs` (dán code vào Apps Script của Sheet, đặt `SECRET`, triển khai Ứng dụng web,
+lấy URL `/exec`). Đơn ghi vào trang tính "Đơn hàng" (tự tạo, có dòng tiêu đề). Thư mục `integrations/` không đưa lên web
+(`.vercelignore`).
+
+Đặt xong biến trên Vercel thì **Redeploy** để có hiệu lực.
+
 ## Khi đổi giá / thời gian sale
 
 | Cần đổi | Sửa ở |

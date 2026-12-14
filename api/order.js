@@ -7,6 +7,7 @@
  * Trả {"ok":true} khi lưu xong, {"ok":false,"error":"..."} khi lỗi.
  */
 const { insertOrder, countOrdersByIp } = require('./_lib/store');
+const { notifyOrder } = require('./_lib/notify');
 
 const MAX_BODY = 8192; // ký tự
 const RATE_LIMIT = 20; // số đơn tối đa / IP / giờ
@@ -127,17 +128,27 @@ module.exports = async function handler(req, res) {
   else if (!(quantity >= 1 && quantity <= MAX_TOTAL)) fields.push('quantity');
   if (fields.length) return res.status(400).json({ ok: false, error: 'Invalid fields', fields: fields });
 
+  // Giới hạn số đơn theo IP để không bị bơm rác vào bảng
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   try {
-    // Giới hạn số đơn theo IP để không bị bơm rác vào bảng
-    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     const recent = await countOrdersByIp(ip, new Date(Date.now() - 3600 * 1000).toISOString());
     if (recent >= RATE_LIMIT) return res.status(429).json({ ok: false, error: 'Too many requests' });
+  } catch (err) {
+    // Supabase lỗi: vẫn nhận đơn (bên dưới) để không mất khách, chỉ bỏ qua bước đếm
+    console.error('[order] không đếm được đơn theo IP:', err && err.message);
+  }
 
-    order.ip = ip;
+  order.ip = ip;
+  let stored = false;
+  try {
     await insertOrder(order);
-    return res.status(200).json({ ok: true });
+    stored = true;
   } catch (err) {
     console.error('[order] lưu đơn thất bại:', err && err.message);
-    return res.status(500).json({ ok: false, error: 'Storage error' });
   }
+
+  // Báo Telegram + thêm dòng Google Sheet. Supabase lỗi mà một kênh vẫn nhận được thì coi như đã nhận đơn.
+  const notified = await notifyOrder(order, stored);
+  if (stored || notified > 0) return res.status(200).json({ ok: true });
+  return res.status(500).json({ ok: false, error: 'Storage error' });
 };
