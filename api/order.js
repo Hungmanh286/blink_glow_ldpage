@@ -8,25 +8,13 @@
  */
 const { insertOrder, countOrdersByIp } = require('./_lib/store');
 const { notifyOrder } = require('./_lib/notify');
+const { PRODUCTS } = require('./_lib/products');
 
 const MAX_BODY = 8192; // ký tự
 const RATE_LIMIT = 20; // số đơn tối đa / IP / giờ
 const MAX_LINES = 10;  // số dòng mẫu tối đa / đơn
 const MAX_TOTAL = 20;  // số chiếc tối đa / đơn (khớp CHECK trong supabase/orders.sql)
 
-const PRODUCTS = {
-  P01: 'Đen, viền đỏ và trắng',
-  P02: 'Xanh navy, viền trắng và xanh xám',
-  P03: 'Trắng, viền đỏ đô và xanh nhạt',
-  P04: 'Đen, cổ caro vàng và trắng',
-  P05: 'Xanh navy, cổ caro xanh lá và đỏ',
-  P06: 'Trắng, cổ caro xanh lá và đỏ',
-  P07: 'Đen, viền trắng',
-  P08: 'Trắng, viền đen',
-  P09: 'Trắng, cổ caro xanh lá, logo đỏ đô',
-  P10: 'Trắng, cổ caro đen trắng',
-  P11: 'Đen, cổ caro đen trắng',
-};
 const SIZES = ['M', 'L', 'XL', '2XL'];
 // Giá theo gói, khớp data-price trên các thẻ .tier trong index.html
 const TIER_PRICES = { 3: 1298000, 2: 899000, 1: 499000 };
@@ -56,7 +44,7 @@ function parseItems(body) {
     if (!(quantity >= 1 && quantity <= MAX_TOTAL)) return null;
     const same = merged.find(function (m) { return m.sku === sku && m.size === size; });
     if (same) same.quantity += quantity;
-    else merged.push({ sku: sku, color: PRODUCTS[sku], size: size, quantity: quantity });
+    else merged.push({ sku: sku, msp: PRODUCTS[sku].msp, color: PRODUCTS[sku].label, size: size, quantity: quantity });
   }
   return merged;
 }

@@ -40,7 +40,8 @@ function telegramText(order, row, stored) {
     '<b>Sản phẩm</b>',
   ];
   (order.items || []).forEach(function (it) {
-    lines.push('• ' + esc(it.color) + ' · size ' + esc(it.size) + ' × ' + esc(it.quantity) + ' <code>' + esc(it.sku) + '</code>');
+    const code = it.msp || it.sku;
+    lines.push('• <b>' + esc(code) + '</b> ' + esc(it.color) + ' · size ' + esc(it.size) + ' × ' + esc(it.quantity));
   });
   lines.push('', 'Tổng: <b>' + esc(order.quantity) + ' chiếc · ' + esc(money(order.total_price)) + '</b>');
   if (order.note) lines.push('📝 ' + esc(order.note));

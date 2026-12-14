@@ -8,7 +8,10 @@
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
 
-const COLUMNS = ['received_at', 'name', 'phone', 'address', 'items_text', 'quantity', 'total_price', 'note', 'page'];
+const { mspText } = require('./products');
+
+// msp để cuối: thêm cột mới không làm lệch các dòng cũ trong Google Sheet
+const COLUMNS = ['received_at', 'name', 'phone', 'address', 'items_text', 'quantity', 'total_price', 'note', 'page', 'msp'];
 const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,items,total_price,note,page';
 // Bảng tạo từ bản cũ (chưa chạy lại supabase/orders.sql) không có cột items, total_price
 const LEGACY_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,note,page';
@@ -88,6 +91,7 @@ function orderRow(order, date) {
     total_price: order.total_price,
     note: order.note || '',
     page: order.page || '',
+    msp: mspText(order.items),
   };
 }
 
@@ -120,6 +124,8 @@ async function listOrders() {
         ? r.items
         : [{ color: r.color || r.sku || '', size: r.size || '', quantity: r.quantity }];
       r.items_text = itemsText(items);
+      // Lấy theo sku của từng dòng: đơn cũ (trước khi có msp) cũng ra đúng mã
+      r.msp = mspText(items.map(function (it) { return { sku: it.sku || r.sku, msp: it.msp }; }));
       rows.push(r);
     });
     if (batch.length < PAGE) break;

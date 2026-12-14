@@ -167,7 +167,7 @@ function listPage(nonce, rows) {
       '<td class="phone" data-l="SĐT"><a href="tel:' + esc(digits) + '">' + esc(r.phone) + '</a>' +
       '<a class="zalo" href="https://zalo.me/' + esc(digits) + '" target="_blank" rel="noopener noreferrer">Zalo</a></td>' +
       '<td data-l="Địa chỉ">' + esc(r.address) + '</td>' +
-      '<td data-l="Mẫu">' + esc(r.items_text).replace(/; /g, '<br>') + '</td>' +
+      '<td data-l="Mẫu">' + (r.msp ? '<b>' + esc(r.msp) + '</b><br>' : '') + esc(r.items_text).replace(/; /g, '<br>') + '</td>' +
       '<td class="n" data-l="Số lượng">' + esc(r.quantity) + '</td>' +
       '<td class="n" data-l="Tổng tiền">' + esc(money(r.total_price)) + '</td>' +
       '<td data-l="Ghi chú">' + esc(r.note) + '</td></tr>';
@@ -182,7 +182,7 @@ function listPage(nonce, rows) {
     '<input id="q" type="search" placeholder="Tìm theo tên, số điện thoại, địa chỉ, mẫu…" aria-label="Tìm đơn">' +
     '<span class="stat"><span>Đang hiện <b id="shown">' + rows.length + '</b> đơn · <a href="' + PATH + '?format=csv">Tải CSV</a></span></span>' +
     '</div><div class="wrap"><table><thead><tr><th>#</th><th>Thời gian</th><th>Khách</th><th>Số điện thoại</th>' +
-    '<th>Địa chỉ</th><th>Mẫu / size / số lượng</th><th>SL</th><th>Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody>' +
+    '<th>Địa chỉ</th><th>Mã SP · mẫu / size / số lượng</th><th>SL</th><th>Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody>' +
     (body || '<tr><td class="empty" colspan="9">Chưa có đơn nào.</td></tr>') +
     '</tbody></table></div></main>', nonce, FILTER_JS);
 }

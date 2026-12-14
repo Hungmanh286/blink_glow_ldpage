@@ -13,7 +13,8 @@
  * Sửa code sau này: Triển khai > Quản lý việc triển khai > sửa (bút chì) > Phiên bản: Phiên bản mới.
  *
  * Mỗi đơn là 1 dòng, cùng các cột với file CSV ở trang quản trị:
- * received_at, name, phone, address, items_text, quantity, total_price, note, page
+ * received_at, name, phone, address, items_text, quantity, total_price, note, page, msp
+ * (msp = mã sản phẩm của shop, ví dụ "POLO-05, POLO-09"; để cuối để các dòng cũ không lệch cột)
  */
 function doPost(e) {
   var props = PropertiesService.getScriptProperties();
@@ -35,9 +36,12 @@ function doPost(e) {
     var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(data.headers);
-      sheet.getRange(1, 1, 1, data.headers.length).setFontWeight('bold');
       sheet.setFrozenRows(1);
+    } else if (sheet.getLastColumn() < data.headers.length || sheet.getRange(1, data.headers.length).getValue() === '') {
+      // Thêm cột mới (ví dụ msp) ở cuối: ghi lại dòng tiêu đề cho đủ
+      sheet.getRange(1, 1, 1, data.headers.length).setValues([data.headers]);
     }
+    sheet.getRange(1, 1, 1, data.headers.length).setFontWeight('bold');
     // Ô bắt đầu bằng = + - @ bị Sheets hiểu là công thức: thêm dấu ' phía trước
     var row = data.row.map(function (v) {
       var s = v === null || v === undefined ? '' : String(v);

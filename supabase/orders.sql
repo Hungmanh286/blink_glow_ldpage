@@ -28,21 +28,49 @@ create index if not exists orders_ip_created_idx on public.orders (ip, created_a
 -- Chỉ server (secret / service_role key) mới truy cập được bảng này.
 alter table public.orders enable row level security;
 
--- Cột msp (mã sản phẩm): các mã có trong đơn, ví dụ "P08, P11". Trigger tự điền từ items khi thêm/sửa đơn,
--- nên code server không cần gửi cột này.
+-- Cột msp (mã sản phẩm của shop, ví dụ "POLO-05, POLO-09"). Trigger tự điền khi thêm/sửa đơn:
+-- lấy msp trong từng dòng items (server ghi sẵn), đơn cũ không có thì đổi từ sku qua hàm polo_msp.
+-- Bảng mã khớp api/_lib/products.js.
 alter table public.orders add column if not exists msp text;
+
+create or replace function public.polo_msp(p_sku text) returns text
+language sql immutable
+set search_path = public
+as $$
+  select case upper(coalesce(p_sku, ''))
+    when 'P01' then 'POLO-01'  -- Đen, viền đỏ và trắng
+    when 'P07' then 'POLO-02'  -- Đen, viền trắng
+    when 'P03' then 'POLO-03'  -- Trắng, viền đỏ đô và xanh nhạt
+    when 'P02' then 'POLO-04'  -- Xanh navy, viền trắng và xanh xám
+    when 'P08' then 'POLO-05'  -- Trắng, viền đen
+    when 'P04' then 'POLO-06'  -- Đen, cổ caro vàng và trắng
+    when 'P05' then 'POLO-07'  -- Xanh navy, cổ caro xanh lá và đỏ
+    when 'P09' then 'POLO-08'  -- Trắng, cổ caro xanh lá, logo đỏ đô
+    when 'P11' then 'POLO-09'  -- Đen, cổ caro đen trắng
+    when 'P10' then 'POLO-10'  -- Trắng, cổ caro đen trắng
+    else null                  -- P06 Trắng cổ caro logo đen: chưa có mã
+  end
+$$;
+
+create or replace function public.orders_msp_of(p_items jsonb, p_sku text) returns text
+language sql immutable
+set search_path = public
+as $$
+  select coalesce(
+    (select string_agg(m, ', ' order by m)
+       from (select distinct coalesce(nullif(x->>'msp', ''), public.polo_msp(x->>'sku')) as m
+               from jsonb_array_elements(coalesce(p_items, '[]'::jsonb)) as x) t
+      where m is not null),
+    public.polo_msp(p_sku)
+  )
+$$;
 
 create or replace function public.orders_set_msp() returns trigger
 language plpgsql
 set search_path = public
 as $$
 begin
-  new.msp := coalesce(
-    (select string_agg(distinct x->>'sku', ', ' order by x->>'sku')
-       from jsonb_array_elements(coalesce(new.items, '[]'::jsonb)) as x
-      where coalesce(x->>'sku', '') <> ''),
-    nullif(new.sku, '')
-  );
+  new.msp := public.orders_msp_of(new.items, new.sku);
   return new;
 end;
 $$;
@@ -52,11 +80,5 @@ create trigger orders_set_msp
   before insert or update of items, sku on public.orders
   for each row execute function public.orders_set_msp();
 
--- Điền msp cho các đơn đã có
-update public.orders o
-   set msp = coalesce(
-     (select string_agg(distinct x->>'sku', ', ' order by x->>'sku')
-        from jsonb_array_elements(coalesce(o.items, '[]'::jsonb)) as x
-       where coalesce(x->>'sku', '') <> ''),
-     nullif(o.sku, ''))
- where o.msp is null;
+-- Tính lại msp cho mọi đơn đã có
+update public.orders set msp = public.orders_msp_of(items, sku);

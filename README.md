@@ -83,7 +83,8 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
 Mỗi đơn khách gửi được lưu vào Supabase, rồi `api/_lib/notify.js` gửi thêm hai nơi (mỗi nơi tự chịu lỗi, tối đa 5 giây):
 - **Telegram**: bot `@vietloom_support_bot` nhắn tên, SĐT, địa chỉ, từng mẫu/size/số lượng, tổng tiền, ghi chú, link trang.
 - **Google Sheet**: thêm 1 dòng, cùng các cột với file CSV ở trang quản trị
-  (`received_at, name, phone, address, items_text, quantity, total_price, note, page`).
+  (`received_at, name, phone, address, items_text, quantity, total_price, note, page, msp`).
+  `msp` = mã sản phẩm của shop (POLO-01…POLO-10), map từ mã mẫu trên trang trong `api/_lib/products.js`.
 
 Nếu Supabase lỗi mà Telegram hoặc Sheet vẫn nhận được thì khách vẫn thấy "đặt hàng thành công" (tin Telegram có ghi chú
 "chưa lưu được vào Supabase"), để không mất đơn. Thiếu biến môi trường của kênh nào thì bỏ qua kênh đó.
