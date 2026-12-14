@@ -1,5 +1,8 @@
 -- Chạy trong Supabase > SQL Editor > New query > Run. Chạy lại nhiều lần vẫn an toàn.
 -- Bảng lưu đơn hàng từ form (api/order.js ghi vào đây bằng secret / service_role key).
+--
+-- Mỗi đơn chỉ cần 1 lần gọi Supabase: trigger trước khi thêm dòng vừa chặn spam theo IP
+-- vừa tự điền mã sản phẩm (msp), server không phải hỏi đếm đơn riêng nữa.
 
 create table if not exists public.orders (
   id          bigint generated always as identity primary key,
@@ -11,30 +14,30 @@ create table if not exists public.orders (
   color       text,
   size        text    not null,
   quantity    integer not null check (quantity between 1 and 20), -- tổng số chiếc của cả đơn
-  items       jsonb   not null default '[]'::jsonb, -- [{sku, color, size, quantity}, ...]
+  items       jsonb   not null default '[]'::jsonb, -- [{sku, msp, color, size, quantity}, ...]
   total_price integer,          -- tổng tiền (đ) server tự tính theo bảng giá combo
+  msp         text,             -- mã sản phẩm của shop, ví dụ "POLO-05, POLO-09" (trigger tự điền)
   note        text,
   page        text,
   ip          text    -- chỉ để giới hạn spam theo IP, không xuất ra CSV
 );
 
--- Bảng tạo từ bản cũ (chưa có nhiều mẫu / đơn): thêm cột mới
+-- Bảng tạo từ bản cũ: thêm các cột mới
 alter table public.orders add column if not exists items jsonb not null default '[]'::jsonb;
 alter table public.orders add column if not exists total_price integer;
+alter table public.orders add column if not exists msp text;
 
+-- Đếm đơn theo IP trong 1 giờ gần nhất: chỉ đọc chỉ mục, không quét bảng
 create index if not exists orders_ip_created_idx on public.orders (ip, created_at);
 
 -- Bật RLS và KHÔNG tạo policy nào: khóa public (anon) không đọc/ghi được gì.
 -- Chỉ server (secret / service_role key) mới truy cập được bảng này.
 alter table public.orders enable row level security;
 
--- Cột msp (mã sản phẩm của shop, ví dụ "POLO-05, POLO-09"). Trigger tự điền khi thêm/sửa đơn:
--- lấy msp trong từng dòng items (server ghi sẵn), đơn cũ không có thì đổi từ sku qua hàm polo_msp.
--- Bảng mã khớp api/_lib/products.js.
-alter table public.orders add column if not exists msp text;
-
+-- ---------------------------------------------------------------------------
+-- Mã sản phẩm của shop (khớp api/_lib/products.js). Dùng cho đơn cũ chưa ghi msp trong items.
 create or replace function public.polo_msp(p_sku text) returns text
-language sql immutable
+language sql immutable parallel safe
 set search_path = public
 as $$
   select case upper(coalesce(p_sku, ''))
@@ -52,8 +55,9 @@ as $$
   end
 $$;
 
+-- Các msp của 1 đơn, không trùng: lấy msp server ghi trong items, thiếu thì đổi từ sku
 create or replace function public.orders_msp_of(p_items jsonb, p_sku text) returns text
-language sql immutable
+language sql immutable parallel safe
 set search_path = public
 as $$
   select coalesce(
@@ -65,20 +69,42 @@ as $$
   )
 $$;
 
-create or replace function public.orders_set_msp() returns trigger
+-- ---------------------------------------------------------------------------
+-- Trigger duy nhất trước khi ghi:
+--   thêm đơn: chặn quá 20 đơn / IP / giờ (trả HTTP 429 qua PostgREST), rồi điền msp
+--   sửa items / sku: tính lại msp
+create or replace function public.orders_before_write() returns trigger
 language plpgsql
 set search_path = public
 as $$
+declare
+  recent integer;
 begin
+  if tg_op = 'INSERT' and coalesce(new.ip, '') not in ('', 'unknown') then
+    -- đếm tối đa 20 dòng là đủ biết vượt giới hạn hay chưa
+    select count(*) into recent
+      from (select 1 from public.orders
+             where ip = new.ip and created_at > now() - interval '1 hour'
+             limit 20) t;
+    if recent >= 20 then
+      raise exception 'Too many orders from this IP' using errcode = 'PT429';
+    end if;
+  end if;
   new.msp := public.orders_msp_of(new.items, new.sku);
   return new;
 end;
 $$;
 
+-- Bỏ trigger / hàm của bản trước (chỉ điền msp)
 drop trigger if exists orders_set_msp on public.orders;
-create trigger orders_set_msp
-  before insert or update of items, sku on public.orders
-  for each row execute function public.orders_set_msp();
+drop function if exists public.orders_set_msp();
 
--- Tính lại msp cho mọi đơn đã có
-update public.orders set msp = public.orders_msp_of(items, sku);
+drop trigger if exists orders_before_write on public.orders;
+create trigger orders_before_write
+  before insert or update of items, sku on public.orders
+  for each row execute function public.orders_before_write();
+
+-- Điền / sửa msp cho các đơn đã có (chỉ ghi những dòng đang sai)
+update public.orders
+   set msp = public.orders_msp_of(items, sku)
+ where msp is distinct from public.orders_msp_of(items, sku);

@@ -11,3 +11,6 @@ _design
 !.env.example
 .vercel
 data_blink
+
+# Gói npm (Vercel tự cài khi deploy)
+node_modules

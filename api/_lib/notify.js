@@ -10,7 +10,7 @@
  */
 const { orderRow, COLUMNS } = require('./store');
 
-const TIMEOUT_MS = 5000;
+const TIMEOUT_MS = 8000; // chạy nền sau khi đã trả kết quả cho khách nên cho Apps Script đủ thời gian khởi động
 
 function withTimeout(url, init) {
   const ctrl = new AbortController();

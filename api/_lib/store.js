@@ -62,16 +62,13 @@ async function insertOrder(order) {
       res = await postOrder(legacy);
     }
   }
+  // Trigger orders_before_write chặn quá 20 đơn / IP / giờ (supabase/orders.sql)
+  if (res.status === 429) {
+    const err = new Error('Too many orders from this IP');
+    err.code = 'RATE_LIMIT';
+    throw err;
+  }
   await failIfBad(res);
-}
-
-/** Số đơn của 1 IP từ thời điểm `sinceIso` (để giới hạn spam). */
-async function countOrdersByIp(ip, sinceIso) {
-  const qs = 'select=id&limit=1&ip=eq.' + encodeURIComponent(ip) + '&created_at=gte.' + encodeURIComponent(sinceIso);
-  const res = await request('orders?' + qs, { headers: { Prefer: 'count=exact' } });
-  await failIfBad(res);
-  const total = (res.headers.get('content-range') || '').split('/')[1]; // "0-0/5" hoặc "*/0"
-  return Number(total) || 0;
 }
 
 /** Giờ Việt Nam dạng "2026-12-14 19:20:05" (giống cột received_at của CSV). */
@@ -149,4 +146,4 @@ function toCsv(rows) {
   return '﻿' + lines.join('\r\n') + '\r\n';
 }
 
-module.exports = { insertOrder, countOrdersByIp, listOrders, toCsv, orderRow, COLUMNS };
+module.exports = { insertOrder, listOrders, toCsv, orderRow, COLUMNS };

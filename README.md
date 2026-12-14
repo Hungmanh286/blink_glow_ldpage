@@ -80,7 +80,9 @@ Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bá
 
 ## Báo đơn mới qua Telegram + Google Sheet
 
-Mỗi đơn khách gửi được lưu vào Supabase, rồi `api/_lib/notify.js` gửi thêm hai nơi (mỗi nơi tự chịu lỗi, tối đa 5 giây):
+Mỗi đơn chỉ cần **1 lần gọi Supabase**: trigger `orders_before_write` trong `supabase/orders.sql` vừa chặn quá 20 đơn / IP / giờ
+(trả HTTP 429) vừa điền cột `msp`, nên phải chạy lại file SQL này mỗi khi nó đổi. Lưu xong là trả kết quả cho khách ngay;
+`api/_lib/notify.js` gửi thêm hai nơi **chạy nền** (`waitUntil` của gói `@vercel/functions`, mỗi nơi tự chịu lỗi, tối đa 8 giây):
 - **Telegram**: bot `@vietloom_support_bot` nhắn tên, SĐT, địa chỉ, từng mẫu/size/số lượng, tổng tiền, ghi chú, link trang.
 - **Google Sheet**: thêm 1 dòng, cùng các cột với file CSV ở trang quản trị
   (`received_at, name, phone, address, items_text, quantity, total_price, note, page, msp`).

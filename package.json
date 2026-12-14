@@ -1,0 +1,8 @@
+{
+  "name": "blink-glow-ldpage",
+  "private": true,
+  "description": "Landing page Blink Glow: trang tĩnh + Vercel functions trong api/",
+  "dependencies": {
+    "@vercel/functions": "^4.0.0"
+  }
+}

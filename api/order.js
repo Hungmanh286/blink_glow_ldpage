@@ -6,12 +6,15 @@
  * Tên màu, tổng số lượng và tổng tiền do server tự tính, không tin số liệu trình duyệt gửi lên.
  * Trả {"ok":true} khi lưu xong, {"ok":false,"error":"..."} khi lỗi.
  */
-const { insertOrder, countOrdersByIp } = require('./_lib/store');
+const { insertOrder } = require('./_lib/store');
 const { notifyOrder } = require('./_lib/notify');
 const { PRODUCTS } = require('./_lib/products');
 
+// Vercel: chạy tiếp việc nền sau khi đã trả kết quả cho khách. Chạy cục bộ không có thì chờ xong mới trả.
+let waitUntil = null;
+try { waitUntil = require('@vercel/functions').waitUntil; } catch (e) { /* chưa cài gói: chạy tuần tự */ }
+
 const MAX_BODY = 8192; // ký tự
-const RATE_LIMIT = 20; // số đơn tối đa / IP / giờ
 const MAX_LINES = 10;  // số dòng mẫu tối đa / đơn
 const MAX_TOTAL = 20;  // số chiếc tối đa / đơn (khớp CHECK trong supabase/orders.sql)
 
@@ -116,27 +119,27 @@ module.exports = async function handler(req, res) {
   else if (!(quantity >= 1 && quantity <= MAX_TOTAL)) fields.push('quantity');
   if (fields.length) return res.status(400).json({ ok: false, error: 'Invalid fields', fields: fields });
 
-  // Giới hạn số đơn theo IP để không bị bơm rác vào bảng
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  try {
-    const recent = await countOrdersByIp(ip, new Date(Date.now() - 3600 * 1000).toISOString());
-    if (recent >= RATE_LIMIT) return res.status(429).json({ ok: false, error: 'Too many requests' });
-  } catch (err) {
-    // Supabase lỗi: vẫn nhận đơn (bên dưới) để không mất khách, chỉ bỏ qua bước đếm
-    console.error('[order] không đếm được đơn theo IP:', err && err.message);
-  }
-
-  order.ip = ip;
+  // Chỉ 1 lần gọi Supabase: trigger trong DB vừa chặn spam theo IP vừa điền msp
+  order.ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   let stored = false;
   try {
     await insertOrder(order);
     stored = true;
   } catch (err) {
+    if (err && err.code === 'RATE_LIMIT') return res.status(429).json({ ok: false, error: 'Too many requests' });
     console.error('[order] lưu đơn thất bại:', err && err.message);
   }
 
-  // Báo Telegram + thêm dòng Google Sheet. Supabase lỗi mà một kênh vẫn nhận được thì coi như đã nhận đơn.
-  const notified = await notifyOrder(order, stored);
-  if (stored || notified > 0) return res.status(200).json({ ok: true });
+  if (stored) {
+    // Đơn đã an toàn trong DB: trả kết quả ngay, Telegram + Google Sheet chạy nền (khách không phải chờ)
+    const job = notifyOrder(order, true);
+    if (waitUntil) waitUntil(job); else await job;
+    return res.status(200).json({ ok: true });
+  }
+
+  // Supabase lỗi: phải chờ Telegram / Sheet. Một kênh nhận được là coi như đã nhận đơn, không mất khách.
+  const notified = await notifyOrder(order, false);
+  if (notified > 0) return res.status(200).json({ ok: true });
   return res.status(500).json({ ok: false, error: 'Storage error' });
 };
+
