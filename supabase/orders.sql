@@ -27,3 +27,36 @@ create index if not exists orders_ip_created_idx on public.orders (ip, created_a
 -- Bật RLS và KHÔNG tạo policy nào: khóa public (anon) không đọc/ghi được gì.
 -- Chỉ server (secret / service_role key) mới truy cập được bảng này.
 alter table public.orders enable row level security;
+
+-- Cột msp (mã sản phẩm): các mã có trong đơn, ví dụ "P08, P11". Trigger tự điền từ items khi thêm/sửa đơn,
+-- nên code server không cần gửi cột này.
+alter table public.orders add column if not exists msp text;
+
+create or replace function public.orders_set_msp() returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.msp := coalesce(
+    (select string_agg(distinct x->>'sku', ', ' order by x->>'sku')
+       from jsonb_array_elements(coalesce(new.items, '[]'::jsonb)) as x
+      where coalesce(x->>'sku', '') <> ''),
+    nullif(new.sku, '')
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists orders_set_msp on public.orders;
+create trigger orders_set_msp
+  before insert or update of items, sku on public.orders
+  for each row execute function public.orders_set_msp();
+
+-- Điền msp cho các đơn đã có
+update public.orders o
+   set msp = coalesce(
+     (select string_agg(distinct x->>'sku', ', ' order by x->>'sku')
+        from jsonb_array_elements(coalesce(o.items, '[]'::jsonb)) as x
+       where coalesce(x->>'sku', '') <> ''),
+     nullif(o.sku, ''))
+ where o.msp is null;
