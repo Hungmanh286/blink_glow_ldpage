@@ -177,8 +177,8 @@ svg { flex: none; }
 
 /* Nhóm mẫu theo dòng (hero + ô chọn mẫu) */
 .group-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.dots-groups { display: flex; flex-wrap: wrap; gap: 14px 32px; }
-.swatch-groups { display: flex; flex-direction: column; gap: 12px; max-width: 440px; }
+.dots-groups { display: flex; flex-direction: column; gap: 14px; }
+.swatch-groups { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
 
 /* Dải tin cậy */
 .trust { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -199,7 +199,10 @@ svg { flex: none; }
 .line__head h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25; }
 .line__head p { font-size: 15px; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.cards--grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
+.cards--grid .card__body { padding: 12px 14px 14px; }
+.cards--grid .card__body strong { font-size: 16px; }
+.cards--grid .card__body span { font-size: 13px; line-height: 1.35; }
 .card { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); transition: border-color .15s ease, transform .15s ease; }
 .card:hover { border-color: var(--ink); transform: translateY(-2px); }
 .card.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -252,7 +255,7 @@ svg { flex: none; }
 .option__hint--sm { font-size: 13px; }
 
 .swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 440px; }
-.swatches--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
+.swatches--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 600px; }
 .swatch {
   padding: 0; background: var(--white); color: var(--ink); text-align: left;
   border: 1px solid var(--line); display: block;
@@ -279,7 +282,7 @@ svg { flex: none; }
 .swatch-tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .swatch-tab[aria-pressed="true"] em { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .swatch img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--paper); }
-.swatch span { display: block; padding: 8px 6px 10px; font-size: 13px; line-height: 1.3; }
+.swatch span { display: block; padding: 8px 6px 10px; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
 .order-form .swatch span { padding: 6px 6px 8px; font-size: 12px; }
 
 .pills { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -691,16 +694,16 @@ svg { flex: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 8px 0; white-space: nowrap; }
 
-  /* Hero: bỏ đoạn dẫn dài, 6 chấm màu gọn trên một hàng */
+  /* Hero: bỏ đoạn dẫn dài, mỗi dòng áo một hàng chấm (viền kẻ 5, cổ caro 6) */
   .hero { padding-bottom: 24px; gap: 14px; }
   .hero__copy { gap: 12px; }
   .hero__title { font-size: 28px; }
   .hero__lead { display: none; }
   .eyebrow { font-size: 13px; padding: 6px 10px; }
   .hero__media figcaption { display: none; }
-  .dot { width: min(44px, calc((100vw - 2 * var(--gutter) - 44px) / 7)); height: auto; aspect-ratio: 1; padding: 2px; }
+  .dot { width: min(44px, calc((100vw - 2 * var(--gutter) - 30px) / 6)); height: auto; aspect-ratio: 1; padding: 2px; }
   .dots { gap: 6px; }
-  .dots-groups { flex-wrap: nowrap; gap: 10px 14px; }
+  .dots-groups { gap: 8px; }
   .group-title { margin-bottom: 4px; }
 
   /* Dải tin cậy: 4 ý nằm 2 cột, chỉ giữ dòng tiêu đề */
@@ -789,13 +792,11 @@ svg { flex: none; }
   .option__current strong { font-weight: 700; }
   .option__current em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); white-space: nowrap; }
 
-  /* Hai dòng áo cạnh nhau trên 1 hàng, 6 ô nhỏ, không cần tab */
+  /* Hai dòng áo xếp 2 hàng (mỗi hàng 6 cột), ô nhỏ, không cần tab */
   .option--color { gap: 10px; }
   .swatch-tabs { display: none; }
-  .swatch-groups { flex-direction: row; align-items: flex-start; gap: 0; max-width: none; }
-  .swatch-group, .swatch-group[hidden] { display: block !important; flex: 3 1 0; min-width: 0; }
-  .swatch-group[data-group="vien-ke"] { flex-grow: 4; }
-  .swatch-group + .swatch-group { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); }
+  .swatch-groups { flex-direction: column; gap: 10px; max-width: none; }
+  .swatch-group, .swatch-group[hidden] { display: block !important; min-width: 0; }
   .swatch-group__cap { display: block; margin-bottom: 6px; font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .swatches { gap: 6px; }
   .swatch span { display: none; }

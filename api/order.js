@@ -21,6 +21,10 @@ const PRODUCTS = {
   P05: 'Xanh navy, cổ caro xanh lá và đỏ',
   P06: 'Trắng, cổ caro xanh lá và đỏ',
   P07: 'Đen, viền trắng',
+  P08: 'Trắng, viền đen',
+  P09: 'Trắng, cổ caro xanh lá, logo đỏ đô',
+  P10: 'Trắng, cổ caro đen trắng',
+  P11: 'Đen, cổ caro đen trắng',
 };
 const SIZES = ['M', 'L', 'XL', '2XL'];
 // Giá theo gói, khớp data-price trên các thẻ .tier trong index.html
