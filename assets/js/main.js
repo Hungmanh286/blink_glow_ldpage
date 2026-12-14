@@ -388,7 +388,8 @@
       return { sku: v.sku, color: v.label, size: it.size, quantity: it.qty };
     });
   }
-  /* ---------- Meta Pixel (mã gốc + PageView nằm trong <head> của index.html) ---------- */
+  /* ---------- Meta Pixel (mã gốc + PageView nằm trong <head> của index.html) ----------
+   * Chỉ gửi 1 sự kiện chuyển đổi: Purchase, khi khách gửi form và server báo đã nhận đơn (xem phần gửi form). */
   function pixelTrack(ev, data, opts) {
     if (typeof window.fbq !== 'function') return;
     try { window.fbq('track', ev, data, opts); } catch (e) { /* pixel lỗi không được làm hỏng trang */ }
@@ -404,15 +405,6 @@
       value: priceFor(n, 'price'),
       currency: 'VND'
     };
-  }
-  // ViewContent: mỗi mẫu chỉ báo 1 lần / lượt xem trang
-  var viewed = {};
-  function trackView(key) {
-    if (viewed[key]) return;
-    viewed[key] = true;
-    var d = pixelData([{ color: key, size: state.size, qty: 1 }]);
-    d.content_name = VARIANTS[key].label;
-    pixelTrack('ViewContent', d);
   }
 
   // "Đen, viền đỏ và trắng" → tên "Đen", mô tả "Viền đỏ và trắng"
@@ -606,9 +598,6 @@
       }
       if (statusBox) statusBox.hidden = true;
       var added = VARIANTS[state.color].label + ', size ' + state.size + ' × ' + state.qty;
-      var addData = pixelData([{ color: state.color, size: state.size, qty: state.qty }]);
-      addData.content_name = VARIANTS[state.color].label;
-      pixelTrack('AddToCart', addData);
       state.qty = 1;
       render();
       announce('Đã thêm ' + added + ' vào đơn. Đơn có ' + sumQty(state.cart) + ' chiếc.');
@@ -630,7 +619,6 @@
       renderHero();
       renderGallery();
       renderViewer();
-      trackView(state.color);
     });
   });
   $$('[data-pick-color]').forEach(function (a) {
@@ -641,7 +629,6 @@
       renderHero();
       renderGallery();
       renderViewer();
-      trackView(state.color);
     });
   });
   $$('.js-size').forEach(function (b) {
@@ -1123,15 +1110,6 @@
     });
     Object.keys(DRAFT_FIELDS).forEach(function (n) {
       form.elements[n].addEventListener('input', saveDraft);
-    });
-    // InitiateCheckout: lần đầu khách bắt đầu điền thông tin nhận hàng
-    var checkoutSent = false;
-    ['name', 'phone', 'address'].forEach(function (n) {
-      form.elements[n].addEventListener('focus', function () {
-        if (checkoutSent) return;
-        checkoutSent = true;
-        pixelTrack('InitiateCheckout', pixelData(lines()));
-      });
     });
 
     form.addEventListener('submit', function (e) {
