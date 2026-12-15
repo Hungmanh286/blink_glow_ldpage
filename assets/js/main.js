@@ -394,6 +394,18 @@
     if (typeof window.fbq !== 'function') return;
     try { window.fbq('track', ev, data, opts); } catch (e) { /* pixel lỗi không được làm hỏng trang */ }
   }
+  // Dữ liệu sản phẩm theo chuẩn Meta cho 1 danh sách dòng {color, size, qty}
+  function pixelData(list) {
+    var n = sumQty(list);
+    return {
+      content_type: 'product',
+      content_ids: list.map(function (it) { return VARIANTS[it.color].sku; }),
+      contents: list.map(function (it) { return { id: VARIANTS[it.color].sku, quantity: it.qty }; }),
+      num_items: n,
+      value: priceFor(n, 'price'),
+      currency: 'VND'
+    };
+  }
 
   // "Đen, viền đỏ và trắng" → tên "Đen", mô tả "Viền đỏ và trắng"
   function nameParts(key) {
@@ -1132,6 +1144,7 @@
         submittedAt: new Date().toISOString()
       };
       btn.disabled = true;
+      var purchase = pixelData(lines());
       // eventID cố định cho đơn này: sau này gửi thêm từ server (Conversions API) thì Meta tự bỏ trùng
       var eventId = 'order-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
@@ -1141,12 +1154,7 @@
         body: JSON.stringify(payload)
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        pixelTrack('Purchase', {
-          name: payload.name,
-          phone: payload.phone,
-          value: 499000,
-          currency: 'VND'
-        }, { eventID: eventId });
+        pixelTrack('Purchase', purchase, { eventID: eventId });
         showSuccess();
       }).catch(function () {
         if (statusEl) {
