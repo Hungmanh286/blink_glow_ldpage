@@ -35,15 +35,15 @@ create index if not exists orders_ip_created_idx on public.orders (ip, created_a
 alter table public.orders enable row level security;
 
 -- ---------------------------------------------------------------------------
--- Mã sản phẩm của shop (khớp api/_lib/products.js). Dùng cho đơn cũ chưa ghi msp trong items.
+-- Mã sản phẩm của shop (khớp api/_lib/products.js).
 create or replace function public.polo_msp(p_sku text) returns text
 language sql immutable parallel safe
 set search_path = public
 as $$
   select case upper(coalesce(p_sku, ''))
     when 'P01' then 'POLO-01'  -- Đen, viền đỏ và trắng
-    when 'P07' then 'POLO-02'  -- Đen, viền trắng
-    when 'P03' then 'POLO-03'  -- Trắng, viền đỏ đô và xanh nhạt
+    when 'P03' then 'POLO-02'  -- Trắng, viền đỏ đô và xanh nhạt
+    when 'P07' then 'POLO-03'  -- Đen, viền trắng
     when 'P02' then 'POLO-04'  -- Xanh navy, viền trắng và xanh xám
     when 'P08' then 'POLO-05'  -- Trắng, viền đen
     when 'P04' then 'POLO-06'  -- Đen, cổ caro vàng và trắng
@@ -55,14 +55,15 @@ as $$
   end
 $$;
 
--- Các msp của 1 đơn, không trùng: lấy msp server ghi trong items, thiếu thì đổi từ sku
+-- Các msp của 1 đơn, không trùng: đổi từ sku theo bảng mã hiện tại (đổi mã là chạy lại file này,
+-- đơn cũ tự cập nhật), sku lạ thì dùng msp server đã ghi trong items
 create or replace function public.orders_msp_of(p_items jsonb, p_sku text) returns text
 language sql immutable parallel safe
 set search_path = public
 as $$
   select coalesce(
     (select string_agg(m, ', ' order by m)
-       from (select distinct coalesce(nullif(x->>'msp', ''), public.polo_msp(x->>'sku')) as m
+       from (select distinct coalesce(public.polo_msp(x->>'sku'), nullif(x->>'msp', '')) as m
                from jsonb_array_elements(coalesce(p_items, '[]'::jsonb)) as x) t
       where m is not null),
     public.polo_msp(p_sku)
