@@ -1154,7 +1154,12 @@
         body: JSON.stringify(payload)
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        pixelTrack('Purchase', purchase, { eventID: eventId });
+        // Mã Purchase trong <body> (index.html): value = tổng tiền thật của đơn. Không có thì dùng bản đầy đủ.
+        if (typeof window.trackPurchase === 'function') {
+          try { window.trackPurchase(purchase.value); } catch (err) { /* pixel lỗi không làm hỏng trang */ }
+        } else {
+          pixelTrack('Purchase', purchase, { eventID: eventId });
+        }
         showSuccess();
       }).catch(function () {
         if (statusEl) {

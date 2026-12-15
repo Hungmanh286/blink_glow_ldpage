@@ -171,6 +171,16 @@
 </head>
 
 <body>
+  <!-- Meta Pixel – sự kiện Mua hàng. Chỉ chạy khi đơn đã chốt: assets/js/main.js gọi hàm này
+       với tổng tiền của đơn sau khi server báo đã nhận đơn (không chạy khi chỉ mở trang). -->
+  <script>
+    function trackPurchase(value) {
+      fbq('track', 'Purchase', {
+        value: value,
+        currency: 'VND',
+      });
+    }
+  </script>
   <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
 
   <!-- Thanh ưu đãi -->
