@@ -16,6 +16,37 @@ const DB_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,items,
 // Bảng tạo từ bản cũ (chưa chạy lại supabase/orders.sql) không có cột items, total_price
 const LEGACY_COLUMNS = 'created_at,name,phone,address,sku,color,size,quantity,note,page';
 const PAGE = 1000; // PostgREST mặc định trả tối đa 1000 dòng / lần
+const TIMEOUT_MS = 8000; // quá lâu thì bỏ, để đơn còn kịp chuyển sang Telegram / Google Sheet
+// Các lỗi xảy ra TRƯỚC khi nối được tới Supabase: chắc chắn chưa ghi gì nên thử lại không tạo đơn trùng.
+// Timeout hay đứt giữa chừng thì không nằm ở đây, vì đơn có thể đã được ghi.
+const NOT_CONNECTED = ['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH'];
+const RETRY_DELAY_MS = 300;
+
+/**
+ * fetch chỉ báo chung chung "fetch failed", lý do thật nằm trong err.cause. Ghép mã lỗi + tên host vào
+ * thông báo để đọc log là biết: ENOTFOUND = sai SUPABASE_URL hoặc project bị tạm dừng / xoá.
+ */
+function networkError(err) {
+  const code = (err && err.cause && err.cause.code) || (err && err.name) || 'UNKNOWN';
+  let host = 'SUPABASE_URL không hợp lệ';
+  try { host = new URL(SUPABASE_URL).host; } catch (e) { /* giữ câu báo ở trên */ }
+  const out = new Error('Không gọi được Supabase: ' + code + ' (' + host + ')');
+  out.code = code;
+  return out;
+}
+
+async function fetchWithRetry(url, init) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, Object.assign({}, init, { signal: AbortSignal.timeout(TIMEOUT_MS) }));
+    } catch (e) {
+      const err = networkError(e);
+      if (attempt > 1 || NOT_CONNECTED.indexOf(err.code) === -1) throw err;
+      console.warn('[supabase] ' + err.message + ', thử lại 1 lần');
+      await new Promise(function (resolve) { setTimeout(resolve, RETRY_DELAY_MS); });
+    }
+  }
+}
 
 function request(path, init) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -24,7 +55,7 @@ function request(path, init) {
   const headers = Object.assign({ apikey: SUPABASE_KEY }, (init && init.headers) || {});
   // Khóa kiểu cũ (service_role) là JWT nên cần thêm Authorization; khóa sb_secret_... chỉ cần apikey.
   if (SUPABASE_KEY.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + SUPABASE_KEY;
-  return fetch(SUPABASE_URL + '/rest/v1/' + path, Object.assign({}, init, { headers: headers }));
+  return fetchWithRetry(SUPABASE_URL + '/rest/v1/' + path, Object.assign({}, init, { headers: headers }));
 }
 
 async function failIfBad(res) {

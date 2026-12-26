@@ -171,16 +171,6 @@
 </head>
 
 <body>
-  <!-- Meta Pixel – sự kiện Mua hàng. Chỉ chạy khi đơn đã chốt: assets/js/main.js gọi hàm này
-       với tổng tiền của đơn sau khi server báo đã nhận đơn (không chạy khi chỉ mở trang). -->
-  <script>
-    function trackPurchase(value) {
-      fbq('track', 'Purchase', {
-        value: value,
-        currency: 'VND',
-      });
-    }
-  </script>
   <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
 
   <!-- Thanh ưu đãi -->
@@ -1015,9 +1005,9 @@
     <!-- ===== PHẦN 5 – CHỐT ĐƠN ===== -->
     <section id="dat-hang" class="section" aria-labelledby="dat-hang-title">
       <div class="container stack-40">
-        <h2 id="dat-hang-title" class="section__title section__title--wide">Điền thông tin, shop gọi xác nhận ngay</h2>
+        <h2 id="dat-hang-title" class="section__title section__title--wide" data-order-view>Điền thông tin, shop gọi xác nhận ngay</h2>
 
-        <div class="order-grid">
+        <div class="order-grid" data-order-view>
           <div class="form-card">
             <!-- Đơn được POST (JSON) tới /api/order (Vercel) và lưu vào Supabase; tải CSV ở /api/export (xem README). -->
             <form class="order-form" id="order-form" method="post" action="/api/order" novalidate>
@@ -1168,18 +1158,6 @@
                 <button class="btn btn--red btn--block" type="submit">Xác nhận đặt hàng</button>
               </div>
             </form>
-
-            <div class="success" id="order-success" role="status" tabindex="-1" hidden>
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#B3112B" stroke-width="2.5"
-                aria-hidden="true">
-                <circle cx="24" cy="24" r="22" />
-                <path d="M14 25 L21 32 L34 17" />
-              </svg>
-              <p class="success__title">Đã nhận đơn của <span data-out-name></span></p>
-              <p>Shop sẽ gọi vào số <span data-out-phone></span> để xác nhận màu, size và địa chỉ trong 10 phút. Cảm ơn
-                bạn đã chọn Blink Glow.</p>
-              <button type="button" class="btn-outline" id="order-reset">Đặt thêm đơn khác</button>
-            </div>
           </div>
 
           <!-- Tóm tắt đơn -->
@@ -1207,6 +1185,83 @@
               </div>
             </div>
           </aside>
+        </div>
+
+        <!-- Trang cảm ơn: hiện khi server báo đã nhận đơn. main.js điền dữ liệu và ẩn các phần còn lại của trang (html.is-ordered). -->
+        <div class="thanks" id="order-success" hidden>
+          <header class="thanks__head">
+            <svg class="thanks__check" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="28" fill="currentColor" />
+              <path d="M17 29 L25 37 L40 21" stroke="#fff" stroke-width="3.5" />
+            </svg>
+            <div class="thanks__intro">
+              <h2 class="section__title" id="thanks-title" tabindex="-1">Cảm ơn <span data-out-name></span>, shop đã nhận
+                đơn của bạn</h2>
+              <p>Shop sẽ gọi số <strong class="tnum" data-out-phone></strong> trong 10 phút để xác nhận màu, size và địa
+                chỉ. Bạn để ý điện thoại giúp shop nhé.</p>
+            </div>
+          </header>
+
+          <div class="thanks__grid">
+            <div class="thanks__main">
+              <section class="thanks__card" aria-labelledby="thanks-next">
+                <h3 class="thanks__title" id="thanks-next">Các bước tiếp theo</h3>
+                <ol class="steps">
+                  <li class="steps__item is-done">
+                    <strong>Đã nhận đơn</strong>
+                    <span class="tnum" data-out-time></span>
+                  </li>
+                  <li class="steps__item is-now" aria-current="step">
+                    <strong>Shop gọi xác nhận</strong>
+                    <span>Trong 10 phút. Chưa chắc size, bạn hỏi luôn trong cuộc gọi này.</span>
+                  </li>
+                  <li class="steps__item">
+                    <strong>Giao hàng tận nơi</strong>
+                    <span>2–5 ngày làm việc, miễn phí ship toàn quốc.</span>
+                  </li>
+                  <li class="steps__item">
+                    <strong>Xem hàng rồi thanh toán</strong>
+                    <span>Được xem ngoại quan trước khi trả tiền. Đổi size trong 7 ngày kể từ khi nhận hàng.</span>
+                  </li>
+                </ol>
+              </section>
+
+              <section class="thanks__card" aria-labelledby="thanks-ship">
+                <h3 class="thanks__title" id="thanks-ship">Thông tin nhận hàng</h3>
+                <dl class="facts">
+                  <div><dt>Người nhận</dt><dd data-out-name></dd></div>
+                  <div><dt>Số điện thoại</dt><dd class="tnum" data-out-phone></dd></div>
+                  <div><dt>Địa chỉ</dt><dd data-out-address></dd></div>
+                  <div data-out-note-row><dt>Ghi chú</dt><dd data-out-note></dd></div>
+                </dl>
+              </section>
+            </div>
+
+            <div class="thanks__side">
+              <section class="receipt on-dark" aria-labelledby="thanks-order">
+                <h3 class="thanks__title" id="thanks-order">Đơn hàng <span class="receipt__count" data-out-count></span></h3>
+                <ul class="receipt__list" id="receipt-list"></ul>
+                <dl class="receipt__sums tnum">
+                  <div><dt>Giá gốc</dt><dd data-out-old></dd></div>
+                  <div><dt>Ưu đãi</dt><dd data-out-save></dd></div>
+                  <div><dt>Phí ship</dt><dd>Miễn phí</dd></div>
+                  <div data-out-gift><dt>Quà tặng</dt><dd>Mũ</dd></div>
+                  <div class="receipt__total"><dt>Tổng thanh toán</dt><dd data-out-total></dd></div>
+                </dl>
+              </section>
+
+              <section class="thanks__help" aria-labelledby="thanks-help">
+                <h3 class="thanks__title" id="thanks-help">Cần sửa đơn?</h3>
+                <p>Đổi màu, size hoặc địa chỉ, bạn nhắn hay gọi shop trước khi hàng được gửi đi.</p>
+                <div class="thanks__actions">
+                  <a class="btn btn--dark btn--md" href="https://zalo.me/0868922435" target="_blank" rel="noopener">Nhắn Zalo</a>
+                  <a class="btn btn--line btn--md" href="tel:+84868922435">Gọi <span class="tnum">0868 922 435</span></a>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <button type="button" class="link-btn thanks__again" id="order-reset">Đặt thêm đơn khác</button>
         </div>
       </div>
     </section>

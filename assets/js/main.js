@@ -389,7 +389,10 @@
     });
   }
   /* ---------- Meta Pixel (mã gốc + PageView nằm trong <head> của index.html) ----------
-   * Chỉ gửi 1 sự kiện chuyển đổi: Purchase, khi khách gửi form và server báo đã nhận đơn (xem phần gửi form). */
+   * Mọi sự kiện đơn hàng chỉ gửi từ file này. Đừng tạo lại chúng trong Meta Event Setup Tool, sẽ bị đếm đôi.
+   *   AddToCart         áo đã vào đơn (nút "Thêm vào đơn hàng", hoặc tự thêm khi khách đặt nhanh)
+   *   InitiateCheckout  khách đã nhập thông tin nhận hàng VÀ đơn có áo; 1 lần mỗi đơn
+   *   Purchase          server trả ok: true (xem phần gửi form) */
   function pixelTrack(ev, data, opts) {
     if (typeof window.fbq !== 'function') return;
     try { window.fbq('track', ev, data, opts); } catch (e) { /* pixel lỗi không được làm hỏng trang */ }
@@ -397,14 +400,34 @@
   // Dữ liệu sản phẩm theo chuẩn Meta cho 1 danh sách dòng {color, size, qty}
   function pixelData(list) {
     var n = sumQty(list);
+    // Cùng mẫu khác size là 1 sản phẩm: gộp lại để content_ids không lặp
+    var qtyBySku = {};
+    list.forEach(function (it) {
+      var sku = VARIANTS[it.color].sku;
+      qtyBySku[sku] = (qtyBySku[sku] || 0) + it.qty;
+    });
+    var ids = Object.keys(qtyBySku);
     return {
       content_type: 'product',
-      content_ids: list.map(function (it) { return VARIANTS[it.color].sku; }),
-      contents: list.map(function (it) { return { id: VARIANTS[it.color].sku, quantity: it.qty }; }),
+      content_ids: ids,
+      contents: ids.map(function (id) { return { id: id, quantity: qtyBySku[id] }; }),
       num_items: n,
       value: priceFor(n, 'price'),
       currency: 'VND'
     };
+  }
+  // qty = số chiếc thực sự được thêm (có thể ít hơn số khách chọn nếu đơn chạm mức tối đa)
+  // value = giá của riêng số áo vừa thêm, chưa tính giảm giá combo với áo đã có trong đơn; Purchase mới là tổng thật
+  function trackAddToCart(qty) {
+    pixelTrack('AddToCart', pixelData([{ color: state.color, size: state.size, qty: qty }]));
+  }
+  // Khách có thể nhập thông tin trước rồi mới thêm áo, nên gọi hàm này ở cả hai chỗ: đủ 2 điều kiện mới gửi
+  var infoStarted = false;
+  var checkoutSent = false;
+  function trackCheckout() {
+    if (checkoutSent || !infoStarted || !state.cart.length) return;
+    checkoutSent = true;
+    pixelTrack('InitiateCheckout', pixelData(state.cart));
   }
 
   // "Đen, viền đỏ và trắng" → tên "Đen", mô tả "Viền đỏ và trắng"
@@ -568,11 +591,11 @@
   }
 
   /* ---------- Sự kiện ---------- */
-  // Thêm mẫu đang chọn vào đơn; trùng mẫu + size thì cộng dồn số lượng
+  // Thêm mẫu đang chọn vào đơn; trùng mẫu + size thì cộng dồn. Trả về số chiếc đã thêm (0 = đơn đã đầy)
   function addSelection() {
     var room = MAX_TOTAL - sumQty(state.cart);
     var qty = Math.min(state.qty, room);
-    if (qty < 1) return false;
+    if (qty < 1) return 0;
     var idx = -1;
     state.cart.forEach(function (it, i) { if (it.color === state.color && it.size === state.size) idx = i; });
     if (idx === -1) {
@@ -582,14 +605,15 @@
       state.cart[idx].qty += qty;
     }
     cartFlash = idx;
-    return true;
+    return qty;
   }
   var cartAdd = $('#cart-add');
   if (cartAdd) {
     var addTimer = 0;
     cartAdd.addEventListener('click', function () {
       var statusBox = $('#form-status');
-      if (!addSelection()) {
+      var addedQty = addSelection();
+      if (!addedQty) {
         if (statusBox) {
           statusBox.textContent = 'Mỗi đơn tối đa ' + MAX_TOTAL + ' chiếc. Cần nhiều hơn, bạn nhắn shop qua Zalo/hotline 0868 922 435 nhé.';
           statusBox.hidden = false;
@@ -597,7 +621,9 @@
         return;
       }
       if (statusBox) statusBox.hidden = true;
-      var added = VARIANTS[state.color].label + ', size ' + state.size + ' × ' + state.qty;
+      var added = VARIANTS[state.color].label + ', size ' + state.size + ' × ' + addedQty;
+      trackAddToCart(addedQty);
+      trackCheckout();
       state.qty = 1;
       render();
       announce('Đã thêm ' + added + ' vào đơn. Đơn có ' + sumQty(state.cart) + ' chiếc.');
@@ -1091,13 +1117,68 @@
     return true;
   }
 
+  /* ---------- Trang cảm ơn ---------- */
+  var PAGE_TITLE = document.title;
+
+  // "+84395985136" / "0395985136" → "0395 985 136"
+  function fmtPhone(raw) {
+    var d = raw.replace(/\D/g, '').replace(/^84(?=\d{9}$)/, '0');
+    return d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  }
+
+  function renderReceipt(ls) {
+    var list = $('#receipt-list');
+    list.textContent = '';
+    ls.forEach(function (it) {
+      var n = nameParts(it.color);
+      var li = el('li', 'receipt__item');
+      var img = el('img');
+      img.src = IMG + 'polo-' + VARIANTS[it.color].images[0].slug + '-480.webp';
+      img.width = 480; img.height = 600; img.alt = '';
+      var info = el('div', 'receipt__info');
+      info.appendChild(el('strong', '', 'Áo polo ' + n.name.charAt(0).toLowerCase() + n.name.slice(1)));
+      info.appendChild(el('span', '', n.desc));
+      info.appendChild(el('span', '', 'Size ' + it.size));
+      li.appendChild(img);
+      li.appendChild(info);
+      li.appendChild(el('span', 'receipt__qty tnum', '× ' + it.qty));
+      list.appendChild(li);
+    });
+
+    var qty = sumQty(ls);
+    var price = priceFor(qty, 'price');
+    var old = priceFor(qty, 'old');
+    setText('[data-out-count]', '(' + qty + ' chiếc)');
+    setText('[data-out-old]', fmt(old));
+    setText('[data-out-save]', '-' + fmt(old - price));
+    setText('[data-out-total]', fmt(price));
+    $('[data-out-gift]').hidden = qty < 3; // từ combo 3 chiếc trở lên được tặng mũ
+  }
+
+  // Bật/tắt trang cảm ơn: phần bán hàng và menu ẩn theo class html.is-ordered (styles.css)
+  function toggleThanks(on) {
+    document.documentElement.classList.toggle('is-ordered', on);
+    $$('[data-order-view]').forEach(function (n) { n.hidden = on; });
+    success.hidden = !on;
+    document.title = on ? 'Đã nhận đơn hàng của bạn' : PAGE_TITLE;
+  }
+
   function showSuccess() {
     clearDraft();
-    setText('[data-out-name]', form.elements.name.value.trim());
-    setText('[data-out-phone]', form.elements.phone.value.trim());
-    form.hidden = true;
-    success.hidden = false;
-    success.focus();
+    var f = form.elements;
+    var now = new Date();
+    var note = f.note.value.trim();
+    setText('[data-out-name]', f.name.value.trim());
+    setText('[data-out-phone]', fmtPhone(f.phone.value));
+    setText('[data-out-address]', f.address.value.trim());
+    setText('[data-out-note]', note);
+    $('[data-out-note-row]').hidden = !note;
+    setText('[data-out-time]', p2(now.getHours()) + ':' + p2(now.getMinutes()) + ', ' +
+      p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear());
+    renderReceipt(lines());
+    toggleThanks(true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    $('#thanks-title').focus({ preventScroll: true });
   }
 
   if (form && success) {
@@ -1106,6 +1187,7 @@
         this.setAttribute('aria-invalid', 'false');
         var err = $('#err-' + (n === 'address' ? 'addr' : n));
         if (err) err.hidden = true;
+        if (this.value.trim()) { infoStarted = true; trackCheckout(); }
       });
     });
     Object.keys(DRAFT_FIELDS).forEach(function (n) {
@@ -1116,7 +1198,8 @@
       e.preventDefault();
       if (statusEl) statusEl.hidden = true;
       if (!validate()) return;
-      if (!state.cart.length && addSelection()) render();
+      var quickQty = state.cart.length ? 0 : addSelection(); // đặt nhanh: chưa bấm "Thêm" thì tự thêm mẫu đang chọn
+      if (quickQty) render();
 
       // Ô bẫy spam bị điền → bỏ qua âm thầm
       if (form.elements.website.value) { showSuccess(); return; }
@@ -1144,7 +1227,11 @@
         submittedAt: new Date().toISOString()
       };
       btn.disabled = true;
-      var purchase = pixelData(lines());
+      if (quickQty) trackAddToCart(quickQty);
+      infoStarted = true; // thông tin có thể được điền lại từ bản nháp, khách không gõ gì
+      trackCheckout();
+      // Chốt số liệu ngay lúc gửi: khách sửa giỏ trong khi chờ server thì Purchase vẫn đúng với đơn đã gửi
+      var purchase = pixelData(state.cart);
       // eventID cố định cho đơn này: sau này gửi thêm từ server (Conversions API) thì Meta tự bỏ trùng
       var eventId = 'order-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
@@ -1154,13 +1241,18 @@
         body: JSON.stringify(payload)
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        // Mã Purchase trong <body> (index.html): value = tổng tiền thật của đơn. Không có thì dùng bản đầy đủ.
-        if (typeof window.trackPurchase === 'function') {
-          try { window.trackPurchase(purchase.value); } catch (err) { /* pixel lỗi không làm hỏng trang */ }
-        } else {
-          pixelTrack('Purchase', purchase, { eventID: eventId });
+        return res.json();
+      }).then(function (data) {
+        if (!data || data.ok !== true) throw new Error('Server chưa nhận đơn');
+        pixelTrack('Purchase', purchase, { eventID: eventId });
+        // Đơn đã vào: lỗi hiển thị không được rơi xuống .catch bên dưới, kẻo khách tưởng hỏng rồi gửi lại (trùng đơn)
+        try { showSuccess(); } catch (err) {
+          if (window.console) console.error(err);
+          if (statusEl) {
+            statusEl.textContent = 'Shop đã nhận đơn của bạn và sẽ gọi xác nhận trong 10 phút. Bạn không cần gửi lại nhé.';
+            statusEl.hidden = false;
+          }
         }
-        showSuccess();
       }).catch(function () {
         if (statusEl) {
           statusEl.textContent = 'Chưa gửi được đơn. Bạn thử lại hoặc nhắn shop qua Zalo/hotline 0868 922 435 giúp mình nhé.';
@@ -1175,11 +1267,13 @@
         form.reset();
         state.qty = 1;
         state.cart = [];
+        infoStarted = false; // đơn mới: được tính InitiateCheckout lại
+        checkoutSent = false;
         render();
         $$('[aria-invalid]', form).forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
-        success.hidden = true;
-        form.hidden = false;
-        if (cartAdd) cartAdd.focus();
+        toggleThanks(false);
+        secOrder.scrollIntoView({ behavior: 'instant' });
+        if (cartAdd) cartAdd.focus({ preventScroll: true });
       });
     }
   }
