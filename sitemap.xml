@@ -2,40 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.vietloom.shop/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-mat-truoc-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-mat-sau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-gap-gon-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-nguoi-mau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-mat-truoc-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-mat-sau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-gap-gon-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-nguoi-mau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-mat-truoc-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-mat-sau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-gap-gon-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-mat-truoc-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-mat-sau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-gap-gon-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-uu-dai-tet-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-ma-no-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-nguoi-mau-studio-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-ma-no-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-nguoi-mau-la-phong-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-ma-no-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-toan-than-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-can-canh-2-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-vien-trang-ma-no-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-vien-trang-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-vien-trang-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-vien-den-mat-truoc-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-vien-den-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-vien-den-nguoi-mau-2-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-vien-den-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-vien-den-chi-tiet-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-mat-truoc-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-mat-sau-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-gap-gon-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-nguoi-mau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-nguoi-mau-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-nguoi-mau-1080.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-nguoi-mau-2-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-mat-truoc-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-mat-sau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-gap-gon-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-navy-caro-can-canh-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-mat-truoc-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-mat-sau-1080.webp</image:loc></image:image>
     <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-gap-gon-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-nguoi-mau-2-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-logo-do-mat-truoc-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-logo-do-gap-gon-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-logo-do-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-logo-do-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-den-mat-truoc-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-den-nguoi-mau-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-den-nguoi-mau-2-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-trang-caro-den-can-canh-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-trang-mat-truoc-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-trang-gap-gon-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.vietloom.shop/assets/img/polo-den-caro-trang-nguoi-mau-1080.webp</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://www.vietloom.shop/assets/video/ao-polo-trang-poster.webp</video:thumbnail_loc>
-      <video:title>Áo polo trắng viền kẻ Blink Glow: người mẫu mặc và vận động</video:title>
-      <video:description>Video 10 giây người mẫu nam mặc áo polo trắng viền kẻ, nhìn rõ cổ áo, logo thêu ngực trái và dáng áo khi đi lại.</video:description>
-      <video:content_loc>https://www.vietloom.shop/assets/video/ao-polo-trang.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-12-02</video:publication_date>
+      <video:thumbnail_loc>https://www.vietloom.shop/assets/video/ao-polo-navy-poster.webp</video:thumbnail_loc>
+      <video:title>Áo polo xanh navy viền kẻ Blink Glow: người mẫu mặc thực tế</video:title>
+      <video:description>Video 5 giây người mẫu nam mặc áo polo xanh navy viền kẻ, nhìn rõ cổ áo, logo thêu ngực trái và dáng áo khi mặc.</video:description>
+      <video:content_loc>https://www.vietloom.shop/assets/video/ao-polo-navy.mp4</video:content_loc>
+      <video:duration>5</video:duration>
+      <video:publication_date>2026-12-29</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

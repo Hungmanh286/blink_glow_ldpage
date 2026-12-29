@@ -18,6 +18,8 @@ assets/js/main.js       tương tác: màu/size/số lượng, đếm ngược, 
 assets/fonts/           Montserrat + Be Vietnam Pro (tự host, subset latin + vietnamese)
 assets/img/             WebP responsive + og-image.jpg
 robots.txt, sitemap.xml, site.webmanifest, favicon-*.png, icon-*.png, apple-touch-icon.png (tạo từ logo.jpg)
+vercel.json             cache + security headers trên Vercel (ảnh/video/font cache 1 năm: thay ảnh thì ĐẶT TÊN FILE MỚI)
+llms.txt                tóm tắt cho công cụ AI; sửa giá/chính sách/hỏi đáp thì sửa cả đây, mục #hoi-dap và FAQPage trong index.html
 _headers                cache + security headers (Netlify / Cloudflare Pages)
 .htaccess               nén + cache + security headers (Apache / cPanel)
 logo.jpg               file logo gốc (không dùng trực tiếp trên trang, có thể chuyển ra ngoài thư mục web)
@@ -35,7 +37,7 @@ scripts/set-domain.mjs  đổi domain giữ chỗ trong index.html, robots.txt, 
 
 ## Quy ước ảnh (để các mẫu luôn đồng nhất)
 
-Mỗi mẫu có 4 ảnh thư viện theo thứ tự: mặt trước, mặt sau, gấp gọn, người mẫu (ảnh người mẫu cũng là ảnh hero khi chọn mẫu đó; mẫu `den-vien-trang` chưa có ảnh người mẫu nên chỉ có 3 ảnh và dùng ảnh mặt trước làm hero; 4 mẫu P08–P11 chưa có ảnh mặt sau nên khai báo `flat: true` trong `VARIANTS`: phần "Cận cảnh" ẩn nút xoay/lật và chỉ soi mặt trước), Phần "Cận cảnh" dùng chính ảnh mặt trước + mặt sau để xoay 3D và soi bằng kính lúp; kính lúp dùng ảnh riêng `polo-<mau>-<mat>-zoom.webp` (1620px, đã khử khối nén và làm nét; thay ảnh gốc thì tạo lại các file này); vị trí các chi tiết khai báo trong `DETAILS` (`assets/js/main.js`, toạ độ 0-1 trên ảnh 4:5). Tên file: `polo-<mau>-<bo-phan>-<rong>.webp` (ví dụ `polo-navy-caro-nguoi-mau-720.webp`). Muốn thêm mẫu mới: thêm ảnh theo quy ước này, thêm dòng vào `VARIANTS`/`HERO` trong `assets/js/main.js`, và thêm nút chọn + thẻ ở `index.html`.
+Mỗi mẫu có 4 ảnh thư viện theo thứ tự: mặt trước, mặt sau, gấp gọn, người mẫu (ảnh người mẫu cũng là ảnh hero khi chọn mẫu đó; bộ ảnh 29-12-2026 của P01, P02, P03, P07 gồm 3 ảnh: ma-nơ-canh, người mẫu, cận cảnh; hero mặc định là ảnh "Ưu đãi Tết" áo navy nên `DEFAULT_COLOR` là `navy`; các mẫu P01–P03, P07–P11 chưa có ảnh mặt sau nên khai báo `flat: true` trong `VARIANTS`: phần "Cận cảnh" ẩn nút xoay/lật và chỉ soi mặt trước), Phần "Cận cảnh" dùng chính ảnh mặt trước + mặt sau để xoay 3D và soi bằng kính lúp; kính lúp dùng ảnh riêng `polo-<mau>-<mat>-zoom.webp` (1620px, đã khử khối nén và làm nét; thay ảnh gốc thì tạo lại các file này); vị trí các chi tiết khai báo trong `DETAILS` (`assets/js/main.js`, toạ độ 0-1 trên ảnh 4:5). Tên file: `polo-<mau>-<bo-phan>-<rong>.webp` (ví dụ `polo-navy-caro-nguoi-mau-720.webp`). Muốn thêm mẫu mới: thêm ảnh theo quy ước này, thêm dòng vào `VARIANTS`/`HERO` trong `assets/js/main.js`, và thêm nút chọn + thẻ ở `index.html`.
 
 Trên điện thoại có thanh "Đặt hàng" dính đáy (giá gốc, giá bán, đếm ngược, nút đặt), luôn hiện và chỉ ẩn khi form đặt hàng trong màn hình. Dòng "đã mua" lấy tên khách thật từ `data-buyers` (cách nhau bằng `|`) và `data-buyers-others` trên thẻ `<main>`; để trống thì hiện "99 người đã mua".
 

@@ -371,7 +371,7 @@ svg { flex: none; }
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .video { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .video__frame { position: relative; aspect-ratio: 2 / 3; background: var(--ink); overflow: hidden; }
-.video__el { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
+.video__el { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: var(--ink); }
 .video__play {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   border: 0; padding: 0; background: rgba(17, 17, 17, .2); cursor: pointer; transition: background-color .15s ease;
@@ -460,7 +460,7 @@ svg { flex: none; }
 
 .policies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); border-top: 1px solid var(--ink); }
 .policy { padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
-.policy h4 { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.policy h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
 .policy p { font-size: 14px; line-height: 1.5; color: var(--ink); }
 .policy p + ul { margin-top: 2px; }
 .policy ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -664,6 +664,16 @@ svg { flex: none; }
 .care summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
 .care[open] summary { margin-bottom: 8px; }
 
+/* Hỏi đáp */
+.faq { border-top: 1px solid var(--ink); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; }
+.faq__item[open] summary::after { content: "–"; }
+.faq__item h3 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.faq__item p { max-width: 72ch; padding-bottom: 18px; line-height: 1.6; }
+
 /* ==========================================================================
    Gọn cho điện thoại (≤600px): rút ngắn trang, mỗi phần chỉ giữ thứ cần để quyết định mua
    ========================================================================== */
@@ -755,7 +765,7 @@ svg { flex: none; }
   .policy p, .policy li { font-size: 14px; line-height: 1.45; }
   .policy li { padding-left: 12px; }
   .policy ul { gap: 4px; }
-  .policy h4 { font-size: 14px; }
+  .policy h3 { font-size: 14px; }
 
   /* Đơn hàng */
   .summary { padding: 20px 16px; gap: 14px; }
