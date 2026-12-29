@@ -71,89 +71,14 @@
         { slug: 'trang-vien-den-can-canh', alt: 'Cận cảnh cổ áo viền kẻ đen và logo thêu đen trên áo polo trắng' },
         { slug: 'trang-vien-den-chi-tiet', alt: 'Chi tiết cổ áo polo trắng dệt hai viền đen, nhãn cổ và logo thêu đen' }
       ]
-    },
-    'den-caro': {
-      sku: 'P04',
-      short: 'Đen cổ caro',
-      label: 'Đen, cổ caro vàng và trắng',
-      images: [
-        { slug: 'den-caro-mat-truoc', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt trước' },
-        { slug: 'den-caro-mat-sau', alt: 'Áo polo nam đen cổ caro vàng và trắng, mặt sau' },
-        { slug: 'den-caro-gap-gon', alt: 'Áo polo nam đen cổ caro vàng và trắng gấp gọn' },
-        { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro vàng và trắng' },
-        { slug: 'den-caro-nguoi-mau-2', alt: 'Người mẫu mặc áo polo nam đen cổ caro, góc nghiêng' }
-      ]
-    },
-    'navy-caro': {
-      sku: 'P05',
-      short: 'Xanh navy cổ caro',
-      label: 'Xanh navy, cổ caro xanh lá và đỏ',
-      images: [
-        { slug: 'navy-caro-mat-truoc', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt trước' },
-        { slug: 'navy-caro-mat-sau', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ, mặt sau' },
-        { slug: 'navy-caro-gap-gon', alt: 'Áo polo nam xanh navy cổ caro xanh lá và đỏ gấp gọn' },
-        { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam xanh navy cổ caro xanh lá và đỏ' },
-        { slug: 'navy-caro-can-canh', alt: 'Cận cảnh cổ caro xanh lá và đỏ trên áo polo xanh navy' }
-      ]
-    },
-    'trang-caro': {
-      sku: 'P06',
-      short: 'Trắng cổ caro',
-      label: 'Trắng, cổ caro xanh lá và đỏ',
-      images: [
-        { slug: 'trang-caro-mat-truoc', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt trước' },
-        { slug: 'trang-caro-mat-sau', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ, mặt sau' },
-        { slug: 'trang-caro-gap-gon', alt: 'Áo polo nam trắng cổ caro xanh lá và đỏ gấp gọn' },
-        { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro xanh lá và đỏ' },
-        { slug: 'trang-caro-nguoi-mau-2', alt: 'Người mẫu đeo kính mặc áo polo nam trắng cổ caro xanh lá và đỏ' }
-      ]
-    },
-    'trang-caro-logo-do': {
-      sku: 'P09',
-      short: 'Trắng caro logo đỏ',
-      label: 'Trắng, cổ caro xanh lá, logo đỏ đô',
-      flat: true,
-      images: [
-        { slug: 'trang-caro-logo-do-mat-truoc', alt: 'Áo polo nam trắng cổ caro xanh lá, logo thêu đỏ đô, mặt trước' },
-        { slug: 'trang-caro-logo-do-gap-gon', alt: 'Áo polo nam trắng cổ caro xanh lá gấp gọn, chú thích cổ, nẹp, bo tay và logo' },
-        { slug: 'trang-caro-logo-do-nguoi-mau', alt: 'Người mẫu đội mũ mặc áo polo nam trắng cổ caro xanh lá, logo đỏ đô' },
-        { slug: 'trang-caro-logo-do-can-canh', alt: 'Cận cảnh cổ caro xanh lá và đỏ, logo thêu đỏ đô trên áo polo trắng' }
-      ]
-    },
-    'trang-caro-den': {
-      sku: 'P10',
-      short: 'Trắng caro đen trắng',
-      label: 'Trắng, cổ caro đen trắng',
-      flat: true,
-      images: [
-        { slug: 'trang-caro-den-mat-truoc', alt: 'Áo polo nam trắng cổ caro đen trắng, mặt trước, chú thích cổ, nẹp, bo tay và logo' },
-        { slug: 'trang-caro-den-nguoi-mau', alt: 'Người mẫu mặc áo polo nam trắng cổ caro đen trắng với quần âu xanh' },
-        { slug: 'trang-caro-den-nguoi-mau-2', alt: 'Người mẫu mặc áo polo nam trắng cổ caro đen trắng, cận thân áo' },
-        { slug: 'trang-caro-den-can-canh', alt: 'Cận cảnh cổ caro đen trắng và logo thêu đen trên áo polo trắng' }
-      ]
-    },
-    'den-caro-trang': {
-      sku: 'P11',
-      short: 'Đen caro đen trắng',
-      label: 'Đen, cổ caro đen trắng',
-      flat: true,
-      images: [
-        { slug: 'den-caro-trang-mat-truoc', alt: 'Áo polo nam đen cổ caro đen trắng viền trắng, mặt trước' },
-        { slug: 'den-caro-trang-gap-gon', alt: 'Áo polo nam đen cổ caro đen trắng gấp gọn' },
-        { slug: 'den-caro-trang-nguoi-mau', alt: 'Người mẫu mặc áo polo nam đen cổ caro đen trắng với quần kaki be' }
-      ]
     }
   };
 
-  // Khách đã mua (tên THẬT), 3 người mỗi màu. Trắng cổ caro dùng lại 3 tên của Đen vì danh sách
-  // gốc chỉ có 15 tên cho 6 màu (cần 18) — không bịa thêm tên mới.
+  // Khách đã mua (tên THẬT) theo từng màu; màu chưa có tên thì ẩn dòng này, không bịa thêm tên.
   var BUYERS = {
     'den': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh'],
     'navy': ['Alex Trần', 'Khánh Bùi', 'David Nguyễn'],
     'trang': ['Đức Lê', 'Quốc Đặng', 'Henry Nguyễn'],
-    'den-caro': ['Gia Huy', 'Ryan Phạm', 'Nhật Minh'],
-    'navy-caro': ['Andy Hoàng', 'Thành Đỗ', 'Daniel Bùi'],
-    'trang-caro': ['Minh Nguyễn', 'Hoàng Phạm', 'Tuấn Anh'],
     'den-vien-trang': ['Tiến Đặng', 'Văn Anh', 'Trần Phú', 'Văn Phạm']
   };
 
@@ -183,47 +108,11 @@
       { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu trắng trên nền đen.', face: 'front', x: 0.67, y: 0.338 },
       { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.51, y: 0.27 }
     ],
-    'den-caro': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen, vàng và trắng.', face: 'front', x: 0.505, y: 0.285 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu vàng nhạt trên nền đen.', face: 'front', x: 0.63, y: 0.407 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.348 },
-      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.505, y: 0.235 }
-    ],
-    'navy-caro': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền navy.', face: 'front', x: 0.5, y: 0.278 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu trắng trên nền navy.', face: 'front', x: 0.611, y: 0.424 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
-      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.235 }
-    ],
-    'trang-caro': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', face: 'front', x: 0.495, y: 0.285 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', face: 'front', x: 0.625, y: 0.422 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.37 },
-      { title: 'Cổ sau liền họa tiết', desc: 'Họa tiết caro chạy hết vòng cổ, nhìn từ phía sau vẫn gọn.', face: 'back', x: 0.5, y: 0.24 }
-    ],
     'trang-vien-den': [
       { title: 'Cổ áo viền kẻ', desc: 'Cổ bẻ dệt hai viền đen trên nền trắng.', face: 'front', x: 0.6, y: 0.275 },
       { title: 'Bo tay', desc: 'Hai viền đen lặp lại ở bo tay, nhìn là thấy một bộ.', face: 'front', x: 0.86, y: 0.535 },
       { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đen trên nền trắng.', face: 'front', x: 0.63, y: 0.445 },
       { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.49, y: 0.37 }
-    ],
-    'trang-caro-logo-do': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro xanh lá và đỏ trên nền trắng.', face: 'front', x: 0.57, y: 0.27 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu đỏ đô, điểm khác với mẫu trắng caro logo đen.', face: 'front', x: 0.63, y: 0.445 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.49, y: 0.37 },
-      { title: 'Bo tay', desc: 'Bo tay dệt gân trơn, ôm gọn bắp tay.', face: 'front', x: 0.87, y: 0.505 }
-    ],
-    'trang-caro-den': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen trắng, mép cổ viền trắng.', face: 'front', x: 0.58, y: 0.25 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu chỉ đen trên nền trắng.', face: 'front', x: 0.625, y: 0.417 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.477, y: 0.358 },
-      { title: 'Bo tay', desc: 'Bo tay dệt gân trơn, ôm gọn bắp tay.', face: 'front', x: 0.87, y: 0.505 }
-    ],
-    'den-caro-trang': [
-      { title: 'Cổ áo caro', desc: 'Cổ bẻ dệt họa tiết caro đen trắng, mép cổ viền trắng nổi trên nền đen.', face: 'front', x: 0.567, y: 0.125 },
-      { title: 'Logo thêu', desc: 'Vòng nguyệt quế thêu màu kem trên nền đen.', face: 'front', x: 0.62, y: 0.29 },
-      { title: 'Nẹp áo', desc: 'Nẹp ngắn, hai cúc, không rườm rà.', face: 'front', x: 0.5, y: 0.25 },
-      { title: 'Bo tay', desc: 'Bo tay dệt gân trơn, ôm gọn bắp tay.', face: 'front', x: 0.85, y: 0.37 }
     ]
   };
 
@@ -233,13 +122,7 @@
     'navy': { slug: 'navy-uu-dai-tet', alt: 'Ưu đãi Tết: người mẫu nam mặc áo polo xanh navy viền kẻ trắng và xanh xám' },
     'trang': { slug: 'trang-ma-no-canh', alt: 'Áo polo nam trắng viền kẻ đỏ đô và xanh nhạt trên ma-nơ-canh' },
     'den-vien-trang': { slug: 'den-vien-trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen viền kẻ trắng' },
-    'den-caro': { slug: 'den-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen cổ caro vàng và trắng' },
-    'navy-caro': { slug: 'navy-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo xanh navy cổ caro xanh lá và đỏ' },
-    'trang-caro': { slug: 'trang-caro-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng cổ caro xanh lá và đỏ' },
-    'trang-vien-den': { slug: 'trang-vien-den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đen' },
-    'trang-caro-logo-do': { slug: 'trang-caro-logo-do-nguoi-mau', alt: 'Người mẫu nam đội mũ mặc áo polo trắng cổ caro xanh lá, logo thêu đỏ đô' },
-    'trang-caro-den': { slug: 'trang-caro-den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng cổ caro đen trắng' },
-    'den-caro-trang': { slug: 'den-caro-trang-nguoi-mau', alt: 'Người mẫu nam mặc áo polo đen cổ caro đen trắng' }
+    'trang-vien-den': { slug: 'trang-vien-den-nguoi-mau', alt: 'Người mẫu nam mặc áo polo trắng viền kẻ đen' }
   };
 
   var TIER_LABELS = { 1: 'Mua lẻ 1 chiếc', 2: 'Combo 2 chiếc', 3: 'Combo 3 chiếc, tặng thêm mũ' };
@@ -536,34 +419,10 @@
     if (sImg) sImg.src = IMG + 'polo-' + VARIANTS[lines()[0].color].images[0].slug + '-480.webp';
   }
 
-  /* Tab chọn dòng áo: mở nhóm chứa màu đang chọn (khi màu đổi); bấm tab để xem nhóm kia */
-  var tabsLastColor = null;
-  function showTab(box, key) {
-    $$('.swatch-tab', box).forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-tab') === key)); });
-    $$('.swatch-group', box).forEach(function (g) { g.hidden = g.getAttribute('data-group') !== key; });
-  }
-  function syncTabs() {
-    if (tabsLastColor === state.color) return;
-    tabsLastColor = state.color;
-    $$('[data-tabs]').forEach(function (box) {
-      var btn = $('.js-color[data-color="' + state.color + '"]', box);
-      var g = btn && btn.closest('.swatch-group');
-      if (g) showTab(box, g.getAttribute('data-group'));
-    });
-  }
-  $$('[data-tabs]').forEach(function (box) {
-    var bar = $('.swatch-tabs', box);
-    if (bar) bar.hidden = false;
-    $$('.swatch-tab', box).forEach(function (t) {
-      t.addEventListener('click', function () { showTab(box, t.getAttribute('data-tab')); });
-    });
-  });
-  syncTabs();
   renderSwipe();
 
   function render() {
     var v = VARIANTS[state.color];
-    syncTabs();
 
     $$('.js-color').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === state.color)); });
     $$('[data-pick-color]').forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-pick-color') === state.color); });
@@ -1101,6 +960,15 @@
     var d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || !(Date.now() - d.at < DRAFT_TTL)) { clearDraft(); return false; }
+    // Nháp có mẫu đã ngừng bán (vd cổ caro): mẫu đó bị bỏ, báo khách để không đặt nhầm mẫu mặc định
+    var gone = [{ color: d.color }].concat(Array.isArray(d.cart) ? d.cart : []).some(function (it) {
+      return it && it.color && !VARIANTS[it.color];
+    });
+    var box = $('#form-status');
+    if (gone && box) {
+      box.textContent = 'Mẫu bạn chọn lần trước đã ngừng bán nên không còn trong đơn. Bạn kiểm tra lại màu áo trước khi đặt nhé.';
+      box.hidden = false;
+    }
     if (VARIANTS[d.color]) state.color = d.color;
     if (SIZES.indexOf(d.size) !== -1) state.size = d.size;
     if (d.qty >= 1 && d.qty <= 3) state.qty = d.qty;

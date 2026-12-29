@@ -176,7 +176,6 @@ svg { flex: none; }
 .hero__media figcaption { font-size: 13px; padding-top: 10px; color: var(--muted); }
 
 /* Nhóm mẫu theo dòng (hero + ô chọn mẫu) */
-.group-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .dots-groups { display: flex; flex-direction: column; gap: 14px; }
 .swatch-groups { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
 
@@ -191,15 +190,12 @@ svg { flex: none; }
 .trust__item strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 15px; line-height: 1.3; color: var(--orange); }
 .trust__item span { font-size: 14px; color: var(--muted); }
 
-/* ---------- Dòng sản phẩm (tổng quan 6 mẫu) ---------- */
+/* ---------- Dòng sản phẩm (tổng quan 5 mẫu) ---------- */
 .catalog__head { display: flex; flex-direction: column; gap: 12px; }
 .catalog__lead { font-size: 18px; color: var(--muted); max-width: 34em; }
 .line { display: flex; flex-direction: column; gap: 20px; }
-.line__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
-.line__head h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25; }
-.line__head p { font-size: 15px; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.cards--grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
+.cards--grid { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 16px; }
 .cards--grid .card__body { padding: 12px 14px 14px; }
 .cards--grid .card__body strong { font-size: 16px; }
 .cards--grid .card__body span { font-size: 13px; line-height: 1.35; }
@@ -268,19 +264,6 @@ svg { flex: none; }
     center / 14px no-repeat;
 }
 
-/* Tab chọn dòng áo (Viền kẻ / Cổ caro): mỗi lúc chỉ hiện 3 ô */
-.swatch-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-.swatch-tab {
-  display: flex; justify-content: center; align-items: center; gap: 8px;
-  background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 0 11px;
-  font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 1.2; color: var(--muted);
-}
-.swatch-tab em {
-  font: 500 11px/1 var(--font-body); font-style: normal; padding: 3px 6px; border-radius: 999px;
-  background: var(--paper); border: 1px solid var(--line); color: var(--muted);
-}
-.swatch-tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.swatch-tab[aria-pressed="true"] em { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .swatch img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--paper); }
 .swatch span { display: block; padding: 8px 6px 10px; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
 .order-form .swatch span { padding: 6px 6px 8px; font-size: 12px; }
@@ -631,7 +614,6 @@ svg { flex: none; }
 @media (max-width: 760px) {
   .cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
   .cards > li { flex: 0 0 68%; scroll-snap-align: start; }
-  .line__head h3 { font-size: 21px; }
   .catalog__lead { font-size: 16px; }
 }
 
@@ -698,7 +680,7 @@ svg { flex: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 8px 0; white-space: nowrap; }
 
-  /* Hero: bỏ đoạn dẫn dài, mỗi dòng áo một hàng chấm (viền kẻ 5, cổ caro 6) */
+  /* Hero: bỏ đoạn dẫn dài, 5 chấm màu trên một hàng */
   .hero { padding-bottom: 24px; gap: 14px; }
   .hero__copy { gap: 12px; }
   .hero__title { font-size: 28px; }
@@ -708,7 +690,6 @@ svg { flex: none; }
   .dot { width: min(44px, calc((100vw - 2 * var(--gutter) - 30px) / 6)); height: auto; aspect-ratio: 1; padding: 2px; }
   .dots { gap: 6px; }
   .dots-groups { gap: 8px; }
-  .group-title { margin-bottom: 4px; }
 
   /* Dải tin cậy: 4 ý nằm 2 cột, chỉ giữ dòng tiêu đề */
   .trust__list { gap: 12px; padding-top: 14px; padding-bottom: 14px; }
@@ -717,11 +698,9 @@ svg { flex: none; }
   .trust__item strong { font-size: 13px; }
   .trust__item span { display: none; }
 
-  /* Hai dòng áo: thẻ nhỏ, thấy 2 thẻ cùng lúc */
+  /* Các mẫu: thẻ nhỏ, thấy 2 thẻ cùng lúc */
   .catalog__lead { display: none; }
   .line { gap: 12px; }
-  .line__head { padding-bottom: 8px; }
-  .line__head p { font-size: 14px; }
   .cards > li { flex-basis: 46%; }
   .card__body { padding: 10px 12px 12px; }
   .card__body strong { font-size: 15px; }
@@ -776,7 +755,7 @@ svg { flex: none; }
 }
 
 /* ---------- Điện thoại: chọn màu ngay dưới ảnh sản phẩm (ảnh + 6 ô màu cùng một màn hình) ---------- */
-.option__current, .swatch-group__cap { display: none; }
+.option__current { display: none; }
 @media (max-width: 600px) {
   /* Thứ tự: ảnh → chọn màu → tên + giá + người đã mua → size → nút đặt hàng */
   .product { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -796,12 +775,10 @@ svg { flex: none; }
   .option__current strong { font-weight: 700; }
   .option__current em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); white-space: nowrap; }
 
-  /* Hai dòng áo xếp 2 hàng (mỗi hàng 6 cột), ô nhỏ, không cần tab */
+  /* Ô chọn màu nhỏ, một hàng */
   .option--color { gap: 10px; }
-  .swatch-tabs { display: none; }
   .swatch-groups { flex-direction: column; gap: 10px; max-width: none; }
-  .swatch-group, .swatch-group[hidden] { display: block !important; min-width: 0; }
-  .swatch-group__cap { display: block; margin-bottom: 6px; font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .swatch-group { min-width: 0; }
   .swatches { gap: 6px; }
   .swatch span { display: none; }
   .swatch[aria-pressed="true"]::after { width: 16px; height: 16px; background-size: 10px; }
